@@ -39,6 +39,8 @@ export default async () => {
             type: "div",
             props: {
               style: {
+                // Keep the front card above the absolutely positioned back card
+                position: "relative",
                 border: "4px solid #000",
                 background: "#fefbfb",
                 borderRadius: "4px",
