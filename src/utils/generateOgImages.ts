@@ -6,7 +6,8 @@ import siteOgImage from "./og-templates/site";
 function svgBufferToPngBuffer(svg: string) {
   const resvg = new Resvg(svg);
   const pngData = resvg.render();
-  return pngData.asPng();
+  // Copy into a plain Uint8Array so it can be used as a Response body
+  return new Uint8Array(pngData.asPng());
 }
 
 export async function generateOgImageForPost(post: CollectionEntry<"blog">) {
