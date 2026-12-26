@@ -1,0 +1,180 @@
+---
+import "leaflet/dist/leaflet.css";
+import type { Place } from "@/data/xindian/dapinglin";
+
+export interface Props {
+  places: Place[];
+  railLine: [number, number][];
+  layers: readonly { id: string; city: string; name: string; year: string }[];
+  center: [number, number];
+  zoom?: number;
+}
+
+const { places, railLine, layers, center, zoom = 15 } = Astro.props;
+const config = JSON.stringify({ places, railLine, layers, center, zoom });
+---
+
+<figure class="not-prose my-6">
+  <div class="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+    <label class="flex items-center gap-2">
+      <span>老地圖</span>
+      <select
+        id="xm-layer"
+        class="rounded border border-border bg-background px-2 py-1"
+      >
+        <option value="">不疊老地圖</option>
+        {
+          layers.map(l => (
+            <option value={l.id}>
+              {l.year}　{l.name}
+            </option>
+          ))
+        }
+      </select>
+    </label>
+    <label class="flex items-center gap-2">
+      <span>透明度</span>
+      <input id="xm-opacity" type="range" min="0" max="100" value="70" />
+    </label>
+  </div>
+  <div
+    id="xm-map"
+    data-config={config}
+    class="h-[420px] w-full overflow-hidden rounded-xl border border-border sm:h-[520px]"
+    role="region"
+    aria-label="大坪林一帶的互動地圖"
+  >
+    <noscript>
+      <p class="p-4">地圖需要 JavaScript。下面的文字和景點清單不受影響。</p>
+    </noscript>
+  </div>
+  <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="圖例">
+    <li class="flex items-center gap-1">
+      <span class="inline-block h-0 w-6 border-t-4 border-dashed" style="border-color:#c2410c"></span>舊新店線（示意）
+    </li>
+    <li class="flex items-center gap-1">
+      <span class="inline-block size-3 rounded-full" style="background:#c2410c"></span>舊車站
+    </li>
+    <li class="flex items-center gap-1">
+      <span class="inline-block size-3 rounded-full" style="background:#0f766e"></span>現在能去的地方
+    </li>
+    <li class="flex items-center gap-1">
+      <span class="inline-block size-3 rounded-full" style="background:#7c3aed"></span>廟宇和故事
+    </li>
+    <li class="flex items-center gap-1">
+      <span class="inline-block size-2.5 rounded-full" style="background:#1d4ed8"></span>捷運站
+    </li>
+  </ul>
+  <figcaption class="mt-2 text-xs leading-relaxed opacity-80">
+    虛線是舊新店線的大概走向（<strong>示意</strong>）：維基百科說萬隆到新店這段後來拓寬成今天的北新路，這裡用捷運站的位置連線畫出來。標「大約位置」「依街名推估」的點不是精確位置，點開可以看座標的依據。手機上請用兩指移動或縮放地圖。
+    <span id="xm-credit"></span>
+  </figcaption>
+</figure>
+
+<script>
+  import L from "leaflet";
+
+  type Cfg = {
+    places: {
+      id: string;
+      name: string;
+      lat: number;
+      lng: number;
+      kind: string;
+      summary: string;
+      coordNote: string;
+    }[];
+    railLine: [number, number][];
+    layers: { id: string; city: string; name: string; year: string }[];
+    center: [number, number];
+    zoom: number;
+  };
+
+  const COLORS: Record<string, string> = {
+    rail: "#c2410c",
+    visit: "#0f766e",
+    mrt: "#1d4ed8",
+    story: "#7c3aed",
+  };
+
+  function esc(s: string) {
+    return s.replace(/[&<>"]/g, c =>
+      c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&quot;"
+    );
+  }
+
+  function init() {
+    const el = document.getElementById("xm-map");
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = "1";
+    const cfg: Cfg = JSON.parse(el.dataset.config || "{}");
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+
+    const map = L.map(el, {
+      center: cfg.center,
+      zoom: cfg.zoom,
+      scrollWheelZoom: false,
+      // One-finger swipes keep scrolling the page on phones
+      dragging: !touch,
+    });
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    }).addTo(map);
+
+    L.polyline(cfg.railLine, {
+      color: COLORS.rail,
+      weight: 5,
+      dashArray: "8 8",
+    })
+      .addTo(map)
+      .bindTooltip("舊新店線大概走向（示意）");
+
+    for (const p of cfg.places) {
+      L.circleMarker([p.lat, p.lng], {
+        radius: p.kind === "mrt" ? 6 : 9,
+        color: "#fff",
+        weight: 2,
+        fillColor: COLORS[p.kind] ?? "#333",
+        fillOpacity: 0.95,
+      })
+        .addTo(map)
+        .bindPopup(
+          `<strong>${esc(p.name)}</strong><br>${esc(p.summary)}<br><small>座標：${esc(p.coordNote)}</small><br><a href="#place-${p.id}">看下面的說明</a>`
+        );
+    }
+
+    const credit = document.getElementById("xm-credit");
+    const select = document.getElementById("xm-layer") as HTMLSelectElement;
+    const range = document.getElementById("xm-opacity") as HTMLInputElement;
+    let overlay: L.TileLayer | null = null;
+
+    function setLayer() {
+      overlay?.remove();
+      overlay = null;
+      const layer = cfg.layers.find(l => l.id === select.value);
+      if (credit) credit.textContent = "";
+      if (!layer) return;
+      overlay = L.tileLayer(
+        `https://gis.sinica.edu.tw/${layer.city}/file-exists.php?img=${layer.id}-png-{z}-{x}-{y}`,
+        { opacity: Number(range.value) / 100, maxZoom: 19 }
+      ).addTo(map);
+      if (credit)
+        credit.innerHTML = `老地圖：${esc(layer.year)}〈${esc(layer.name)}〉，<a href="https://gissrv4.sinica.edu.tw/gis/twhgis/" class="underline">中央研究院人社中心 GIS 專題中心，臺灣百年歷史地圖</a>，CC BY-NC。`;
+    }
+
+    select.addEventListener("change", setLayer);
+    range.addEventListener("input", () =>
+      overlay?.setOpacity(Number(range.value) / 100)
+    );
+
+    // Open on the 1957 map: it shows 大坪林 and the railway
+    select.value = cfg.layers[0]?.id ?? "";
+    setLayer();
+  }
+
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>
