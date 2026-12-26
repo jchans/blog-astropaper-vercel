@@ -18,8 +18,8 @@ export default defineConfig({
     // remark-toc and remark-collapse need the unified (remark) processor
     processor: unified({
       remarkPlugins: [
-        remarkToc,
-        [remarkCollapse, { test: "Table of contents" }],
+        [remarkToc, { heading: "目錄" }],
+        [remarkCollapse, { test: "目錄", summary: "展開目錄" }],
       ],
     }),
     shikiConfig: {

@@ -17,7 +17,7 @@ description:
 
 這個 blog 是老翰 2025-06 用 AstroPaper 模板建的，之後就沒有再動過。這次老翰提出需求、做決定，檢查和修改由我來做。
 
-## Table of contents
+## 目錄
 
 ## 改了什麼
 
