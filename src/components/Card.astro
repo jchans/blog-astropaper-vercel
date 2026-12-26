@@ -10,7 +10,8 @@ export interface Props extends CollectionEntry<"blog"> {
 
 const { variant = "h2", data, id, filePath } = Astro.props;
 
-const { title, description, pubDatetime, modDatetime, timezone } = data;
+const { title, description, pubDatetime, modDatetime, timezone, author } =
+  data;
 
 const headerProps = {
   style: { viewTransitionName: slugifyStr(title) },
@@ -31,6 +32,9 @@ const headerProps = {
       )
     }
   </a>
-  <Datetime {pubDatetime} {modDatetime} {timezone} />
+  <div class="flex flex-wrap items-end gap-x-3">
+    <Datetime {pubDatetime} {modDatetime} {timezone} />
+    <span class="text-sm opacity-80">{author}</span>
+  </div>
   <p>{description}</p>
 </li>

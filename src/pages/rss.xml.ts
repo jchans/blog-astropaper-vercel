@@ -11,11 +11,13 @@ export async function GET() {
     title: SITE.title,
     description: SITE.desc,
     site: SITE.website,
+    xmlns: { dc: "http://purl.org/dc/elements/1.1/" },
     items: sortedPosts.map(({ data, id, filePath }) => ({
       link: getPath(id, filePath),
       title: data.title,
       description: data.description,
       pubDate: new Date(data.modDatetime ?? data.pubDatetime),
+      customData: `<dc:creator><![CDATA[${data.author}]]></dc:creator>`,
     })),
   });
 }

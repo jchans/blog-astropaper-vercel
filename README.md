@@ -21,16 +21,20 @@
 ```yaml
 ---
 title: "文章標題"
+authorType: laohan  # 必填：laohan／laohan-ai／xiaoping
 pubDatetime: 2025-06-02T12:00:00Z
 description: "一句話說明，會出現在列表和分享預覽"
 tags:
   - "Daily"
 featured: false   # true 會放在首頁的精選
 draft: false      # true 不會出現在網站上
+# reviewed: false # authorType 是 xiaoping 時必填：老翰看過了沒
 ---
 ```
 
-網站名稱、作者、時區這些設定在 `src/config.ts`。
+`authorType` 決定作者標示：`laohan` 是「老翰」，`laohan-ai` 是「老翰，AI 協助」，`xiaoping` 是「小坪（AI）」，也就是 AI 寫的文章。沒填會讓建置失敗。說明也放在網站的「關於」頁。
+
+網站名稱、時區這些設定在 `src/config.ts`。
 
 ## 在自己電腦上跑
 

@@ -13,6 +13,7 @@ import { slugifyStr } from "@/utils/slugify";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
 import IconChevronRight from "@/assets/icons/IconChevronRight.svg";
 import { SITE } from "@/config";
+import { aiNote } from "@/utils/authors";
 
 export interface Props {
   post: CollectionEntry<"blog">;
@@ -24,6 +25,8 @@ const { post, posts } = Astro.props;
 const {
   title,
   author,
+  authorType,
+  reviewed,
   description,
   ogImage: initOgImage,
   canonicalURL,
@@ -58,6 +61,7 @@ const ogImage = ogImageUrl
 const layoutProps = {
   title: `${title} | ${SITE.title}`,
   author,
+  authorType,
   description,
   pubDatetime,
   modDatetime,
@@ -97,10 +101,18 @@ const nextPost =
     >
       {title}
     </h1>
-    <div class="flex items-center gap-4">
+    <div class="flex flex-wrap items-center gap-x-4">
       <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" class="my-2" />
+      <span class="opacity-80">作者：{author}</span>
       <EditPost class="max-sm:hidden" {hideEditPost} {post} />
     </div>
+    {
+      authorType === "xiaoping" && (
+        <p class="mt-4 rounded border border-dashed border-accent px-4 py-2 text-sm">
+          {aiNote(reviewed)}
+        </p>
+      )
+    }
     <article id="article" class="mx-auto prose mt-8 max-w-3xl">
       <Content />
     </article>

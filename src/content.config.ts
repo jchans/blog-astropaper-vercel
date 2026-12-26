@@ -1,15 +1,20 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
-import { SITE } from "@/config";
+import { AUTHOR_LABELS, AUTHOR_TYPES } from "@/utils/authors";
 
 export const BLOG_PATH = "src/data/blog";
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/[^_]*.md", base: `./${BLOG_PATH}` }),
   schema: ({ image }) =>
-    z.object({
-      author: z.string().default(SITE.author),
+    z
+      .object({
+      // Required: a post without it fails the build instead of
+      // silently being credited to 老翰
+      authorType: z.enum(AUTHOR_TYPES),
+      // Required for xiaoping posts: has 老翰 read it?
+      reviewed: z.boolean().optional(),
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
       title: z.string(),
@@ -21,7 +26,12 @@ const blog = defineCollection({
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
       timezone: z.string().optional(),
-    }),
+    })
+      .refine(d => d.authorType !== "xiaoping" || d.reviewed !== undefined, {
+        message: "小坪（AI）的文章要填 reviewed: true 或 false",
+        path: ["reviewed"],
+      })
+      .transform(d => ({ ...d, author: AUTHOR_LABELS[d.authorType] })),
 });
 
 export const collections = { blog };

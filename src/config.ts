@@ -1,6 +1,6 @@
 export const SITE = {
   website: "https://blog-astropaper-vercel.vercel.app/", // replace this with your deployed domain
-  author: "Hans Chiang",
+  author: "老翰",
   profile: "",
   desc: "Hans' record of leaning frontend related things",
   title: "老翰的學習筆記",

@@ -8,6 +8,7 @@ const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 export interface Props {
   title?: string;
   author?: string;
+  authorType?: string;
   profile?: string;
   description?: string;
   ogImage?: string;
@@ -20,6 +21,7 @@ export interface Props {
 const {
   title = SITE.title,
   author = SITE.author,
+  authorType,
   profile = SITE.profile,
   description = SITE.desc,
   ogImage = SITE.ogImage ? `/${SITE.ogImage}` : "/og.png",
@@ -40,7 +42,8 @@ const structuredData = {
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
   author: [
     {
-      "@type": "Person",
+      // 小坪 is an AI, not a person
+      "@type": authorType === "xiaoping" ? "Organization" : "Person",
       name: `${author}`,
       ...(profile && { url: profile }),
     },
