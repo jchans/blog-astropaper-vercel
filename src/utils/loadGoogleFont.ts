@@ -47,6 +47,19 @@ async function loadGoogleFonts(
       weight: 700,
       style: "bold",
     },
+    // Fallback for Chinese characters, which IBM Plex Mono doesn't have
+    {
+      name: "Noto Sans TC",
+      font: "Noto+Sans+TC",
+      weight: 400,
+      style: "normal",
+    },
+    {
+      name: "Noto Sans TC",
+      font: "Noto+Sans+TC",
+      weight: 700,
+      style: "bold",
+    },
   ];
 
   const fonts = await Promise.all(
