@@ -2,7 +2,7 @@ export const SITE = {
   website: "https://blog-astropaper-vercel.vercel.app/", // replace this with your deployed domain
   author: "老翰",
   profile: "",
-  desc: "Hans' record of leaning frontend related things",
+  desc: "老翰的網頁實驗場：學習紀錄、文章和小作品",
   title: "大坪林玩具箱",
   ogImage: "astropaper-og.jpg",
   lightAndDarkMode: true,

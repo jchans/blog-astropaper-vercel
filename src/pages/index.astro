@@ -11,6 +11,7 @@ import getSortedPosts from "@/utils/getSortedPosts";
 import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SITE } from "@/config";
+import { aiNote } from "@/utils/authors";
 // import { SOCIALS } from "@/constants";
 
 const posts = await getCollection("blog");
@@ -25,7 +26,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
   <main id="main-content" data-layout="index">
     <section id="hero" class="pt-8 pb-6">
       <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        從現在開始
+        大坪林玩具箱
       </h1>
       <a
         target="_blank"
@@ -43,10 +44,14 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
       </a>
 
       <p>
-        前幾天看到朋友整理一份資料用 AstroPaper 我覺得很不錯，也想用看看這個模板來記錄一些東西。最近剛好想找個地方重新開始記錄自己的學習過程(來督促自己學習)。這就是現在這個 blog 。之後可能會試著修改一些偏好的東西，目前先暫時用預設的來記錄。
-        <br>
-        <br>老翰
-        <br>2025-06-02
+        老翰的網頁實驗場。這裡有學習紀錄和文章，也會陸續放上和小坪（AI）一起做的小作品。每篇文章都會標明是誰寫的，說明見<a
+          href="/about/"
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          >關於</a
+        >。
+      </p>
+      <p class="mt-2 text-sm opacity-80">
+        {aiNote(false).replace("這篇", "這段文字")}
       </p>
       {
         // only display if at least one social link is enabled
