@@ -45,6 +45,10 @@ draft: false      # true 不會出現在網站上
 | `pnpm run format` | 用 Prettier 排版 |
 | `pnpm run lint` | 用 ESLint 檢查 |
 
+## 維護方式
+
+2026-12 起用 [Claude Code](https://www.anthropic.com/claude-code) 協助維護：檢查與升級套件、修改程式，推上 `main` 前會先在本機建置確認。過程記錄在文章〈用 Claude Code 整理這個 blog〉。
+
 ## 授權
 
 模板來自 Sat Naing 的 [AstroPaper](https://github.com/satnaing/astro-paper)，MIT 授權，見 `LICENSE`。
