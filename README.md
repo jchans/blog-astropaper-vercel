@@ -6,15 +6,16 @@
 
 ## 用了什麼
 
-- [Astro](https://astro.build/) 5，產生純靜態網站
-- [AstroPaper](https://github.com/satnaing/astro-paper) 5.2 模板
+- [Astro](https://astro.build/) 7，產生純靜態網站
+- [AstroPaper](https://github.com/satnaing/astro-paper) 模板：2025-06 用 5.2 版建立，之後自己改了不少（作者標示、中文預覽圖字型等），沒有跟著模板更新
 - Tailwind CSS 4
+- [satori](https://github.com/vercel/satori)：建置時產生每篇文章的分享預覽圖
 - [Pagefind](https://pagefind.app/)：站內搜尋，建置時產生索引
 - [Vercel](https://vercel.com/)：推上 `main` 後自動部署
 
 ## 寫文章
 
-文章放在 `src/data/blog/`，照年月分資料夾，例如 `src/data/blog/2025/06/rec-01-001.md`。檔名開頭是 `_` 的不會出現在網站上。
+文章放在 `src/data/blog/`，照年月分資料夾，例如 `src/data/blog/2026/12/claude-code-update.md`，網址就是 `/posts/2026/12/claude-code-update/`。檔名開頭是 `_` 的不會出現在網站上。
 
 開頭的 frontmatter：
 
@@ -28,17 +29,18 @@ tags:
   - "Daily"
 featured: false   # true 會放在首頁的精選
 draft: false      # true 不會出現在網站上
+# modDatetime: 2026-12-27T12:00:00Z  # 有大幅修改時填，列表會顯示更新時間
 # reviewed: false # authorType 是 xiaoping 時必填：老翰看過了沒
 ---
 ```
 
-`authorType` 決定作者標示：`laohan` 是「老翰」，`laohan-ai` 是「老翰，AI 協助」，`xiaoping` 是「小坪（AI）」，也就是 AI 寫的文章。沒填會讓建置失敗。說明也放在網站的「關於」頁。
+`authorType` 決定作者標示：`laohan` 是「老翰」，`laohan-ai` 是「老翰，AI 協助」，`xiaoping` 是「小坪（AI）」，也就是 AI 寫的文章。沒填，或是 `xiaoping` 沒填 `reviewed`，都會讓建置失敗。標示的文字在 `src/utils/authors.ts`，說明也放在網站的「關於」頁。
 
-網站名稱、時區這些設定在 `src/config.ts`。
+網站名稱、簡介、時區這些設定在 `src/config.ts`；頁尾的社群連結在 `src/constants.ts`。
 
 ## 在自己電腦上跑
 
-需要 Node.js 和 [pnpm](https://pnpm.io/)。
+需要 Node.js 22.23.4 以上和 [pnpm](https://pnpm.io/) 10。
 
 | 指令 | 做什麼 |
 |---|---|
@@ -51,7 +53,9 @@ draft: false      # true 不會出現在網站上
 
 ## 維護方式
 
-2026-12 起用 [Claude Code](https://www.anthropic.com/claude-code) 協助維護：檢查與升級套件、修改程式，推上 `main` 前會先在本機建置確認。過程記錄在文章〈用 Claude Code 整理這個 blog〉。
+2026-12 起由老翰指示、[Claude Code](https://www.anthropic.com/claude-code) 協助維護，在網站上署名「小坪（AI）」：檢查與升級套件、修改程式，推上 `main` 前會先在本機建置、比對頁面。過程記錄在文章〈用 Claude Code 整理這個 blog〉。
+
+`pagefind` 和 `eslint-plugin-astro` 刻意固定在舊版（見 `package.json`）：新版附的執行檔在目前的建置環境跑不起來，升級前要先在本機實際測過。
 
 ## 授權
 
