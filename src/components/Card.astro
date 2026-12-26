@@ -19,7 +19,9 @@ const headerProps = {
 };
 ---
 
-<li class="my-6">
+<li
+  class="my-4 rounded-xl border border-border bg-muted/40 p-4 transition-colors hover:border-accent sm:p-5"
+>
   <a
     href={getPath(id, filePath)}
     class="inline-block text-lg font-medium text-accent decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0"
@@ -34,7 +36,10 @@ const headerProps = {
   </a>
   <div class="flex flex-wrap items-end gap-x-3">
     <Datetime {pubDatetime} {modDatetime} {timezone} />
-    <span class="text-sm opacity-80">{author}</span>
+    <span
+      class="rounded-full border border-accent/40 px-2 py-0.5 text-xs text-accent"
+      >{author}</span
+    >
   </div>
-  <p>{description}</p>
+  <p class="mt-2 opacity-90">{description}</p>
 </li>

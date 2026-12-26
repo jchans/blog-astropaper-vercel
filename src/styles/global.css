@@ -5,19 +5,20 @@
 
 :root,
 html[data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
-  --muted: #e6e6e6;
-  --border: #ece9e9;
+  /* Warm "toy box" palette; accent passes WCAG AA on the background */
+  --background: #fbf7f0;
+  --foreground: #2b2622;
+  --accent: #c2410c;
+  --muted: #f0e6d6;
+  --border: #e6dccb;
 }
 
 html[data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --muted: #343f60bf;
-  --border: #ab4b08;
+  --background: #1f1b18;
+  --foreground: #efe7dc;
+  --accent: #ff8a4c;
+  --muted: #3a322b;
+  --border: #4a3e34;
 }
 
 @theme {
