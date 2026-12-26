@@ -6,25 +6,24 @@ import IconWhatsapp from "@/assets/icons/IconWhatsapp.svg";
 import IconFacebook from "@/assets/icons/IconFacebook.svg";
 import IconTelegram from "@/assets/icons/IconTelegram.svg";
 import IconPinterest from "@/assets/icons/IconPinterest.svg";
-import { SITE } from "@/config";
 
 export const SOCIALS = [
   {
     name: "Github",
     href: "https://github.com/jchans",
-    linkTitle: ` ${SITE.title} on Github`,
+    linkTitle: `老翰的 GitHub`,
     icon: IconGitHub,
   },
   {
     name: "X",
     href: "https://x.com/jc3hans",
-    linkTitle: `${SITE.title} on X`,
+    linkTitle: `老翰的 X`,
     icon: IconBrandX,
   },
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/jc3hans/",
-    linkTitle: `${SITE.title} on LinkedIn`,
+    linkTitle: `老翰的 LinkedIn`,
     icon: IconLinkedin,
   },
   // {
@@ -39,37 +38,37 @@ export const SHARE_LINKS = [
   {
     name: "WhatsApp",
     href: "https://wa.me/?text=",
-    linkTitle: `Share this post via WhatsApp`,
+    linkTitle: `用 WhatsApp 分享`,
     icon: IconWhatsapp,
   },
   {
     name: "Facebook",
     href: "https://www.facebook.com/sharer.php?u=",
-    linkTitle: `Share this post on Facebook`,
+    linkTitle: `分享到 Facebook`,
     icon: IconFacebook,
   },
   {
     name: "X",
     href: "https://x.com/intent/post?url=",
-    linkTitle: `Share this post on X`,
+    linkTitle: `分享到 X`,
     icon: IconBrandX,
   },
   {
     name: "Telegram",
     href: "https://t.me/share/url?url=",
-    linkTitle: `Share this post via Telegram`,
+    linkTitle: `用 Telegram 分享`,
     icon: IconTelegram,
   },
   {
     name: "Pinterest",
     href: "https://pinterest.com/pin/create/button/?url=",
-    linkTitle: `Share this post on Pinterest`,
+    linkTitle: `分享到 Pinterest`,
     icon: IconPinterest,
   },
   {
     name: "Mail",
     href: "mailto:?subject=See%20this%20post&body=",
-    linkTitle: `Share this post via email`,
+    linkTitle: `用 email 分享`,
     icon: IconMail,
   },
 ] as const;

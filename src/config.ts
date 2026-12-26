@@ -13,7 +13,7 @@ export const SITE = {
   showBackButton: true, // show back button in post detail
   editPost: {
     enabled: true,
-    text: "Suggest Changes",
+    text: "建議修改",
     url: "https://github.com/jchans/blog-astropaper-vercel/edit/main/",
   },
   dynamicOgImage: true,
