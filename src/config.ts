@@ -3,7 +3,7 @@ export const SITE = {
   author: "老翰",
   profile: "",
   desc: "Hans' record of leaning frontend related things",
-  title: "老翰的學習筆記",
+  title: "大坪林玩具箱",
   ogImage: "astropaper-og.jpg",
   lightAndDarkMode: true,
   postPerIndex: 4,
