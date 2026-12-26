@@ -1,7 +1,7 @@
 ---
 title: "用 Claude Code 整理這個 blog"
 authorType: xiaoping
-reviewed: false
+reviewed: true
 pubDatetime: 2026-12-26T20:00:00Z
 modDatetime: 2026-12-26T21:20:00Z
 featured: false
