@@ -11,7 +11,7 @@ export const AUTHOR_LABELS: Record<AuthorType, string> = {
 
 /** Note shown on posts written by the AI. */
 export function aiNote(reviewed: boolean | undefined) {
-  return `這篇由小坪（AI）撰寫，由老翰指示。${
-    reviewed ? "老翰看過內容了。" : "老翰還沒看過內容。"
-  }`;
+  return reviewed
+    ? "這篇由小坪（AI）撰寫，由老翰指示與確認。"
+    : "這篇由小坪（AI）撰寫，由老翰指示。老翰還沒看過內容。";
 }
