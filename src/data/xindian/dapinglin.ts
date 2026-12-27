@@ -287,6 +287,17 @@ export const station: Station = {
   sections: [
     {
       id: "area",
+      photo: {
+        file: "dpl-liu-temple.jpg",
+        alt: "十四張劉氏家廟啟文堂的前廊，有彩繪龍柱和一對石獅",
+        caption:
+          "十四張劉氏家廟（啟文堂），2026 年攝。十四張是大坪林五庄之一，這座家廟已遷到十四張歷史建築園區。",
+        author: "丘崈",
+        license: "CC0 1.0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:%E5%8D%81%E5%9B%9B%E5%BC%B5%E5%8A%89%E6%B0%8F%E5%AE%B6%E5%BB%9F%E5%95%9F%E6%96%87%E5%A0%82.jpg",
+      },
       title: "大坪林是一大片地，不是一個點",
       summary: "清代的「大坪林五庄」：七張、十二張、十四張、二十張、寶斗厝。",
       body: [
@@ -302,6 +313,17 @@ export const station: Station = {
     },
     {
       id: "moved",
+      photo: {
+        file: "dpl-mrt.jpg",
+        alt: "捷運大坪林站的地下大廳，指標寫著往環狀線和中興路三段 5 號出口",
+        caption:
+          "今天的捷運大坪林站大廳，2024 年攝。這個大坪林站比較靠近舊鐵路的二十張站。",
+        author: "Terry850324",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:Dapinglin_Station_20240812.jpg",
+      },
       title: "大坪林站搬過家？",
       summary: "維基百科和萬新鐵路資料庫對「公學校站」的說法不一樣。",
       body: [
@@ -313,6 +335,16 @@ export const station: Station = {
     },
     {
       id: "canal",
+      photo: {
+        file: "dpl-stone-tunnel.jpg",
+        alt: "在岩石裡鑿出的引水隧道內部，深處有一座鐵架",
+        caption: "瑠公圳引水石硿內部，2019 年攝。",
+        author: "林高志",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:%E7%91%A0%E5%85%AC%E5%9C%B3%E5%BC%95%E6%B0%B4%E7%9F%B3%E7%A1%BF112948.jpg",
+      },
       title: "水圳：大坪林圳和瑠公圳",
       summary: "1760 年鑿通的引水石洞，讓大坪林變成良田。",
       body: [
@@ -324,6 +356,16 @@ export const station: Station = {
     },
     {
       id: "village",
+      photo: {
+        file: "dpl-sixin-old.jpg",
+        alt: "紅磚砌成的小型土地祠，石雕屋頂上覆著紅布，匾額寫著斯馨祠",
+        caption: "十四張斯馨祠舊廟，2021 年攝（遷建前）。",
+        author: "氏子",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:%E5%8D%81%E5%9B%9B%E5%BC%B5%E6%96%AF%E9%A6%A8%E7%A5%A0%EF%BC%88%E8%88%8A%E5%BB%9F%EF%BC%89.jpg",
+      },
       title: "聚落：一間土地祠和五個庄頭",
       summary: "1779 年的斯馨祠，和 1929 年開始的放軍遶境。",
       body: [
@@ -340,6 +382,17 @@ export const station: Station = {
     },
     {
       id: "yulon",
+      photo: {
+        file: "dpl-bluebird.jpg",
+        alt: "淺藍色的老式四門轎車，車頭插著兩面國旗",
+        caption:
+          "1964 年出廠的裕隆青鳥 704，2024 年在古董車聚展出（裝扮成復古計程車）。已裁切掉上方的人物。",
+        author: "JackTsai96272",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:Yue_Loong_YLN-704_Front,_Nov_2024.jpg",
+      },
       title: "工廠：裕隆在大坪林",
       summary: "1953 年設廠、1960 年推出青鳥，原址的一部分成了裕隆城。",
       body: [
