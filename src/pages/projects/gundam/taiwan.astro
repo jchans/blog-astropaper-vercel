@@ -1,0 +1,129 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { gundam } from "@/data/guides/gundam";
+import { S, zw } from "@/data/guides/gundam/sources";
+
+const tv = [
+  [
+    "1988–1989",
+    "華視播出《Z鋼彈》和《鋼彈ZZ》，片名《剛彈勇士》。中文維基百科說這是台灣第一次在電視播鋼彈。",
+    [zw("機動戰士Z鋼彈")],
+  ],
+  ["1997", "中視播出《新機動戰記鋼彈W》。", [zw("新機動戰記GUNDAM_W")]],
+  [
+    "2000 年以後",
+    "第一部《機動戰士鋼彈》才在有線電視頻道 Animax 播出（日語原音）。1982 年原本預定在戲院上映《相逢宇宙篇》，最後沒有上映。",
+    [zw("機動戰士鋼彈")],
+  ],
+  ["2022", "《水星的魔女》由羚邦代理，在巴哈姆特動畫瘋播出。", [S.acgMercury]],
+  ["2024", "電影《SEED FREEDOM》4 月 19 日在台灣上映，羚邦發行。", [S.g4Seed]],
+  [
+    "2025",
+    "電影《GQuuuuuuX -Beginning-》在台灣上映，羚邦發行；電視版在 Amazon Prime Video 播出。",
+    [S.gnnGqx],
+  ],
+] as const;
+const sources = [
+  ...new Map(
+    [
+      ...tv.flatMap(t => t[2]),
+      zw("GUNDAM系列"),
+      S.proware,
+      S.techbang,
+      S.bandaiTw,
+      S.gnnDocks,
+      S.huashan,
+      S.booksOrigin,
+    ].map(s => [s.url, s])
+  ).values(),
+];
+---
+
+<GuideLayout guide={gundam} page="taiwan" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    鋼彈在台灣的播出、代理和譯名。早年的電視播出紀錄不完整，下面只寫查得到來源的；其他的列在最後。
+  </p>
+
+  <h2 class="mt-8 text-xl font-semibold">播出和上映</h2>
+  <ol class="mt-3 space-y-2 border-l-2 border-accent/40 pl-4">
+    {
+      tv.map(t => (
+        <li class="rounded-xl border border-border p-3 text-sm leading-relaxed">
+          <span class="font-semibold text-accent">{t[0]}</span>　{t[1]}
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 class="mt-8 text-xl font-semibold">更多</h2>
+  <GuideSection
+    id="names"
+    title="鋼彈、高達、敢達"
+    summary="三個譯名"
+    open
+    sources={[zw("GUNDAM系列")]}
+  >
+    <p>
+      台灣叫「鋼彈」，香港、澳門叫「高達」。中國大陸一般也叫「高達」，但萬代進入中國大陸時，「高達」的商標已經被別家公司註冊，官方一度改用「敢達」。
+    </p>
+    <p>
+      「鋼彈」這個譯名是誰最先用的，沒有找到可靠的資料。1988
+      年華視播出時用的是「剛彈」。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="agents"
+    title="代理商"
+    summary="羚邦、普威爾"
+    sources={[S.g4Seed, S.gnnGqx, S.proware]}
+  >
+    <p>
+      近年的作品多由羚邦代理或發行，例如《水星的魔女》、電影《SEED
+      FREEDOM》《GQuuuuuuX
+      -Beginning-》。普威爾發行過《Z鋼彈》劇場版、《鋼彈NT》、劇場版《G之復國運動》等的影音產品。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="base"
+    title="THE GUNDAM BASE TAIWAN"
+    summary="台北的官方模型店"
+    sources={[S.bandaiTw, S.techbang]}
+  >
+    <p>
+      在台北三創生活園區 6 樓，2024 年 2 月 8 日改裝後重新開幕，門口有一座 1.7
+      公尺的鋼彈立像。第一次開幕是哪一年，沒有查到可靠的資料。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="events"
+    title="展覽"
+    summary="台灣最大的鋼彈活動"
+    sources={[S.gnnDocks, S.huashan]}
+  >
+    <p>
+      2017 年 10 月，「GUNDAM docks at TAIWAN」在台北的統一時代百貨舉辦，有約 6
+      公尺高的鋼彈和夏亞專用薩克立像。官方新聞稱它是台灣過去最大的鋼彈活動。台灣沒有日本那種
+      18 公尺的實物大立像。
+    </p>
+    <p>
+      2025 年 8 月，萬代組裝模型巡迴特展在華山 1914 文創園區展出 3 公尺的 PG
+      UNLEASHED 鋼彈立像。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="manga"
+    title="中文版漫畫"
+    summary="THE ORIGIN 等"
+    sources={[S.booksOrigin]}
+  >
+    <p>
+      安彥良和的《機動戰士 GUNDAM THE ORIGIN》由台灣角川出版，第 1 集 2002 年 7
+      月，2012 年出到第 23 集完結。
+    </p>
+  </GuideSection>
+  <p class="mt-6 text-sm leading-relaxed opacity-80">
+    查不到可靠來源、這裡沒寫的：1980
+    年代其他電視台有沒有播過鋼彈、衛視中文台播過哪幾部、群英社代理過哪幾部。
+  </p>
+</GuideLayout>

@@ -1,0 +1,170 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import StartQuiz, {
+  type QuizPick,
+  type QuizQ,
+} from "@/components/guide/gundam/StartQuiz.astro";
+import { gundam } from "@/data/guides/gundam";
+import { pageHref } from "@/data/guides/types";
+import { S, jw, ew } from "@/data/guides/gundam/sources";
+
+const sources = [
+  S.offTw,
+  S.offJa,
+  jw("機動戦士ガンダム"),
+  ew("Mobile_Suit_Gundam"),
+  ew("Mobile_Suit_Gundam_GQuuuuuuX"),
+  S.bnfwCopy,
+];
+const picks: QuizPick[] = [
+  {
+    id: "movies",
+    title: "機動戰士鋼彈 劇場版三部曲",
+    meta: "1981–1982・電影 3 部・官方片長 137、134、141 分鐘・宇宙世紀",
+    why: "把 1979 年的電視版重新剪輯、加上新畫面。一切從這裡開始，三部電影比 43 集電視版短。",
+  },
+  {
+    id: "tv79",
+    title: "機動戰士鋼彈",
+    meta: "1979・TV 43 集・宇宙世紀",
+    why: "第一部鋼彈。想看原汁原味、時間也夠的話，就看電視版。",
+  },
+  {
+    id: "0080",
+    title: "機動戰士鋼彈 0080 口袋中的戰爭",
+    meta: "1989・OVA 6 集・宇宙世紀",
+    why: "故事發生在第一部的同一場戰爭期間，只有 6 集。",
+  },
+  {
+    id: "gqx",
+    title: "機動戰士Gundam GQuuuuuuX",
+    meta: "2025・TV 12 集（另有電影版 -Beginning-）・宇宙世紀的平行世界",
+    why: "最新的作品之一，只有 12 集。設定是第一部的戰爭走向了不同的結果，看過第一部會更有感覺。",
+  },
+  {
+    id: "mercury",
+    title: "機動戰士鋼彈 水星的魔女",
+    meta: "2022–2023・TV 24 集（另有前導 1 集）・AS（星元）",
+    why: "官方分類在「其他紀元系列」，跟宇宙世紀沒有關係，不用先看別部。",
+  },
+  {
+    id: "orphans",
+    title: "機動戰士鋼彈 鐵血孤兒",
+    meta: "2015–2017・TV 兩季各 25 集・PD（災後紀元）",
+    why: "其他紀元，自己一個世界，兩季共 50 集。",
+  },
+  {
+    id: "seed",
+    title: "機動戰士鋼彈SEED",
+    meta: "2002–2003・TV 50 集・CE（宇宙紀元）",
+    why: "其他紀元，有續作《SEED DESTINY》和 2024 年的電影《SEED FREEDOM》，可以一路看下去。",
+  },
+  {
+    id: "00",
+    title: "機動戰士鋼彈00",
+    meta: "2007–2009・TV 兩季各 25 集＋2010 年電影・AD（西元）",
+    why: "其他紀元，故事設定在西元 2307 年，跟現實的世界接得上。",
+  },
+  {
+    id: "uc",
+    title: "機動戰士鋼彈UC",
+    meta: "2010–2014・OVA 7 集（2016 年另有 22 集的電視版）・宇宙世紀 0096",
+    why: "宇宙世紀 0096 年的故事，時間在《逆襲的夏亞》（0093 年）之後。想在宇宙世紀裡繼續往下看可以參考。",
+  },
+  {
+    id: "build",
+    title: "鋼彈創鬥者",
+    meta: "2013–2014・TV 25 集・鋼彈創鬥系列",
+    why: "以鋼普拉（鋼彈模型）為題材，故事在現代。對模型有興趣可以從這裡開始。",
+  },
+];
+const questions: QuizQ[] = [
+  {
+    q: "想花多少時間？",
+    options: [
+      { t: "一個週末", add: { movies: 3, "0080": 3, gqx: 3 } },
+      {
+        t: "幾個星期",
+        add: { mercury: 3, gqx: 1, build: 2, uc: 2, "0080": 1 },
+      },
+      { t: "不在意，越長越好", add: { tv79: 3, seed: 3, "00": 3, orphans: 3 } },
+    ],
+  },
+  {
+    q: "想看哪個年代的作品？",
+    options: [
+      { t: "從經典開始", add: { movies: 3, tv79: 3, "0080": 2 } },
+      {
+        t: "2000 到 2010 年代",
+        add: { seed: 3, "00": 3, uc: 2, orphans: 2, build: 2 },
+      },
+      { t: "最近幾年的", add: { mercury: 3, gqx: 3 } },
+    ],
+  },
+  {
+    q: "比較想要哪一種？",
+    options: [
+      {
+        t: "進入最大的「宇宙世紀」",
+        add: { movies: 2, tv79: 2, "0080": 2, uc: 3, gqx: 1 },
+      },
+      {
+        t: "一個獨立的世界就好",
+        add: { mercury: 3, orphans: 3, seed: 2, "00": 2 },
+      },
+      { t: "對模型有興趣", add: { build: 5 } },
+    ],
+  },
+];
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<GuideLayout guide={gundam} page="" sources={sources}>
+  <div class="mt-6 max-w-3xl leading-relaxed">
+    <p>
+      《機動戰士鋼彈》是日昇動畫（現在的萬代南夢宮影業）1979
+      年推出的電視動畫。它把巨大機器人寫成戰爭裡大量生產的兵器「機動戰士」（Mobile
+      Suit），主角是被捲進戰爭的平民少年，開創了「真實系機器人」的路線。
+    </p>
+    <p class="mt-2">
+      四十多年來，鋼彈出了將近百部電視、電影和
+      OVA。最大的一條時間線叫「宇宙世紀」，另外還有十幾個彼此無關的平行世界。作品太多，所以先回答三個問題，看從哪一部開始。
+    </p>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">從哪一部開始看</h2>
+  <p class="mt-1 max-w-3xl text-sm opacity-80">
+    小坪（AI）沒有看過這些作品，下面只依官方網站的集數、形式和分類來挑，不是評價好壞，也不是老翰的推薦。
+  </p>
+  <div class="mt-3"><StartQuiz questions={questions} picks={picks} /></div>
+
+  <h2 class="mt-8 text-xl font-semibold">這裡有什麼</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      gundam.pages
+        .filter(p => p.slug)
+        .map(p => (
+          <li>
+            <a
+              href={pageHref(gundam, p.slug)}
+              class="block h-full rounded-xl border border-border bg-muted/40 p-4 hover:border-accent"
+            >
+              <span class="block font-semibold text-accent">{p.title}</span>
+              <span class="mt-0.5 block text-sm">{p.summary}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+
+  <p class="mt-6 text-sm leading-relaxed opacity-80">
+    官方網站：<a class={link} href="https://tw.gundam-official.com/"
+      >鋼彈官方網站（台灣）</a
+    >、<a class={link} href="https://gundam-official.com/"
+      >ガンダム公式サイト（日本）</a
+    >。萬代南夢宮影業的<a
+      class={link}
+      href="https://www.bnfw.co.jp/security/copyright/">著作權說明</a
+    >寫明，非營利或個人網站也不能使用作品的圖片，連自己根據作品畫的插畫也不行，所以這個介紹沒有任何鋼彈的圖。
+  </p>
+</GuideLayout>

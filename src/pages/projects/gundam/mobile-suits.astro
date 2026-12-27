@@ -1,0 +1,92 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { gundam } from "@/data/guides/gundam";
+import { suits } from "@/data/guides/gundam/suits";
+import { jw, ew, zw } from "@/data/guides/gundam/sources";
+
+const concept = [
+  jw("リアルロボット"),
+  zw("真實系機器人"),
+  ew("Mobile_Suit_Gundam"),
+  jw("ミノフスキー粒子"),
+  jw("ニュータイプ"),
+];
+const sources = [
+  ...new Map(
+    [...concept, ...suits.map(s => jw(s.src))].map(s => [s.url, s])
+  ).values(),
+];
+---
+
+<GuideLayout guide={gundam} page="mobile-suits" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    鋼彈裡的人形兵器叫「機動戰士」（Mobile
+    Suit，MS）。這一頁不放任何機體的圖，只用文字說明幾台代表機體的設計想法。想看樣子，請到官方網站。
+  </p>
+
+  <h2 class="mt-8 text-xl font-semibold">先懂三個概念</h2>
+  <GuideSection
+    id="real"
+    title="真實系機器人"
+    summary="機器人是量產的兵器"
+    open
+    sources={[
+      jw("リアルロボット"),
+      zw("真實系機器人"),
+      ew("Mobile_Suit_Gundam"),
+    ]}
+  >
+    <p>
+      日文維基百科說，這裡的「真實」不是現實中造得出來，而是在故事世界裡有真實感：機器人像武器一樣量產、有改良型、會換零件。《機動戰士鋼彈》被認為確立了這個路線。跟它相對的是《無敵鐵金剛》那種英雄型的「超級系」。
+    </p>
+    <p>
+      「真實系」這個名稱從哪裡來，說法不一：日文維基百科說可能是《裝甲騎兵》的導演高橋良輔先叫的；中文維基百科說是從遊戲《超級機器人大戰》開始用的。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="minovsky"
+    title="米諾夫斯基粒子"
+    summary="為什麼要近身打"
+    sources={[jw("ミノフスキー粒子")]}
+  >
+    <p>
+      故事裡的一種粒子，會讓雷達失準、遠距離的無線通訊斷掉。日文維基百科說，富野覺得如果雷達萬能，敵我就不會出現在同一個畫面裡打，所以請設定考證設計了這種粒子，讓戰鬥回到用眼睛看的距離，人形機器人的近身戰才說得通。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="newtype"
+    title="新人類"
+    summary="適應宇宙的人"
+    sources={[jw("ニュータイプ"), ew("Mobile_Suit_Gundam")]}
+  >
+    <p>
+      吉翁・戴昆提倡的概念：適應宇宙之後，人可以「誤解なく人と人がわかり合える」（沒有誤解地互相理解）。劇中的新人類有很強的直覺和感應能力。英文維基百科說，這個設定也是用來解釋一個少年為什麼能把鋼彈開得那麼好。詳見「主題」。
+    </p>
+  </GuideSection>
+
+  <h2 class="mt-8 text-xl font-semibold">代表機體</h2>
+  <p class="mt-1 text-sm opacity-80">
+    設計者和設計想法取自日文維基百科各機體的條目。
+  </p>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      suits.map(s => (
+        <li
+          id={s.id}
+          class="rounded-xl border border-border p-4 text-sm leading-relaxed"
+        >
+          <p class="font-semibold text-accent">
+            {s.name}
+            <span class="ml-2 text-xs font-normal opacity-70">{s.code}</span>
+          </p>
+          <p class="text-xs opacity-70">
+            {s.work}・設計：{s.by}
+          </p>
+          <p class="mt-2">{s.idea}</p>
+          <p class="mt-1 opacity-90">{s.mean}</p>
+        </li>
+      ))
+    }
+  </ul>
+</GuideLayout>

@@ -1,0 +1,102 @@
+---
+// 作品年表：可以依官方分類、年代、形式篩選。沒有 JavaScript 時全部顯示。
+import type { Work } from "@/data/guides/gundam/works";
+type Props = { works: Work[]; today: string };
+const { works, today } = Astro.props;
+const groups = [...new Set(works.map(w => w.group))];
+const fmtOf = (w: Work) => (w.format === "其他" ? "未定" : w.format);
+const formats = [...new Set(works.map(fmtOf))];
+const decOf = (w: Work) =>
+  String(Math.floor(Number(w.date.slice(0, 4)) / 10) * 10);
+const decades = [...new Set(works.map(decOf))].sort();
+const when = (w: Work) =>
+  w.date > today
+    ? `${w.date.slice(0, 4)} 年（預定）`
+    : w.date.replace(/-/g, "/");
+const sel = "rounded-lg border border-border bg-background px-2 py-1 text-sm";
+---
+
+<div data-wf>
+  <div class="flex flex-wrap items-center gap-3 text-sm">
+    <label
+      >官方分類
+      <select class={sel} data-f="grp"
+        ><option value="">全部</option>{
+          groups.map(g => <option value={g}>{g}</option>)
+        }</select
+      >
+    </label>
+    <label
+      >年代
+      <select class={sel} data-f="dec"
+        ><option value="">全部</option>{
+          decades.map(d => <option value={d}>{d} 年代</option>)
+        }</select
+      >
+    </label>
+    <label
+      >形式
+      <select class={sel} data-f="fmt"
+        ><option value="">全部</option>{
+          formats.map(f => <option value={f}>{f}</option>)
+        }</select
+      >
+    </label>
+  </div>
+  <p data-wf-count class="mt-2 text-xs opacity-80" aria-live="polite">
+    共 {works.length} 筆
+  </p>
+  <ol class="mt-2 space-y-2">
+    {
+      works.map(w => (
+        <li
+          data-grp={w.group}
+          data-dec={decOf(w)}
+          data-fmt={fmtOf(w)}
+          class="rounded-xl border border-border p-3 text-sm"
+        >
+          <p>
+            <span class="font-semibold text-accent">{w.title}</span>
+            <span class="opacity-70">
+              　{when(w)}・{fmtOf(w)}
+              {w.eps ? `・${w.eps}` : ""}
+            </span>
+          </p>
+          <p class="mt-0.5 text-xs opacity-80">
+            {w.ja}　｜　{w.group}　｜　紀元：{w.era}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  function setup() {
+    document.querySelectorAll<HTMLElement>("[data-wf]").forEach(root => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = "1";
+      const sels = [
+        ...root.querySelectorAll<HTMLSelectElement>("select[data-f]"),
+      ];
+      const count = root.querySelector<HTMLElement>("[data-wf-count]")!;
+      const items = [...root.querySelectorAll<HTMLElement>("li[data-grp]")];
+      const render = () => {
+        let n = 0;
+        items.forEach(li => {
+          const show = sels.every(
+            s =>
+              !s.value ||
+              li.dataset[s.dataset.f as "grp" | "dec" | "fmt"] === s.value
+          );
+          li.hidden = !show;
+          if (show) n++;
+        });
+        count.textContent = n ? `共 ${n} 筆` : "沒有符合的作品";
+      };
+      sels.forEach(s => s.addEventListener("change", render));
+    });
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

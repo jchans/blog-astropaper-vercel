@@ -1,0 +1,120 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { gundam } from "@/data/guides/gundam";
+import { S, jw } from "@/data/guides/gundam/sources";
+
+const grades = [
+  ["舊套件", "1980 起", "1/144、1/100 等", "還沒有分等級的年代"],
+  ["SD（BB 戰士）", "1987 起", "不標比例", "Q 版二頭身，小而便宜"],
+  [
+    "HG（High Grade）",
+    "1990 起",
+    "1/144",
+    "用不同顏色的塑膠和貼紙，不上漆也能做完",
+  ],
+  ["MG（Master Grade）", "1995 起", "1/100", "做出內部骨架、駕駛艙"],
+  [
+    "PG（Perfect Grade）",
+    "鋼彈的 PG 從 1998 年開始",
+    "1/60",
+    "內部構造很細，有的超過 1000 個零件",
+  ],
+  ["RG（Real Grade）", "2010 起", "1/144", "先組可以動的內部骨架，再裝外甲"],
+  ["EG（Entry Grade）", "2020 起", "1/144", "不用工具也能組"],
+  ["MGEX、PG UNLEASHED", "2020 起", "1/100、1/60", "40 週年推出的高階款"],
+] as const;
+const sources = [
+  jw("ガンプラ"),
+  jw("マスターグレード"),
+  jw("パーフェクトグレード"),
+  jw("ENTRY_GRADE"),
+  S.itm,
+  S.bnPress,
+  S.hw8,
+  jw("バンダイホビーセンター"),
+  S.gbBlog,
+];
+---
+
+<GuideLayout guide={gundam} page="gunpla" sources={sources}>
+  <div class="mt-6 max-w-3xl space-y-2 leading-relaxed">
+    <p>
+      「鋼普拉」（ガンプラ）是鋼彈塑膠模型（Gundam Plastic
+      Model）的簡稱。第一盒是 1980 年 7 月的 1/144 鋼彈，一盒 300
+      日圓；它跟電視重播、劇場版一起，讓提早結束的第一部鋼彈翻身。
+    </p>
+    <p>
+      HOBBY Watch 報導，萬代 2025 年 2 月公布，從 1980 年 7 月到 2024 年 9
+      月，鋼普拉累計出貨超過 8 億個。萬代南夢宮 2020
+      年的新聞稿說，每年的銷售額有一半來自海外。
+    </p>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">等級</h2>
+  <p class="mt-1 text-sm opacity-80">
+    年份取自日文維基百科和官方商品資料；PG 系列最早的一盒其實是 1997
+    年的新世紀福音戰士，所以寫「鋼彈的 PG」。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead
+        ><tr class="border-b border-border"
+          ><th class="py-2 pr-3">等級</th><th class="py-2 pr-3">開始</th><th
+            class="py-2 pr-3">比例</th
+          ><th class="py-2">特色</th></tr
+        ></thead
+      >
+      <tbody>
+        {
+          grades.map(r => (
+            <tr class="border-b border-border/60 align-top">
+              {r.map(c => (
+                <td class="py-2 pr-3">{c}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">更多</h2>
+  <GuideSection
+    id="tech"
+    title="不用膠水、不用上漆"
+    summary="四十年的技術演進"
+    sources={[jw("ガンプラ")]}
+  >
+    <p>
+      日文維基百科整理的幾個重點：同一個顏色的零件放在同一塊框架上，不上漆也接近設定的顏色；後來更進一步，在成形時就把不同顏色做在同一塊框架裡。零件直接卡進去、不用膠水的做法，1988
+      年以後成了標準。關節用軟的聚乙烯零件，1983 年以後很常見。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="factory"
+    title="靜岡的工廠"
+    summary="萬代 Hobby Center"
+    sources={[jw("バンダイホビーセンター")]}
+  >
+    <p>
+      鋼普拉從 1980 年起在靜岡生產。萬代 1969 年買下今井科學的模型工廠，2006 年
+      3 月搬到現在的「萬代 Hobby
+      Center」（靜岡市葵區）。日文維基百科寫，工廠參觀 2019 年起停辦。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="start"
+    title="第一次做"
+    summary="需要什麼工具"
+    sources={[jw("ENTRY_GRADE"), S.gbBlog]}
+  >
+    <p>
+      EG（Entry
+      Grade）的零件不用工具就能拆下來，日文維基百科形容它可以像拼圖一樣組。其他等級最基本的工具是模型用的斜口鉗，用來把零件從框架剪下；官方的
+      THE GUNDAM BASE
+      部落格介紹過入門工具組（斜口鉗、鑷子、零件分離器），也提醒斜口鉗有刀刃，使用時要小心。
+    </p>
+    <p>價格常常變動，這裡不寫。</p>
+  </GuideSection>
+</GuideLayout>

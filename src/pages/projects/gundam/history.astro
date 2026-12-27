@@ -1,0 +1,145 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { gundam } from "@/data/guides/gundam";
+import { S, jw, ew, zw } from "@/data/guides/gundam/sources";
+
+const jMsg = jw("機動戦士ガンダム");
+const eMsg = ew("Mobile_Suit_Gundam");
+const zMsg = zw("機動戰士鋼彈");
+const events = [
+  {
+    id: "1979",
+    y: "1979",
+    t: "首播",
+    s: [jMsg, eMsg, zMsg],
+    p: [
+      "1979 年 4 月 7 日，《機動戰士鋼彈》在名古屋電視台（朝日電視台的聯播網）開播，由日本日昇（Sunrise）製作。",
+      "以前的機器人動畫多半是正義英雄打外星人；這部寫的是國家之間的戰爭，兩邊都是人類。",
+    ],
+  },
+  {
+    id: "cut",
+    y: "1980",
+    t: "提早結束",
+    s: [jMsg, eMsg, zMsg],
+    p: [
+      "原本預定 52 集，最後 43 集就結束，1980 年 1 月 26 日播完最後一集。",
+      "日文和中文維基百科寫的原因是收視率和玩具賣得不好；英文維基百科另外寫到，贊助商（包括玩具商 Clover）一度要砍到 39 集，製作方才爭取到 43 集。首播的平均收視率，名古屋 9.1%、關東 5.3%。",
+    ],
+  },
+  {
+    id: "gunpla",
+    y: "1980",
+    t: "第一盒鋼普拉",
+    s: [jw("ガンプラ"), S.bnPress],
+    p: [
+      "1980 年 7 月 19 日，萬代推出 1/144 的鋼彈模型，一盒 300 日圓，這就是第一盒「鋼普拉」。",
+      "重播讓觀眾越來越多，模型一上架就賣光；1982 年 1 月千葉縣一家百貨公司開門時，約 250 名中小學生衝上手扶梯推擠跌倒，十幾個人受傷。",
+    ],
+  },
+  {
+    id: "movies",
+    y: "1981–1982",
+    t: "劇場版三部曲",
+    s: [jMsg, eMsg, S.offTw],
+    p: [
+      "電視版重新剪輯成三部電影：1981 年 3 月的第一部、7 月的《哀戰士篇》、1982 年 3 月的《相逢宇宙篇》。",
+      "維基百科寫，三部的票房合計約 54.5 億日圓；1982 年重播時，名古屋的平均收視率到 25.7%。原本提早結束的作品就此翻身。",
+    ],
+  },
+  {
+    id: "uc",
+    y: "1985–1993",
+    t: "宇宙世紀的續作",
+    s: [
+      S.offTw,
+      ew("Mobile_Suit_Zeta_Gundam"),
+      ew("Mobile_Suit_Gundam:_Char's_Counterattack"),
+    ],
+    p: [
+      "富野由悠季繼續寫同一個世界：1985 年《Z鋼彈》、1986 年《鋼彈ZZ》、1988 年電影《逆襲的夏亞》、1991 年電影《F91》、1993 年《V鋼彈》。中間還有 OVA《0080》《0083》，寫第一部那場戰爭前後的其他故事。",
+    ],
+  },
+  {
+    id: "alt",
+    y: "1994–2000",
+    t: "不同的世界",
+    s: [S.offTw, ew("Sunrise_(company)"), ew("Turn_A_Gundam")],
+    p: [
+      "1994 年的《機動武鬥傳G鋼彈》第一次離開宇宙世紀，接著是《鋼彈W》（1995）、《鋼彈X》（1996）。同一年（1994 年 2 月），萬代收購了日昇。",
+      "1999 年富野執導《逆A鋼彈》，英文維基百科引他的話，說這部是要「affirmatively accepting all of the Gundam series」，把所有鋼彈都接納進來。",
+    ],
+  },
+  {
+    id: "2000s",
+    y: "2002–2010",
+    t: "SEED 和 00",
+    s: [S.offTw, ew("Mobile_Suit_Gundam_SEED"), ew("Mobile_Suit_Gundam_00")],
+    p: [
+      "2002 年《鋼彈SEED》、2004 年《SEED DESTINY》、2007 年《鋼彈00》，都是新的紀元。2010 年起 OVA《鋼彈UC》回到宇宙世紀。",
+    ],
+  },
+  {
+    id: "2010s",
+    y: "2011–2019",
+    t: "鐵血孤兒、創鬥者",
+    s: [S.offTw],
+    p: [
+      "2013 年《鋼彈創鬥者》以鋼普拉對戰為題材；2015 年《鐵血孤兒》開播；2015 年起安彥良和把自己的漫畫《THE ORIGIN》做成動畫。",
+    ],
+  },
+  {
+    id: "2020s",
+    y: "2021–",
+    t: "水星的魔女、GQuuuuuuX",
+    s: [
+      S.offTw,
+      ew("Mobile_Suit_Gundam_SEED_Freedom"),
+      jw("機動戦士Gundam_GQuuuuuuX"),
+      ew("Mobile_Suit_Gundam_GQuuuuuuX"),
+    ],
+    p: [
+      "2021 年電影《閃光的哈薩威》、2022 年《水星的魔女》、2024 年電影《SEED FREEDOM》。",
+      "2025 年的《GQuuuuuuX》是日昇第一次和 Studio Khara（カラー）合作，鶴卷和哉執導，設定是宇宙世紀的平行世界。",
+    ],
+  },
+  {
+    id: "bnfw",
+    y: "2022",
+    t: "日昇改名",
+    s: [jw("バンダイナムコフィルムワークス"), ew("Bandai_Namco_Filmworks")],
+    p: [
+      "2022 年 4 月 1 日，日昇合併萬代南夢宮集團的影像事業，改名「萬代南夢宮影業」（Bandai Namco Filmworks）。「Sunrise」保留成動畫製作的品牌。",
+      "英文維基百科寫，2025 年宣布和美國的 Legendary Pictures 合作拍真人電影。",
+    ],
+  },
+];
+const sources = [
+  ...new Map(events.flatMap(e => e.s).map(s => [s.url, s])).values(),
+];
+---
+
+<GuideLayout guide={gundam} page="history" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    第一部鋼彈播出時收視不好、被提早結束，後來靠重播、模型和電影翻身，變成四十多年的系列。點開每一段看細節。
+  </p>
+  <ol class="mt-4 space-y-3 border-l-2 border-accent/40 pl-4">
+    {
+      events.map((e, i) => (
+        <li>
+          <GuideSection
+            id={e.id}
+            title={`${e.y}　${e.t}`}
+            sources={e.s}
+            open={i < 1}
+          >
+            {e.p.map(p => (
+              <p>{p}</p>
+            ))}
+          </GuideSection>
+        </li>
+      ))
+    }
+  </ol>
+</GuideLayout>

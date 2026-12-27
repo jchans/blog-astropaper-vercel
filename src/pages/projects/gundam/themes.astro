@@ -1,0 +1,86 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { gundam } from "@/data/guides/gundam";
+import { S, jw, ew, zw } from "@/data/guides/gundam/sources";
+
+const sources = [
+  jw("機動戦士ガンダム"),
+  zw("機動戰士鋼彈"),
+  ew("Mobile_Suit_Gundam"),
+  S.ann2009,
+  S.ann2026,
+  jw("ニュータイプ"),
+  jw("富野由悠季"),
+  S.cbChild,
+  jw("ブライト・ノア"),
+  jw("ランバ・ラル"),
+];
+---
+
+<GuideLayout guide={gundam} page="themes" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    鋼彈常被拿來討論的三個主題。這裡盡量引用富野由悠季本人的訪談；評論的部分寫明是誰說的。
+  </p>
+  <GuideSection
+    id="war"
+    title="戰爭沒有絕對的好人"
+    summary="敵人也是人"
+    open
+    sources={[
+      jw("機動戦士ガンダム"),
+      ew("Mobile_Suit_Gundam"),
+      S.ann2009,
+      S.ann2026,
+    ]}
+  >
+    <p>
+      日文維基百科說，這部作品離開了「勸善懲惡、和外星人打仗」的套路，寫「国家間の紛争による人間どうしの戦争」（國家之間的紛爭造成的、人和人的戰爭）。中文維基百科也說，它打破了好人打壞人的模式，正派角色也各有缺點。
+    </p>
+    <p>
+      富野在 2009 年的記者會說：「What we were trying to do was tell the story
+      of a war」，而且兩邊陣營「they are both viewed equally」。2026
+      年他在《Animage》的專欄提到，有些粉絲說出贊成戰爭的話，是「perhaps missed
+      the crux」（可能沒抓到重點）。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="newtype"
+    title="新人類：人能不能互相理解"
+    summary="希望和失敗"
+    sources={[jw("ニュータイプ"), jw("富野由悠季"), S.ann2009]}
+  >
+    <p>
+      新人類的定義是「誤解なく人と人がわかり合える」。可是在故事裡，能互相感應的人卻在戰場上彼此為敵。日文維基百科說，第一部對新人類寫得充滿希望，從《Z鋼彈》開始轉向悲劇。
+    </p>
+    <p>
+      富野自己也不滿意這個概念：日文維基百科引他 2002
+      年的話「『ニュータイプ』は失敗だった」（新人類是失敗的）；2009 年他說「it
+      was very difficult to precisely define what “newtype”
+      meant」。日文維基百科也寫到，安彥良和不認同這個概念。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="boys"
+    title="少年兵和大人"
+    summary="普通的少年被迫上戰場"
+    sources={[
+      jw("機動戦士ガンダム"),
+      S.cbChild,
+      jw("ブライト・ノア"),
+      jw("ランバ・ラル"),
+      S.ann2009,
+    ]}
+  >
+    <p>
+      日文維基百科說，主角不是熱血英雄，而是會鬧彆扭、害怕、逃跑的普通人。ComicBook.com
+      轉述富野接受日本廣播節目的訪問：他知道太平洋戰爭末期有少年兵，所以「made a
+      conscious effort to put a boy named Amuro in Gundam」。
+    </p>
+    <p>
+      身邊的大人也不完美：艦長布萊特自己也才 19
+      歲；敵方的蘭巴・拉爾讓阿姆羅想著「要贏過那個人」。富野說，他們沒有因為觀眾是小孩就把故事寫簡單：「That's
+      not the approach that we took at all」。
+    </p>
+  </GuideSection>
+</GuideLayout>

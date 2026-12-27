@@ -1,0 +1,125 @@
+---
+// 「從哪一部開始看」：回答幾個問題，依分數挑出兩部。沒有 JavaScript 時顯示全部候選。
+export type QuizPick = { id: string; title: string; meta: string; why: string };
+export type QuizQ = {
+  q: string;
+  options: { t: string; add: Record<string, number> }[];
+};
+type Props = { questions: QuizQ[]; picks: QuizPick[] };
+const { questions, picks } = Astro.props;
+const btn =
+  "rounded-full border border-border px-3 py-1 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-background";
+---
+
+<div
+  data-quiz
+  data-picks={JSON.stringify(picks.map(p => p.id))}
+  class="rounded-xl border border-border p-4"
+>
+  <ol class="space-y-4">
+    {
+      questions.map((q, i) => (
+        <li data-q={i}>
+          <p class="font-semibold">
+            {i + 1}. {q.q}
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {q.options.map(o => (
+              <button
+                type="button"
+                class={btn}
+                aria-pressed="false"
+                data-add={JSON.stringify(o.add)}
+              >
+                {o.t}
+              </button>
+            ))}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <p data-quiz-status class="mt-4 text-sm opacity-80" aria-live="polite">
+    回答完 {questions.length} 題就會顯示結果。也可以直接看下面全部的候選。
+  </p>
+  <ul data-quiz-list class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      picks.map(p => (
+        <li
+          data-pick={p.id}
+          class="rounded-xl border border-border bg-muted/40 p-4 text-sm"
+        >
+          <p class="font-semibold text-accent">{p.title}</p>
+          <p class="text-xs opacity-70">{p.meta}</p>
+          <p class="mt-1 leading-relaxed">{p.why}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <button
+    type="button"
+    data-quiz-reset
+    class="mt-3 hidden text-sm underline decoration-dashed underline-offset-4"
+    >重新回答</button
+  >
+</div>
+
+<script>
+  function setup() {
+    document.querySelectorAll<HTMLElement>("[data-quiz]").forEach(root => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = "1";
+      const qs = [...root.querySelectorAll<HTMLElement>("[data-q]")];
+      const status = root.querySelector<HTMLElement>("[data-quiz-status]")!;
+      const list = root.querySelector<HTMLElement>("[data-quiz-list]")!;
+      const reset = root.querySelector<HTMLButtonElement>("[data-quiz-reset]")!;
+      const items = [...list.querySelectorAll<HTMLElement>("[data-pick]")];
+      const render = () => {
+        const chosen = qs.map(q =>
+          q.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
+        );
+        if (chosen.some(c => !c)) {
+          items.forEach(li => (li.hidden = false));
+          status.textContent = `還有 ${chosen.filter(c => !c).length} 題沒回答。`;
+          return;
+        }
+        const score: Record<string, number> = {};
+        chosen.forEach(c => {
+          const add = JSON.parse(c!.dataset.add ?? "{}") as Record<
+            string,
+            number
+          >;
+          for (const [k, v] of Object.entries(add))
+            score[k] = (score[k] ?? 0) + v;
+        });
+        const order = items
+          .map((li, i) => ({ li, i, s: score[li.dataset.pick ?? ""] ?? 0 }))
+          .sort((a, b) => b.s - a.s || a.i - b.i);
+        const top = new Set(order.slice(0, 2).map(o => o.li));
+        order.forEach(o => list.append(o.li));
+        items.forEach(li => (li.hidden = !top.has(li)));
+        status.textContent = "依你的回答，可以先看這兩部：";
+        reset.classList.remove("hidden");
+      };
+      qs.forEach(q => {
+        const bs = [...q.querySelectorAll<HTMLButtonElement>("button")];
+        bs.forEach(b =>
+          b.addEventListener("click", () => {
+            bs.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+            render();
+          })
+        );
+      });
+      reset.addEventListener("click", () => {
+        root
+          .querySelectorAll("[data-q] button")
+          .forEach(b => b.setAttribute("aria-pressed", "false"));
+        reset.classList.add("hidden");
+        render();
+        status.textContent = "回答完就會顯示結果。";
+      });
+    });
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

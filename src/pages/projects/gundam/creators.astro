@@ -1,0 +1,75 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { gundam } from "@/data/guides/gundam";
+import { jw, ew } from "@/data/guides/gundam/sources";
+
+const people = [
+  {
+    id: "tomino",
+    name: "富野由悠季",
+    sum: "1941 年生・原作、導演",
+    s: [jw("富野由悠季"), ew("Yoshiyuki_Tomino")],
+    p: [
+      "1941 年生於神奈川縣小田原市，1964 年進手塚治虫的虫製作公司，參與《原子小金剛》。1982 年起用「富野由悠季」這個名字（本名富野喜幸）。",
+      "第一部鋼彈的導演，之後執導《Z鋼彈》《ZZ》《逆襲的夏亞》《F91》《V鋼彈》《逆A鋼彈》《G之復國運動》。鋼彈系列的原作掛「矢立肇・富野由悠季」。",
+      "因為作品結尾常讓主要角色接連死去，被叫作「皆殺しの富野」；英文維基百科寫成「Kill 'Em All Tomino」。富野本人反駁：「全然違います。発想が逆なんです」（完全不對，想法是反過來的）。",
+    ],
+  },
+  {
+    id: "yasuhiko",
+    name: "安彥良和",
+    sum: "1947 年生・角色設計、作畫監督",
+    s: [jw("安彦良和")],
+    p: [
+      "1947 年生於北海道。第一部鋼彈的角色設計和作畫監督；製作期間生病住院約五個月，最後 10 集沒有參加。",
+      "2001 到 2011 年在《鋼彈 Ace》連載漫畫《機動戰士鋼彈 THE ORIGIN》，重新畫第一部的故事，累計超過 1000 萬本；2015 年起擔任動畫版《THE ORIGIN》的總導演，2022 年執導電影《庫克羅斯・德安之島》。",
+    ],
+  },
+  {
+    id: "okawara",
+    name: "大河原邦男",
+    sum: "1947 年生・機械設計",
+    s: [jw("大河原邦男")],
+    p: [
+      "1947 年生於東京都稻城市。1972 年進龍之子製作公司，在《科學小飛俠》掛名「機械設計」，被稱為動畫界第一位專門的機械設計師。",
+      "設計了鋼彈、薩克，後來也參與《鋼彈W》《鋼彈SEED》等。他說自己要當「監督が求めているものを提供する完璧な職人」（提供導演想要的東西的完美工匠）。",
+    ],
+  },
+  {
+    id: "yatate",
+    name: "矢立肇",
+    sum: "不是真人",
+    s: [jw("矢立肇")],
+    p: [
+      "日昇動畫企畫部共用的筆名，日文維基百科說它「実在する特定の個人ではなく、主に版権管理のために使われる名称」（不是特定的真人，主要用來管理版權）。名字取自松尾芭蕉《奧之細道》裡的「矢立ての初め」。",
+    ],
+  },
+];
+const sources = [
+  ...new Map(people.flatMap(p => p.s).map(s => [s.url, s])).values(),
+];
+---
+
+<GuideLayout guide={gundam} page="creators" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    做出第一部鋼彈的人。這裡不放照片，生平取自維基百科。
+  </p>
+  <div class="mt-4">
+    {
+      people.map((x, i) => (
+        <GuideSection
+          id={x.id}
+          title={x.name}
+          summary={x.sum}
+          sources={x.s}
+          open={i < 1}
+        >
+          {x.p.map(p => (
+            <p>{p}</p>
+          ))}
+        </GuideSection>
+      ))
+    }
+  </div>
+</GuideLayout>

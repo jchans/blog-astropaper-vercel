@@ -1,0 +1,163 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import RelationMap, {
+  type RNode,
+  type REdge,
+} from "@/components/guide/gundam/RelationMap.astro";
+import { gundam } from "@/data/guides/gundam";
+import { S, jw, zw } from "@/data/guides/gundam/sources";
+
+const nodes: RNode[] = [
+  { id: "degwin", name: "德金・薩比", x: 200, y: 45, side: "zeon" },
+  { id: "gihren", name: "基連", x: 50, y: 165, side: "zeon" },
+  { id: "dozle", name: "多茲爾", x: 250, y: 165, side: "zeon" },
+  { id: "kycilia", name: "基西莉亞", x: 150, y: 165, side: "zeon" },
+  { id: "garma", name: "加爾馬", x: 350, y: 165, side: "zeon" },
+  { id: "daikun", name: "吉翁・戴昆", x: 570, y: 45, side: "other" },
+  { id: "char", name: "夏亞", x: 490, y: 165, side: "zeon" },
+  { id: "sayla", name: "雪拉", x: 650, y: 165, side: "fed" },
+  { id: "ramba", name: "蘭巴・拉爾", x: 250, y: 400, side: "zeon" },
+  { id: "lalah", name: "拉拉", x: 490, y: 300, side: "zeon" },
+  { id: "amuro", name: "阿姆羅", x: 650, y: 300, side: "fed" },
+  { id: "bright", name: "布萊特", x: 610, y: 410, side: "fed" },
+];
+const edges: REdge[] = [
+  { a: "degwin", b: "gihren", label: "父子" },
+  { a: "degwin", b: "dozle", label: "父子" },
+  { a: "degwin", b: "kycilia", label: "父女" },
+  { a: "degwin", b: "garma", label: "父子" },
+  { a: "degwin", b: "daikun", label: "昔日的盟友" },
+  { a: "daikun", b: "char", label: "父子" },
+  { a: "daikun", b: "sayla", label: "父女" },
+  { a: "char", b: "sayla", label: "親兄妹" },
+  { a: "char", b: "garma", label: "軍校好友" },
+  { a: "char", b: "amuro", label: "宿敵" },
+  { a: "char", b: "lalah", label: "互相愛慕" },
+  { a: "lalah", b: "amuro", label: "新人類的共鳴" },
+  { a: "ramba", b: "dozle", label: "上司" },
+  { a: "ramba", b: "amuro", label: "交手" },
+  { a: "bright", b: "amuro", label: "艦長和部下" },
+  { a: "sayla", b: "amuro", label: "同在白色基地" },
+];
+const names = [
+  ["アムロ・レイ", "阿姆羅・雷", "阿寶（舊譯）", "阿姆罗"],
+  ["シャア・アズナブル", "夏亞・阿茲納布爾", "馬沙", "夏亚"],
+  ["セイラ・マス", "雪拉・瑪斯（官方網站的作品名用「雪拉」）", "雪拉", "塞拉"],
+  ["ブライト・ノア", "布萊特・諾亞", "林有德", "布莱特"],
+  ["ランバ・ラル", "蘭巴・拉爾", "賴孝忠", "兰巴·拉尔"],
+] as const;
+const sources = [
+  zw("薩比家"),
+  zw("夏亞·阿茲納布爾"),
+  jw("セイラ・マス"),
+  jw("アムロ・レイ"),
+  jw("ブライト・ノア"),
+  jw("ララァ・スン"),
+  jw("ランバ・ラル"),
+  jw("デギン・ソド・ザビ"),
+  jw("ギレン・ザビ"),
+  jw("キシリア・ザビ"),
+  jw("ドズル・ザビ"),
+  jw("ガルマ・ザビ"),
+  jw("エゥーゴ"),
+  jw("ティターンズ"),
+  zw("機動戰士Z鋼彈"),
+  S.offTw,
+];
+---
+
+<GuideLayout guide={gundam} page="factions" sources={sources}>
+  <div class="mt-6 max-w-3xl space-y-2 leading-relaxed">
+    <p>
+      第一部鋼彈的戰爭是<strong>地球聯邦</strong>對<strong>吉翁公國</strong
+      >。主角阿姆羅是聯邦這邊的平民少年，被捲進戰爭，坐上戰艦「白色基地」作戰；吉翁那邊由薩比家掌權，王牌駕駛員夏亞是阿姆羅的宿敵。
+    </p>
+    <p class="text-sm opacity-80">
+      關係圖只畫故事一開始就知道、或很早就揭曉的關係。誰最後怎麼了，收在下面「有劇情透露」的段落裡。人名用台灣常見的寫法，台灣代理商的官方譯名沒有找到完整的對照表。
+    </p>
+  </div>
+  <div class="mt-4">
+    <RelationMap title="一年戰爭的主要人物關係圖" nodes={nodes} edges={edges} />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">勢力</h2>
+  <GuideSection
+    id="federation"
+    title="地球聯邦"
+    summary="統治地球和殖民地的政府"
+    sources={[jw("一年戦争")]}
+  >
+    <p>
+      一年戰爭裡的聯邦軍一開始被吉翁的機動戰士打得很慘，後來才開發出自己的機動戰士「鋼彈」。白色基地是載著鋼彈的戰艦。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="zeon"
+    title="吉翁公國"
+    summary="殖民地 Side 3 的國家，薩比家掌權"
+    sources={[jw("ジオン公国"), jw("デギン・ソド・ザビ")]}
+  >
+    <p>
+      原本是吉翁・戴昆建立的共和國。戴昆死後，德金・薩比改成公國、自己當公王，國號沿用「吉翁」，表示自己是戴昆的正統繼承人。德金的四個子女分別掌管軍隊。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="z-era"
+    title="《Z鋼彈》的時代"
+    summary="幽谷 對 迪坦斯"
+    sources={[jw("エゥーゴ"), jw("ティターンズ"), zw("機動戰士Z鋼彈")]}
+  >
+    <p>
+      一年戰爭之後，聯邦軍在 U.C.0083
+      成立了以「掃蕩吉翁殘黨」為名的菁英部隊「迪坦斯」。反對迪坦斯的聯邦軍人組成「幽谷」（A.E.U.G.），兩邊打起內戰。中文維基百科稱迪坦斯是「獨裁精英組織」。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="spoilers"
+    title="人物的下場"
+    summary="第一部的結局"
+    spoiler
+    sources={[
+      jw("ギレン・ザビ"),
+      jw("キシリア・ザビ"),
+      jw("ドズル・ザビ"),
+      jw("ララァ・スン"),
+      jw("シャア・アズナブル"),
+    ]}
+  >
+    <p>
+      薩比家幾乎在一年戰爭中全滅：多茲爾在所羅門被阿姆羅的鋼彈擊敗；德金私下想和聯邦談和，被基連用殖民衛星雷射砲一起轟掉；基西莉亞在阿・巴瓦・庫射殺基連，最後又被夏亞射殺。加爾馬更早就死在夏亞設下的圈套裡。
+    </p>
+    <p>
+      拉拉為了保護夏亞，被阿姆羅的鋼彈擊中而死。夏亞和阿姆羅之後一直糾纏到電影《逆襲的夏亞》（U.C.0093）。
+    </p>
+  </GuideSection>
+
+  <h2 class="mt-8 text-xl font-semibold">各地的譯名</h2>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead
+        ><tr class="border-b border-border"
+          ><th class="py-2 pr-3">日文</th><th class="py-2 pr-3">台灣常見</th><th
+            class="py-2 pr-3">香港</th
+          ><th class="py-2">中國大陸</th></tr
+        ></thead
+      >
+      <tbody>
+        {
+          names.map(r => (
+            <tr class="border-b border-border/60 align-top">
+              {r.map(c => (
+                <td class="py-2 pr-3">{c}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-xs opacity-80">
+    譯名取自中文維基百科；「阿寶」是香港早期電視的譯名，沒有找到可靠的來源核對。
+  </p>
+</GuideLayout>

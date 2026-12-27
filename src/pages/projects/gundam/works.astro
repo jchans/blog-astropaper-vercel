@@ -1,0 +1,33 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import WorksFilter from "@/components/guide/gundam/WorksFilter.astro";
+import { gundam } from "@/data/guides/gundam";
+import { works } from "@/data/guides/gundam/works";
+import { S, ew, zw } from "@/data/guides/gundam/sources";
+
+const sources = [S.offTw, S.offJa, ew("Gundam"), zw("鋼彈系列作品")];
+---
+
+<GuideLayout guide={gundam} page="works" sources={sources}>
+  <div class="mt-6 max-w-3xl space-y-2 text-sm leading-relaxed">
+    <p>
+      這份年表照鋼彈官方網站的作品一覽整理，共 {works.length} 筆，包含電視、電影、OVA、網路動畫和
+      SD 鋼彈。作品名用台灣官方網站的寫法，日期是官方資料上的日期（大多是首播或上映日）。
+    </p>
+    <p>
+      官方把作品分成四類：<strong>宇宙世紀系列</strong
+      >（第一部開始的時間線，官方也把《逆A鋼彈》《G之復國運動》放在這裡）、<strong
+        >其他紀元系列</strong
+      >（各自獨立的平行世界）、<strong>鋼彈創鬥系列</strong
+      >（以鋼彈模型為題材）、<strong>SD鋼彈系列</strong>（Q
+      版）。「紀元」那一欄是小坪（AI）依維基百科補的。
+    </p>
+  </div>
+  <div class="mt-4"><WorksFilter works={works} today={gundam.checkedAt} /></div>
+  <p class="mt-3 text-xs leading-relaxed opacity-80">
+    資料讀取日 {gundam.checkedAt}。2027 年的作品是預定；《SEED FREEDOM
+    ZERO》的日期，台灣官方網站寫 2027 年 2 月 1 日、日本官方網站寫 1 月 15
+    日，可能是兩地上映日不同。《機動戰士鋼彈NT》台灣官方網站寫英文片名「Mobile
+    Suit Gundam Narrative」。
+  </p>
+</GuideLayout>

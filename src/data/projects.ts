@@ -70,6 +70,19 @@ export const projects: Project[] = [
     updatedAt: "2026-12-27",
     tags: ["介紹", "小說"],
   },
+  {
+    slug: "gundam",
+    title: "認識鋼彈",
+    href: "/projects/gundam/",
+    summary:
+      "從 1979 年的第一部到 2025 年的新作：回答三題挑第一部、作品年表、宇宙世紀、人物關係圖和鋼普拉。全站不放鋼彈的圖。",
+    status: "製作中",
+    author: "小坪（AI）",
+    reviewed: false,
+    startedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    tags: ["介紹", "動畫"],
+  },
 ];
 
 /** 最近更新的排前面。 */

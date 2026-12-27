@@ -1,0 +1,145 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { gundam } from "@/data/guides/gundam";
+import { S, jw, ew, zw } from "@/data/guides/gundam/sources";
+
+const uc = [
+  { y: "U.C.0001", t: "宇宙世紀元年：開始移民到太空殖民地的那一年。", w: "" },
+  {
+    y: "U.C.0058",
+    t: "吉翁・茲姆・戴昆在殖民地 Side 3 宣布建立共和國。",
+    w: "",
+  },
+  {
+    y: "U.C.0069",
+    t: "德金・薩比宣布改成「吉翁公國」，自己當公王（另有 0062、0078 年的說法）。",
+    w: "",
+  },
+  {
+    y: "U.C.0079",
+    t: "一年戰爭：1 月 3 日吉翁公國向地球聯邦宣戰。開戰第一週，吉翁把一座殖民地丟向地球，殘骸落在澳洲雪梨。",
+    w: "機動戰士鋼彈、0080、第08MS小隊、THE ORIGIN 等",
+  },
+  {
+    y: "U.C.0080",
+    t: "一年戰爭結束（停戰日有 1 月 1 日和 1 月 3 日兩種寫法）。日文維基百科寫，全人類約 110 億人死了約 55 億。",
+    w: "機動戰士鋼彈",
+  },
+  {
+    y: "U.C.0083",
+    t: "迪拉茲紛爭：吉翁的殘黨搶走試作鋼彈、又讓殖民地墜落，事後被說成運送途中的意外。同年聯邦軍成立菁英部隊「迪坦斯」。",
+    w: "0083 STARDUST MEMORY",
+  },
+  {
+    y: "U.C.0087–0088",
+    t: "格里普斯戰役：反地球聯邦組織「幽谷」對上迪坦斯，等於聯邦軍的內戰。",
+    w: "Z鋼彈",
+  },
+  { y: "U.C.0088–0089", t: "第一次新吉翁戰爭。", w: "鋼彈ZZ" },
+  { y: "U.C.0093", t: "第二次新吉翁戰爭（夏亞的反亂）。", w: "逆襲的夏亞" },
+  { y: "U.C.0096", t: "拉普拉斯事變。", w: "鋼彈UC、鋼彈NT（0097）" },
+  { y: "U.C.0105", t: "馬法提動亂（有的資料寫 0104 年）。", w: "閃光的哈薩威" },
+  { y: "U.C.0123", t: "宇宙巴比倫建國戰爭。", w: "F91" },
+  { y: "U.C.0153", t: "贊斯卡爾戰爭。", w: "V鋼彈" },
+];
+const eras = [
+  ["FC（未來世紀）", "機動武鬥傳G鋼彈（1994）", ""],
+  ["AC（後殖民紀元）", "新機動戰記鋼彈W（1995）、無盡的華爾滋（1997）", ""],
+  [
+    "AW（戰後紀元）",
+    "機動新世紀鋼彈X（1996）",
+    "殖民地墜落把地球毀掉之後的世界。",
+  ],
+  [
+    "CC（正曆）",
+    "逆A鋼彈（1999）",
+    "遙遠的未來。官方網站把它放在宇宙世紀系列。",
+  ],
+  [
+    "CE（宇宙紀元）",
+    "鋼彈SEED（2002）、SEED DESTINY（2004）、SEED FREEDOM（2024）",
+    "",
+  ],
+  ["AD（西元）", "鋼彈00（2007）", "西元 2307 年。"],
+  ["AG", "鋼彈AGE（2011）", "三代駕駛員、橫跨百年的戰爭。"],
+  [
+    "RC（再建世紀）",
+    "G之復國運動（2014）",
+    "宇宙世紀的記憶已經淡去的時代。官方網站也把它放在宇宙世紀系列。",
+  ],
+  ["PD（災後紀元）", "鐵血孤兒（2015）", ""],
+  [
+    "AS（星元）",
+    "水星的魔女（2022）",
+    "Ad Stella 是拉丁文，意思是「向著星星」。",
+  ],
+] as const;
+const sources = [
+  jw("宇宙世紀"),
+  jw("一年戦争"),
+  jw("ジオン公国"),
+  zw("宇宙世紀"),
+  ew("Universal_Century"),
+  ew("One_Year_War"),
+  zw("鋼彈系列作品"),
+  ew("Gundam"),
+  jw("機動戦士ガンダム_水星の魔女"),
+  jw("Gのレコンギスタ"),
+  S.offTw,
+];
+---
+
+<GuideLayout guide={gundam} page="world" sources={sources}>
+  <div class="mt-6 max-w-3xl space-y-2 leading-relaxed">
+    <p>
+      鋼彈的故事分成好幾個互不相干的「紀元」，每個紀元有自己的年號。最大的一個是第一部開始的<strong
+        >宇宙世紀</strong
+      >（Universal
+      Century，U.C.）：人類移民到太空殖民地之後，殖民地和地球之間一再打仗。
+    </p>
+    <p class="text-sm opacity-80">
+      下面只寫到「哪一年發生了哪場戰爭」，不寫戰爭的結局和人物的下場。年份取自維基百科，同一件事不同資料寫法不同的，兩種都列。
+    </p>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">宇宙世紀年表</h2>
+  <ol class="mt-3 space-y-2 border-l-2 border-accent/40 pl-4">
+    {
+      uc.map(e => (
+        <li class="rounded-xl border border-border p-3 text-sm leading-relaxed">
+          <span class="font-semibold text-accent">{e.y}</span>　{e.t}
+          {e.w && (
+            <span class="mt-0.5 block text-xs opacity-80">作品：{e.w}</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 class="mt-10 text-xl font-semibold">其他紀元</h2>
+  <p class="mt-1 text-sm opacity-80">
+    英文維基百科說，每個紀元都從一件劇烈的大事之後開始算。設定說明只寫查得到來源的。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead
+        ><tr class="border-b border-border"
+          ><th class="py-2 pr-3">紀元</th><th class="py-2 pr-3">作品</th><th
+            class="py-2">說明</th
+          ></tr
+        ></thead
+      >
+      <tbody>
+        {
+          eras.map(r => (
+            <tr class="border-b border-border/60 align-top">
+              <td class="py-2 pr-3 font-semibold whitespace-nowrap">{r[0]}</td>
+              <td class="py-2 pr-3">{r[1]}</td>
+              <td class="py-2">{r[2] || "—"}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</GuideLayout>
