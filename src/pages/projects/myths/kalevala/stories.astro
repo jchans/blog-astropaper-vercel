@@ -1,0 +1,107 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { kalevala } from "@/data/guides/myths/kalevala";
+import { S } from "@/data/guides/myths/kalevala/sources";
+
+/** [id, 標題, 篇次, 大意, 引文, 引文中文] */
+const st: [string, string, string, string, string, string][] = [
+  [
+    "creation",
+    "創世",
+    "第 1 篇",
+    "大氣的女兒伊爾瑪達爾降到海裡，被風浪受孕，成為水之母。一隻小水鴨在她的膝上築巢下蛋，蛋破了，碎片變成大地和天空。萬奈摩寧從她身上出生，在浪裡漂了很久才上岸。",
+    "From the cracked egg's lower fragment, / Now the solid earth was fashioned, / From the cracked egg's upper fragment, / Rose the lofty arch of heaven",
+    "破蛋的下半變成堅實的大地，上半升起成為高高的天穹。",
+  ],
+  [
+    "joukahainen",
+    "尤卡海寧的挑戰",
+    "第 3 篇",
+    "年輕的尤卡海寧找萬奈摩寧比歌，萬奈摩寧用歌把他唱進沼澤。尤卡海寧走投無路，答應把妹妹愛諾嫁給他。",
+    "Joukahainen, in great distress, finally offers his sister Aino in marriage to Vainamoinen",
+    "尤卡海寧走投無路，最後答應把妹妹愛諾嫁給萬奈摩寧。（Kirby 的提要）",
+  ],
+  [
+    "aino",
+    "愛諾的命運",
+    "第 4 篇",
+    "愛諾不願嫁給老人，一直哭。她到海邊去洗澡，消失在水裡。",
+    "Aino continues to weep, and declares that she will never take a very old man as her husband",
+    "愛諾一直哭，說她絕不嫁給很老的人。",
+  ],
+  [
+    "sampo",
+    "打造三寶磨",
+    "第 10 篇",
+    "鐵匠伊爾瑪利寧為波赫約拉打造三寶磨，波赫約拉的女主人婁希把它藏進山裡。",
+    "He forges the Sampo, and the Mistress of Pohjola conceals it in the Rocky Mountain of Pohjola",
+    "他打造了三寶磨，波赫約拉的女主人把它藏進波赫約拉的石山裡。",
+  ],
+  [
+    "lemminkainen",
+    "勒明蓋寧之死和復活",
+    "第 14–15 篇",
+    "勒明蓋寧到波赫約拉求親，被要求去冥界 Tuonela 的河上射天鵝，結果被埋伏的牧人殺死。他的母親拿著長耙到冥河的瀑布下撈起他的屍體，用咒語和藥膏讓他復活。",
+    "Lemminkainen's mother goes with a long rake in her hand under the cataract of Tuoni",
+    "勒明蓋寧的母親手拿長耙，到冥河的瀑布下面去。",
+  ],
+  [
+    "kullervo",
+    "古勒沃",
+    "第 31–36 篇",
+    "古勒沃的家族被叔叔 Untamo 消滅，他被賣給伊爾瑪利寧當奴隸。後來他在路上遇到失散多年、彼此不認得的妹妹，把她拉上雪橇；妹妹知道他是誰之後投河自盡。古勒沃報了仇，最後用自己的劍自殺。",
+    "ends his remorse by killing himself with his own sword",
+    "用自己的劍自殺，結束了悔恨。（第 36 篇的提要）",
+  ],
+  [
+    "fight",
+    "爭奪三寶磨",
+    "第 42–43 篇",
+    "萬奈摩寧等人從波赫約拉偷走三寶磨。婁希化成巨鳥追來，在搶奪中三寶磨掉進湖裡碎了。萬奈摩寧把沖上岸的碎片收集起來種下，希望帶來好運。",
+    "the Mistress of Pohjola succeeds in dragging the Sampo from the boat into the lake, where it breaks to pieces",
+    "波赫約拉的女主人把三寶磨從船上拖進湖裡，三寶磨碎了。",
+  ],
+  [
+    "marjatta",
+    "瑪麗雅達和萬奈摩寧離去",
+    "第 50 篇",
+    "處女瑪麗雅達吞了一顆越橘，生下一個男孩。老人為男孩施洗，立他為卡累利阿的王；萬奈摩寧很不高興，坐銅船離開，留下他的琴和歌。",
+    "He sails away in a copper boat to a land between earth and heaven, but he leaves behind his kantele and his great songs",
+    "他坐著銅船航向天地之間的地方，但留下了他的琴和偉大的歌。",
+  ],
+];
+const src = [S.kirby1, S.kirby2];
+---
+
+<GuideLayout guide={kalevala} page="stories" sources={src}>
+  <p class="mt-6 leading-relaxed">
+    下面照 1849 年版的篇次（runo）挑八段介紹。這是 Lönnrot
+    排出來的順序；民間詩歌裡，這些故事多半是分開唱的，各地的說法也不一樣（見「跟民間詩的差別」）。引文是
+    Kirby 英譯的詩句或每篇開頭的提要。
+  </p>
+  <div class="mt-4">
+    {
+      st.map(([id, t, n, body, q, zh], i) => (
+        <GuideSection
+          id={id}
+          title={t}
+          summary={n}
+          open={i === 0}
+          sources={src}
+        >
+          <p>{body}</p>
+          <p class="mt-2 border-l-4 border-accent pl-3">
+            「{q}」<br />
+            <span class="text-sm">{zh}</span>
+          </p>
+        </GuideSection>
+      ))
+    }
+  </div>
+  <p class="mt-4 text-sm leading-relaxed opacity-90">
+    Kirby 在第 50
+    篇的註裡說，這一篇看起來是在薩滿傳說上覆蓋了一層基督教；瑪麗雅達（Marjatta）的名字雖然像瑪利亞，但他認為其實來自
+    marja（漿果）。這是 1907 年譯者的看法，不是今天學界的定論。
+  </p>
+</GuideLayout>

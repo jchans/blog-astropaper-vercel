@@ -1,0 +1,87 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { kalevala } from "@/data/guides/myths/kalevala";
+import { S } from "@/data/guides/myths/kalevala/sources";
+
+const sec = {
+  creation: [S.inkila, S.kirby1, S.wIlmatar],
+  sampo: [S.kallio, S.process],
+  kullervo: [S.process],
+};
+---
+
+<GuideLayout guide={kalevala} page="folk" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    民間詩歌（芬蘭文
+    runolaulu）是一首一首分開唱的，同一個故事在不同地區、不同歌者口中有不同版本。下面三個例子，說明《卡勒瓦拉》跟它所根據的詩有什麼不同。
+  </p>
+  <div class="mt-4">
+    <GuideSection
+      id="creation"
+      title="創世：鳥在誰的膝上下蛋"
+      summary="萬奈摩寧，還是伊爾瑪達爾"
+      open
+      sources={sec.creation}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          Arvo Inkilä 1910
+          年的介紹，描述這首詩一路流傳、一路改變：在芬蘭卡累利阿，找地方築巢的水鳥看到漂在海上的萬奈摩寧露出水面的膝蓋，以為是草丘，就在上面下蛋孵蛋；他覺得燙，動了一下腳，蛋滾進水裡，變成日月星辰和天地。傳到俄屬卡累利阿，又加上萬奈摩寧唸出創世的話、塑造世界。
+        </li>
+        <li>
+          1849 年版把這個角色換成伊爾瑪達爾：一隻小水鴨（Kirby 譯作
+          teal）在她的膝上築巢。Kirby
+          的註也說，在初版和許多民間詩裡，是老鷹在被拉普蘭人推進海裡的萬奈摩寧膝上築巢。
+        </li>
+        <li>
+          英文維基說，伊爾瑪達爾這個名字在民間詩裡只出現在一首白海卡累利阿的詩，指「最老的女人」；生下萬奈摩寧的，在其他地方的詩裡是「北方的少女」或聖伊琳娜、聖母瑪利亞。
+        </li>
+      </ul>
+      <p class="mt-2 text-sm opacity-90">
+        Inkilä
+        還說這首詩最早來自愛沙尼亞女孩盪鞦韆時唱的歌，經英格利亞傳到卡累利阿。這種「追溯詩歌怎麼一路傳播」的看法是
+        20
+        世紀初的研究方法，引在這裡是因為它清楚對照了兩種說法，不代表今天學界的看法。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="sampo"
+      title="三寶磨：不是每個地方都有"
+      summary="卡累利阿的詩"
+      sources={sec.sampo}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          Kati Kallio 等人 2022
+          年的論文研究「三寶磨組詩」，說關於三寶磨這件東西本身的部分，在愛沙尼亞和英格利亞都沒有記錄；但組詩裡的其他情節（例如打造金少女）那裡也有。
+        </li>
+        <li>
+          同一篇論文說，這個詩歌傳統的特色是同一個意思用好幾行平行、部分可以互換的詩句來說，類似的詩句也會用在不同的情境；論文也說，20
+          世紀初那種找出「詩的類型」的研究，理論基礎今天已經站不住了。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="kullervo"
+      title="古勒沃：組合起來的悲劇"
+      summary="1849 年版大幅擴充"
+      sources={sec.kullervo}
+    >
+      <ul class="list-disc pl-5">
+        <li>卡勒瓦拉學會說，1849 年版裡關於古勒沃的詩大幅增加。</li>
+        <li>
+          學會說，這要歸功於 Daniel Europaeus
+          在英格利亞和拉多加卡累利阿新採集的史詩材料；擴充後的古勒沃各篇（第
+          31–36 篇）成為一段完整的悲劇。
+        </li>
+        <li>
+          1862 年給學校用的節本（約一萬行），學會說 Lönnrot
+          重新改寫了最暴力和情色的場景，例子就是古勒沃遇見妹妹那段。
+        </li>
+      </ul>
+    </GuideSection>
+  </div>
+</GuideLayout>

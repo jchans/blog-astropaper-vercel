@@ -1,0 +1,154 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { kalevala } from "@/data/guides/myths/kalevala";
+import { S } from "@/data/guides/myths/kalevala/sources";
+
+const sec = {
+  lonnrot: [S.life, S.process, S.juminkeko],
+  singers: [S.singers],
+  editions: [S.process, S.harvilahti, S.inkila, S.kirby1],
+  method: [S.process, S.harvilahti, S.lindow],
+};
+const ed: [string, string, string][] = [
+  ["篇數、行數", "32 篇、12,078 行", "50 篇、22,795 行"],
+  [
+    "出版",
+    "1835 年 12 月出第一部、1836 年 3 月出第二部；只印 500 本",
+    "1849 年",
+  ],
+  ["新加的材料", "—", "Daniel Europaeus 在英格利亞和拉多加卡累利阿新採集的詩"],
+  ["古勒沃", "—", "大幅擴充，成為完整的悲劇"],
+  ["創世", "鳥在萬奈摩寧的膝上築巢下蛋", "改成由他的母親伊爾瑪達爾當主角"],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={kalevala} page="making" sources={Object.values(sec).flat()}>
+  <div class="mt-6">
+    <GuideSection
+      id="lonnrot"
+      title="Elias Lönnrot"
+      summary="醫生、採集者、編者"
+      open
+      sources={sec.lonnrot}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          1802 年生於 Sammatti，在赫爾辛基大學念醫學，1832 年取得醫學博士，1833
+          年起在 Kajaani 當地區醫生。1853 年當選芬蘭語教授，1884
+          年過世（卡勒瓦拉學會的年表）。
+        </li>
+        <li>
+          卡勒瓦拉學會說，他 1828 到 1844
+          年間一共做了十一次採集旅行，記下三千五百多篇各種類型的民間文學。
+        </li>
+        <li>
+          重要的幾次去了白海卡累利阿（今天屬於俄羅斯）的
+          Vuonninen、Vuokkiniemi、Latvajärvi
+          等村子；最後一次大旅行去了愛沙尼亞（Juminkeko 基金會）。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="singers"
+      title="歌者"
+      summary="Lönnrot 記下的人"
+      sources={sec.singers}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          <strong>Ontrei Malinen</strong>：1833 年在 Vuonninen
+          遇到。卡勒瓦拉學會說他唱的七、八首都是後來史詩的核心主題，其中一首 365
+          行的三寶磨之歌，本身就像一部小史詩。
+        </li>
+        <li>
+          <strong>Vaassila Kieleväinen</strong>：學會說他唱得不流暢，卻給了
+          Lönnrot 一首照順序講萬奈摩寧事蹟的長詩，讓他想到把故事接成一串。
+        </li>
+        <li>
+          <strong>Arhippa Perttunen</strong>：1834 年 4 月在 Latvajärvi
+          遇到，當時快 70
+          歲，學會稱他是「最偉大的歌者」。幾天內唱了四千多行，格律幾乎沒有瑕疵。聽完他唱不到一年，第一版《卡勒瓦拉》就完成了。
+        </li>
+        <li>
+          Arhippa 的妹妹 Moarie
+          唱了一首女孩自殺、母親哀痛的歌，被用進愛諾的故事。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="editions"
+      title="1835 年版和 1849 年版"
+      summary="現在讀的是新版"
+      sources={sec.editions}
+    >
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead
+            ><tr
+              ><th class={th}></th><th class={th}>1835 年《古卡勒瓦拉》</th><th
+                class={th}>1849 年新版</th
+              ></tr
+            ></thead
+          >
+          <tbody>
+            {
+              ed.map(([a, b, c]) => (
+                <tr>
+                  <>
+                    <th class={td + " font-semibold whitespace-nowrap"}>{a}</th>
+                    <td class={td}>{b}</td>
+                    <td class={td}>{c}</td>
+                  </>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <ul class="mt-3 list-disc pl-5 text-sm">
+        <li>
+          篇數、出版和新材料出自卡勒瓦拉學會；創世的改動出自 Kirby
+          的註：初版和許多民間詩裡，是老鷹在萬奈摩寧的膝上築巢。
+        </li>
+        <li>
+          Folklore Fellows 的文章說，1833 年還有更早的稿本，篇數從 16 篇增加到
+          1835 年版的 32 篇；1835 年版印的 500 本，花了 12 年才賣完。
+        </li>
+        <li>
+          1862 年 Lönnrot
+          另外出了給學校用的節本（約一萬行），學會說他重新改寫了最暴力和情色的場景（例如古勒沃遇見妹妹那段）。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="method"
+      title="他怎麼編"
+      summary="不只是拼圖"
+      sources={sec.method}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          卡勒瓦拉學會說，他的方法是把同一主題的不同抄本合起來，讓詩更統一、更好讀；他塑造了結構和人物。
+        </li>
+        <li>
+          把民間詩裡的兩個人物 Lemminkäinen 和 Kaukomieli 當成同一個人（學會）。
+        </li>
+        <li>
+          哈佛 CHS 收錄的 John Lindow 文章說，愛諾這個角色是 Lönnrot
+          創造的；她的哀歌則用了 Moarie Perttunen 唱的歌。
+        </li>
+        <li>
+          Folklore Fellows
+          的文章認為，不該把他看成只會機械拼湊詩行的人；他把不同歌者唱的詩行和段落組合起來，1849
+          年版時也公開承認自己兼有記錄者和歌者兩種角色。
+        </li>
+      </ul>
+    </GuideSection>
+  </div>
+</GuideLayout>

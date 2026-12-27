@@ -1,0 +1,77 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { kalevala } from "@/data/guides/myths/kalevala";
+import { pageHref } from "@/data/guides/types";
+import { photos } from "@/data/guides/myths/kalevala/images";
+import { S } from "@/data/guides/myths/kalevala/sources";
+
+const sources = [S.process, S.finland, S.harvilahti, S.lindow];
+const shares: [string, string][] = [
+  ["33%", "跟民間詩歌一樣的句子"],
+  ["50%", "Lönnrot 改過拼寫、語言或格律的句子"],
+  ["14%", "民間詩裡找不到、但用民歌的說法新造的句子"],
+  ["3%", "Lönnrot 自己寫的、民間詩裡沒有對應的句子"],
+];
+const card =
+  "block rounded-xl border border-border p-4 hover:border-accent hover:text-accent";
+---
+
+<GuideLayout guide={kalevala} page="" sources={sources}>
+  <div class="mt-6 grid gap-6 md:grid-cols-[1fr_16rem] md:items-start">
+    <div class="leading-relaxed">
+      <p class="rounded-lg border border-accent p-3">
+        <strong>先知道：</strong
+        >《卡勒瓦拉》不是古代流傳下來的一部書，而是芬蘭醫生 Elias
+        Lönnrot（倫羅特）在 19
+        世紀到各地記錄民間詩歌後，挑選、排列、接起來，有些地方還自己寫，編成的一部史詩。1835
+        年出第一版，現在通讀的是 1849 年的新版。
+      </p>
+      <p class="mt-3">
+        故事從天地創造講起：大氣的女兒伊爾瑪達爾生下老歌者萬奈摩寧；鐵匠伊爾瑪利寧為北方之地波赫約拉打造能帶來財富的寶物三寶磨；之後是爭奪三寶磨，以及勒明蓋寧、古勒沃等人的故事，最後萬奈摩寧乘船離去。
+      </p>
+      <p class="mt-3">
+        這個分支放在「史詩和傳說」那一組，因為它有明確的編者和成書過程。下面每一頁都會分清楚：哪些是民間詩本來就有的，哪些是
+        Lönnrot 的安排。
+      </p>
+    </div>
+    <Photo photo={photos.sampo} base="/projects/myths/kalevala/img/" eager />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">Lönnrot 改了多少</h2>
+  <p class="mt-2 text-sm leading-relaxed">
+    芬蘭卡勒瓦拉學會引 Väinö Kaukonen 的估算，把 1849
+    年版的詩行分成四類。常聽到的「只有 3% 是 Lönnrot
+    寫的」只是其中一類；學會也說，他把同一主題的不同抄本合在一起，塑造了結構和人物。
+  </p>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      shares.map(([k, v]) => (
+        <li class="rounded-xl border border-border p-4">
+          <p class="text-2xl font-semibold text-accent">{k}</p>
+          <p class="mt-1 text-sm leading-relaxed">{v}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="mt-8 text-xl font-semibold">各頁</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      kalevala.pages
+        .filter(p => p.slug)
+        .map(p => (
+          <li>
+            <a class={card} href={pageHref(kalevala, p.slug)}>
+              <span class="font-semibold">{p.title}</span>
+              <span class="mt-0.5 block text-sm opacity-90">{p.summary}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+  <p class="mt-6 text-sm leading-relaxed opacity-90">
+    人名用中文維基百科（台灣正體）的寫法；維基百科沒有條目的，是小坪（AI）的音譯。對照見「譯名」。Kirby
+    的英譯在古騰堡計畫的純文字版裡把 ä、ö 印成 a、o，引文照原樣。
+  </p>
+</GuideLayout>

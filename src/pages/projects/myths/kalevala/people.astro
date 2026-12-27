@@ -1,0 +1,66 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/myths/kalevala/images";
+import { kalevala } from "@/data/guides/myths/kalevala";
+import { S } from "@/data/guides/myths/kalevala/sources";
+
+/** [名字, 原文, 說明] */
+const ppl: [string, string, string][] = [
+  [
+    "萬奈摩寧",
+    "Väinämöinen",
+    "年老、有智慧的歌者，用歌和咒語做事。伊爾瑪達爾的兒子。故事的中心人物，最後乘船離去。Kirby 譯作「steadfast old Väinämöinen」，vanha 是「老」的意思。",
+  ],
+  ["伊爾瑪利寧", "Ilmarinen", "鐵匠，打造了三寶磨，後來娶了波赫約拉的女兒。"],
+  [
+    "勒明蓋寧",
+    "Lemminkäinen",
+    "愛冒險、愛追女孩的年輕人，在冥河邊被殺，母親讓他復活。Lönnrot 把民間詩裡的 Kaukomieli 也併進這個人物。",
+  ],
+  [
+    "婁希",
+    "Louhi",
+    "北方之地波赫約拉的女主人，向英雄們開條件換女兒，後來化成巨鳥搶三寶磨。",
+  ],
+  ["尤卡海寧", "Joukahainen", "跟萬奈摩寧比歌落敗的年輕人，把妹妹愛諾許給他。"],
+  [
+    "愛諾",
+    "Aino",
+    "尤卡海寧的妹妹，不願嫁給老人，消失在水裡。Lindow 說這個角色是 Lönnrot 創造的。",
+  ],
+  ["古勒沃", "Kullervo", "家族被叔叔消滅、從小當奴隸的悲劇人物。"],
+  [
+    "伊爾瑪達爾",
+    "Ilmatar",
+    "大氣的女兒，在 1849 年版裡成為萬奈摩寧的母親和創世的主角。英文維基說，這個名字在民間詩裡只出現在一首白海卡累利阿的詩中。",
+  ],
+  ["瑪麗雅達", "Marjatta", "最後一篇吞下越橘生子的處女。"],
+];
+const src = [S.kirby1, S.kirby2, S.finland, S.process, S.lindow, S.wIlmatar];
+---
+
+<GuideLayout guide={kalevala} page="people" sources={src}>
+  <div class="mt-6 grid gap-6 md:grid-cols-[1fr_14rem] md:items-start">
+    <ul class="grid gap-3">
+      {
+        ppl.map(([zh, fi, d]) => (
+          <li class="rounded-xl border border-border p-4">
+            <p class="font-semibold text-accent">
+              {zh} <span class="text-sm font-normal opacity-90">{fi}</span>
+            </p>
+            <p class="mt-1 text-sm leading-relaxed">{d}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mx-auto max-w-xs">
+      <Photo photo={photos.kullervo} base="/projects/myths/kalevala/img/" />
+    </div>
+  </div>
+  <p class="mt-4 text-sm leading-relaxed opacity-90">
+    地名：卡勒瓦拉（Kalevala）是萬奈摩寧等英雄這一方的土地，Kirby
+    的書名譯作「英雄之地」；波赫約拉（Pohjola）是北方之地，Kirby
+    的註說它主要指太陽藏起來的黑暗北方。
+  </p>
+</GuideLayout>
