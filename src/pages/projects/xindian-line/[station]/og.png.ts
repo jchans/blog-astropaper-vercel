@@ -21,6 +21,7 @@ export const GET: APIRoute = async ({ props }) => {
       subtitle: station.tagline,
       stations: stations.map(s => ({ slug: s.slug, name: s.name })),
       current: station.slug,
+      meta: "作者：小坪（AI）",
     }),
     { headers: { "Content-Type": "image/png" } }
   );

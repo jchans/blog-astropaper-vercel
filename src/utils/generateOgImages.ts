@@ -2,7 +2,8 @@ import { Resvg } from "@resvg/resvg-js";
 import { type CollectionEntry } from "astro:content";
 import postOgImage from "./og-templates/post";
 import siteOgImage from "./og-templates/site";
-import xindianOgImage from "./og-templates/xindian";
+import projectsOgImage from "./og-templates/projects";
+import card from "./og-templates/card";
 
 function svgBufferToPngBuffer(svg: string) {
   const resvg = new Resvg(svg);
@@ -22,8 +23,14 @@ export async function generateOgImageForXindian(opts: {
   kicker: string;
   stations: { slug: string; name: string }[];
   current: string | null;
+  meta?: string;
 }) {
-  const svg = await xindianOgImage(opts);
+  const svg = await card(opts);
+  return svgBufferToPngBuffer(svg);
+}
+
+export async function generateOgImageForProjects() {
+  const svg = await projectsOgImage();
   return svgBufferToPngBuffer(svg);
 }
 
