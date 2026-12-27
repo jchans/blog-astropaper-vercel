@@ -58,20 +58,6 @@ export const photos = {
     },
     PD
   ),
-  hymir: mk(
-    {
-      file: "thor-hymir.jpg",
-      w: 729,
-      h: 900,
-      alt: "手繪彩色插圖：小船上一人高舉錘子，釣線下面是一條張口的大蛇，船尾另一人趴著",
-      caption: `索爾和巨人希米爾出海釣世界巨蛇，${SAM}。`,
-      author: "Jakob Sigurðsson",
-      authorLabel: "繪者",
-      page: C + "Thor_and_Hymir.jpg",
-      changed: "已縮圖",
-    },
-    PD
-  ),
   baldr: mk(
     {
       file: "baldr-death.jpg",

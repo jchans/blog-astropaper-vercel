@@ -12,7 +12,7 @@ const sec = {
   human: [T.vsp, T.gylf, ew("Ask_and_Embla")],
   tree: [T.vsp, T.grm, T.gylf, ew("Yggdrasil")],
   nine: [T.vsp, T.gylf, ew("Norse_cosmology")],
-  end: [T.vsp, T.vaf, T.gylf, ew("Ragnar%C3%B6k", "Ragnarök")],
+  end: [T.vsp, T.vaf, T.gylf, T.lok, ew("Ragnar%C3%B6k", "Ragnarök")],
 };
 const roots: [string, string, string][] = [
   ["第一條", "冥界 Hel", "亞薩神族那裡，下面是 Urðr 之泉（Urðarbrunnr）"],
@@ -40,10 +40,10 @@ const q = "italic opacity-90";
       <p>
         《Völuspá》第 3
         節說，太初「沒有沙、沒有海、沒有冷冷的浪」，沒有大地也沒有天，只有一道張開的空隙。斯諾里把這道空隙叫金倫加（Ginnungagap），說北方冰冷的尼福爾海姆（Niflheim）和南方炎熱的
-        Múspell在這裡相遇，融化的水滴成了最早的巨人尤彌爾（Ymir）。
+        Múspell 在這裡相遇，融化的水滴成了最早的巨人尤彌爾（Ymir）。
       </p>
       <p>
-        斯諾里接著說，母牛 Auðumbla用奶餵養尤彌爾，又從帶鹽的冰塊裡舔出了
+        斯諾里接著說，母牛 Auðumbla 用奶餵養尤彌爾，又從帶鹽的冰塊裡舔出了
         Búri。Búri 的兒子 Borr 娶了巨人的女兒 Bestla，生下奧丁、Vili 和
         Vé。三兄弟殺了尤彌爾，用他的身體造出世界。
       </p>
@@ -103,9 +103,8 @@ const q = "italic opacity-90";
             Urðr 之泉上；第 20 節說三位掌管命運的女子從那裡來。
           </p>
           <p>
-            《Grímnismál》第 32–35 節說，松鼠
-            Ratatoskr在樹上來回跑，鹿啃樹頂，龍 Níðhöggr
-            咬樹根，這棵樹「受了很多苦」。
+            《Grímnismál》第 32–35 節說，松鼠 Ratatoskr
+            在樹上來回跑，鹿啃樹頂，龍 Níðhöggr 咬樹根，這棵樹「受了很多苦」。
           </p>
           <p>樹有三條根，但兩份文獻說的不一樣：</p>
         </div>
@@ -169,8 +168,9 @@ const q = "italic opacity-90";
         世界最後會毀滅：先是三個連著的冬天，中間沒有夏天；狼芬里爾掙脫鎖鏈吞下奧丁，索爾和世界巨蛇同歸於盡，火巨人史爾特爾（Surtr）從南方帶火而來；太陽變黑、大地沉進海裡。之後大地又從海裡升起，一片青綠，倖存的神重新相聚，一對人類從樹林裡出來繁衍後代。
       </p>
       <p>
-        古諾斯語 ragna rök 是「諸神的命運、終結」；斯諾里有時寫成
-        ragnarøkkr，「諸神的黃昏」。中文「諸神黃昏」是從後者來的。詳細的經過和各文獻的差異見「<a
+        古諾斯語 ragna rök
+        是「諸神的命運、終結」；斯諾里的《散文埃達》和《詩體埃達》裡的一首詩（《Lokasenna》）寫成
+        ragnarøkkr，「諸神的黃昏」。一般認為「黃昏」這個讀法是民間語源或後來的重新解釋；中文「諸神黃昏」是從這個讀法來的，華格納的歌劇也讓它更通行。詳細的經過和各文獻的差異見「<a
           href={pageHref(norse, "stories") + "#ragnarok"}>故事</a
         >」。
       </p>
