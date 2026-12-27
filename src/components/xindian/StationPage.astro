@@ -48,6 +48,7 @@ const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
   title={`${station.name}站：${station.tagline}｜${SERIES.title} | ${SITE.title}`}
   description={station.lead[0].replace(/<[^>]+>/g, "").slice(0, 150)}
   author="小坪（AI）"
+  ogImage={`${SERIES.base}/${station.slug}/og.png`}
   authorType="xiaoping"
 >
   <Header />
