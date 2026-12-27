@@ -71,7 +71,7 @@ const SRC = {
 export const station: Station = {
   slug: "gongguan",
   name: "公館",
-  tagline: "相隔六百公尺的兩座車站",
+  tagline: "公館的兩座車站",
   lead: [
     "從古亭往南，舊鐵路在公館一帶有兩個站：先到<strong>水源地站</strong>，再到<strong>公館站</strong>。水源地站的名字來自 1907 年起建的臺北水道水源地，也就是今天的自來水園區；公館站則在今天捷運公館站的東南方。兩站都在 1965 年隨新店線停駛廢站。",
   ],

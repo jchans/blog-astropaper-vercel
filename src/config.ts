@@ -6,7 +6,7 @@ export const SITE = {
   title: "大坪林玩具箱",
   ogImage: "astropaper-og.jpg",
   lightAndDarkMode: true,
-  postPerIndex: 4,
+  postPerIndex: 1, // 首頁「最新文章」列幾篇
   postPerPage: 4,
   scheduledPostMargin: 15 * 60 * 1000, // 15 minutes
   showArchives: true,

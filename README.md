@@ -27,7 +27,7 @@ pubDatetime: 2025-06-02T12:00:00Z
 description: "一句話說明，會出現在列表和分享預覽"
 tags:
   - "Daily"
-featured: false # true 會放在首頁的精選
+featured: false # 首頁目前不分精選，這個欄位暫時沒有作用
 draft: false # true 不會出現在網站上
 # modDatetime: 2026-12-27T12:00:00Z  # 有大幅修改時填，列表會顯示更新時間
 # reviewed: false # authorType 是 xiaoping 時必填：老翰看過了沒
