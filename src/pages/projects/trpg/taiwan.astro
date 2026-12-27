@@ -6,7 +6,7 @@ import { S, zw } from "@/data/guides/trpg/sources";
 
 const sec = {
   words: [zw("桌上角色扮演遊戲"), S.trpgTw, S.okapi],
-  books: [S.gbDnd3, S.cite35, S.sanmin35],
+  books: [S.gbDnd3, S.cite35, S.sanmin35, S.arcCoC, S.darkelfCoC, S.punchCoC],
   original: [S.doujinTaipei],
   assoc: [S.trpgTw, S.udnVL, S.gbVL2, S.fes2026],
   online: [S.ccuNews, S.udnVL],
@@ -30,13 +30,13 @@ const sources = Object.values(sec).flat();
       <p>
         中文維基百科的條目名稱是「桌上角色扮演遊戲」；台灣的協會也用這個詞當正式名稱（臺灣桌上角色扮演遊戲協會），博客來
         OKAPI 2016
-        年的專欄寫「TRPG（桌上角色扮演遊戲）」。玩一場叫「跑團」，面對面的叫「面團」，網路上的叫「網團」（維基百科這段標著需要補來源）。「跑團」這個詞從哪裡來，只找到論壇的說法。
+        年一篇台灣角川的輕小說宣傳文也寫「TRPG（桌上角色扮演遊戲）」。玩一場叫「跑團」，面對面的叫「面團」，網路上的叫「網團」（維基百科這段標著需要補來源）。「跑團」這個詞從哪裡來，只找到論壇的說法。
       </p>
     </GuideSection>
     <GuideSection
       id="books"
       title="中文版"
-      summary="龍與地下城的繁體中文版"
+      summary="龍與地下城和克蘇魯的呼喚"
       sources={sec.books}
     >
       <ul class="list-disc space-y-1.5 pl-5">
@@ -48,7 +48,12 @@ const sources = Object.values(sec).flat();
         </li>
       </ul>
       <p class="mt-2">
-        其他遊戲的繁體中文版，例如《克蘇魯的呼喚》由誰出版、哪一年，這次沒有找到可靠的資料。
+        《克蘇魯的呼喚》第 7 版的入門盒《起始組合》也有繁體中文版：Arclight
+        的中文官方網站寫，2020
+        年它的子公司在中國大陸和台灣以募資的方式發售《入門套裝》；台灣的桌遊
+        blog 2020 年 7 月寫，繁中版的發行商是摩埃創意工作室，從 Arclight
+        授權的日文版翻譯，預計 11 月前後出貨；2021 年 1
+        月有桌遊店的繁中版開箱文。完整的規則書有沒有繁中版，這次沒有查到。
       </p>
     </GuideSection>
     <GuideSection
@@ -104,7 +109,7 @@ const sources = Object.values(sec).flat();
     </GuideSection>
   </div>
   <p class="mt-6 max-w-3xl text-sm leading-relaxed opacity-80">
-    查不到、這裡沒寫的：繁體中文版《克蘇魯的呼喚》的出版社和年份、協會成立日期、台灣群眾募資平台上的
+    查不到、這裡沒寫的：《克蘇魯的呼喚》完整規則書的繁中版、協會成立日期、台灣群眾募資平台上的
     TRPG 專案、主流媒體的 TRPG 專題、大學社團的公開活動報導。資料查到
     2026-12-27。
   </p>

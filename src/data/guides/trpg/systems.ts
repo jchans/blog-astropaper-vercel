@@ -168,7 +168,7 @@ export const systems: Sys[] = [
   {
     name: "Apocalypse World",
     year: "2010",
-    by: "Vincent Baker、Meguey Baker",
+    by: "Lumpley Games（Vincent Baker、Meguey Baker）",
     genres: ["other"],
     focus: "narrative",
     line: "末日後的世界，只有隱約的設定，由玩家在建角時補完。之後一大批「Powered by the Apocalypse」遊戲都源自它。",
@@ -213,9 +213,10 @@ export const systems: Sys[] = [
   {
     name: "Blades in the Dark",
     year: "2017",
-    by: "John Harper",
+    by: "Evil Hat Productions（John Harper 設計）",
     genres: ["fantasy"],
-    line: "奇幻 TRPG，2015 年在 Kickstarter 募到 179,280 美元。之後的「Forged in the Dark」遊戲源自它。",
+    focus: "narrative",
+    line: "重敘事的奇幻 TRPG，玩家扮演一群犯罪集團成員，2015 年在 Kickstarter 募到 179,280 美元。之後的「Forged in the Dark」遊戲源自它。",
     src: ew("Blades_in_the_Dark"),
   },
   {

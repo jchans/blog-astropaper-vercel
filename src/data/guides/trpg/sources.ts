@@ -151,8 +151,25 @@ export const S = {
     url: "https://www.sanmin.com.tw/product/index/000505230",
   },
   okapi: {
-    label: "博客來 OKAPI：TRPG 專欄（2016-03-09）",
+    label:
+      "博客來 OKAPI：台灣角川輕小說《我就是要玩TRPG！異端法庭閃邊去》宣傳文（2016-03-09）",
     url: "https://okapi.books.com.tw/article/8498",
+  },
+  arcCoC: {
+    label: "Arclight 中文官方網站：克蘇魯的呼喚年表",
+    url: "https://www.arclight.co.jp/cn/coc/index.php?page=map&id=01",
+  },
+  darkelfCoC: {
+    label: "桌遊黑白講（blog）：克蘇魯的呼喚起始組合預購（2020-07-28）",
+    url: "https://darkelfbg.blogspot.com/2020/07/728-steven-universe-beach-palooza-card.html",
+  },
+  punchCoC: {
+    label: "桌遊店 blog：克蘇魯的呼喚起始組合繁體中文版開箱（2021-01-06）",
+    url: "https://punchboardgame.pixnet.net/blog/posts/9556547036",
+  },
+  geekShadow: {
+    label: "Geek Native：Shadowdark 免費入門版（2022）",
+    url: "https://www.geeknative.com/149053/free-to-download-136-page-shadowdark-quickstart-set/",
   },
   doujinTaipei: {
     label: "台灣同人誌中心：台北地城的冒險者們",

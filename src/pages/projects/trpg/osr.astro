@@ -30,6 +30,7 @@ const sec = {
     ew("M%C3%B6rk_Borg", "Mörk Borg"),
     S.shadowdark,
     ew("Shadowdark"),
+    S.geekShadow,
   ],
   diff: [S.primer, S.ruckerworks],
   defs: [ew("Old_School_Renaissance"), S.grognardia2026],
@@ -40,7 +41,7 @@ const works: [string, string, string, string][] = [
     "OSRIC",
     "2006",
     "Stuart Marshall、Matthew Finch",
-    "復刻 AD&D 第一版，常被稱為最早的復刻規則之一。",
+    "復刻 AD&D 第一版，最早的復刻規則之一。",
   ],
   [
     "Labyrinth Lord",
@@ -50,7 +51,7 @@ const works: [string, string, string, string][] = [
   ],
   [
     "Basic Fantasy RPG",
-    "2007（也有 2006 的說法）",
+    "2006（預覽版）、2007（紙本）",
     "Chris Gonnerman",
     "規則簡單，維基百科說小孩也學得會；2023 年第 4 版改用 CC BY-SA 4.0。",
   ],
@@ -121,7 +122,7 @@ const links: { kind: string; items: [string, string, string][] }[] = [
       [
         "Old-School Essentials",
         "https://necroticgnome.com/",
-        "出版社網站有免費的基本規則（只開到首頁，商品頁沒開到）。",
+        "出版社首頁列了 $0 的基本規則；商品頁擋自動抓取，沒有打開。",
       ],
     ],
   },
@@ -195,9 +196,11 @@ const td = "border-b border-border px-2 py-1.5 align-top";
       <p>
         2000 年的開放授權 OGL
         讓獨立作者可以合法重用規則，於是出現「retro-clone」（復刻規則）：用開放的規則重寫出跟舊版差不多的遊戲，但不能用「Dungeons
-        & Dragons」的商標。2006 年的 OSRIC 是最早的一批，之後有 Labyrinth
-        Lord、Basic Fantasy RPG（2007）和 Swords &
-        Wizardry（2008）。哪一個算「第一個」，各來源寫法不同。
+        & Dragons」的商標。最早的是 2006 年的 OSRIC 和 Basic Fantasy RPG：Basic
+        Fantasy 2006 年 1 月 1 日放出可下載的預覽版（紙本 2007 年），OSRIC
+        的作者之一 Stuart Marshall 也說 Basic Fantasy
+        比較早；但也有維基百科條目稱 OSRIC 是第一個。之後有 Labyrinth
+        Lord（2007）和 Swords & Wizardry（2008）。
       </p>
     </GuideSection>
     <GuideSection
@@ -310,8 +313,8 @@ const td = "border-b border-border px-2 py-1.5 align-top";
 
   <h2 class="mt-8 text-xl font-semibold">想多了解的話</h2>
   <p class="mt-1 max-w-3xl text-sm opacity-80">
-    每個連結都在 2026-12-27
-    打開確認過。只是入門的起點，不是推薦清單；大部分是英文。
+    連結都在 2026-12-27
+    確認過網址有效；個別沒打開內容的另外註明。只是入門的起點，不是推薦清單；大部分是英文。
   </p>
   <div class="mt-3 grid gap-4 md:grid-cols-3">
     {
