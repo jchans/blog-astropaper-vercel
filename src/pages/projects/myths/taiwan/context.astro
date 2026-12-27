@@ -1,0 +1,102 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { taiwan } from "@/data/guides/myths/taiwan";
+import { S } from "@/data/guides/myths/taiwan/sources";
+
+const sec = {
+  japan: [S.sayama, S.sayama4, S.ogawa],
+  law: [S.law, S.law16, S.titic, S.titicCsv, S.ntuLiu, S.boch],
+  pingpu: [S.cons, S.pingpuLaw, S.cipPingpu, S.eySiraya],
+};
+---
+
+<GuideLayout guide={taiwan} page="context" sources={Object.values(sec).flat()}>
+  <div class="mt-6">
+    <GuideSection
+      id="japan"
+      title="日治時期的記錄"
+      summary="很多文字記錄來自殖民時期的調查"
+      open
+      sources={sec.japan}
+    >
+      <p>
+        今天讀得到的不少故事，最早的文字記錄來自日治時期。臨時臺灣舊慣調查會的蕃族科從
+        1909
+        年開始調查原住民族，出版了佐山融吉的《蕃族調查報告書》（1913–1921，八冊）和小島由道等人的《番族慣習調查報告書》（1915
+        年起）。1935
+        年，臺北帝國大學的小川尚義、淺井惠倫出版了用族語逐字記音的傳說集。
+      </p>
+      <p>
+        讀這些記錄時要知道當時的背景。中研院民族所出版中譯本時，編序裡這樣說：
+      </p>
+      <ul class="list-disc pl-5">
+        <li>
+          這些官方主導的調查「具有政治目的」，是總督府理蕃政策的參考；內容常流於簡略，「實因調查目的只為統治之便」。
+        </li>
+        <li>
+          當時族人對日本人有很深的戒心，記錄裡有些語詞產生誤解。例如報告書把賽德克族起源地寫成一棵「大樹」，族語老師指出
+          Pusu Qhuni 是一顆屹立的大岩石。
+        </li>
+        <li>
+          原書用「蕃」等當時的稱呼，族名也和今天不同（例如以「大么族」稱泰雅族）。
+        </li>
+        <li>同時，這些記錄今天也被視為珍貴的民族誌資料。</li>
+      </ul>
+      <p>
+        所以這裡引用日治時期的記錄時，都寫明是誰在什麼時候記的，當作那個時代、那個角度的採集，不當作族人自己的定本。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="law"
+      title="傳統智慧創作和不公開的內容"
+      summary="有些故事和祭儀是登記保護的"
+      sources={sec.law}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          《原住民族傳統智慧創作保護條例》保護宗教祭儀、音樂、舞蹈、歌曲、圖案、服飾等文化表達，經登記後受保護，並禁止以歪曲、竄改等方式改變其內容。
+        </li>
+        <li>
+          第 16
+          條允許為報導、評論、教育或研究之必要使用已公開的智慧創作，但要註明出處。這個分支只寫一兩句摘要、附出處，不轉載、不改編，就是照這個原則。
+        </li>
+        <li>
+          原民會的登記總表（政府資料開放平台 2024 年 7 月上架的版本，95
+          項）裡有十則左右的口傳故事和神話，例如鄒族特富野社「hamo、洪水及
+          nivnu」、阿美族奇美部落始祖傳說、迦納納部落的石柱傳說、賽夏族 ta’ay
+          傳說、雷女神話和賽夏族起源傳說、撒奇萊雅族抗洪戰汛傳說、邵族追逐白鹿的傳說。「各族的故事」頁只列名稱和號碼，不轉述內容。
+        </li>
+        <li>
+          有些內容來源明說不宜公開。例如文化資產局說賽夏族矮靈祭的祭歌平日禁唱；學者記錄的阿美族巫師說，儀式本身是秘密，在部落內也不能公開講。這類內容這裡都不寫。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="pingpu"
+      title="平埔族群"
+      summary="2026 年西拉雅族獲核定"
+      sources={sec.pingpu}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          2022 年 10 月 28 日，憲法法庭 111 年憲判字第 17
+          號判決說，憲法保障的原住民族「應包括既存於臺灣之所有臺灣南島語系民族」，要求三年內修法或另定特別法。
+        </li>
+        <li>
+          2025 年 10
+          月公布《平埔原住民族群身分法》：各族先向原民會申請民族認定，經行政院核定後，個人才能登記身分。原民會說西拉雅、噶哈巫、巴宰、道卡斯、大武壠、拍瀑拉、馬卡道、巴布薩、凱達格蘭等族已提出申請。
+        </li>
+        <li>
+          2026 年 7 月 30
+          日，行政院宣布西拉雅族為臺灣原住民族。其他族還在審查中。
+        </li>
+        <li>
+          平埔族群的口傳故事：這次沒有找到族人講述、又寫明出處的可靠來源，待查。
+        </li>
+      </ul>
+    </GuideSection>
+  </div>
+</GuideLayout>

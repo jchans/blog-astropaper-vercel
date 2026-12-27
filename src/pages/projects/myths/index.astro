@@ -9,6 +9,7 @@ import { norse } from "@/data/guides/myths/norse";
 import { japan } from "@/data/guides/myths/japan";
 import { greece } from "@/data/guides/myths/greece";
 import { china } from "@/data/guides/myths/china";
+import { taiwan } from "@/data/guides/myths/taiwan";
 import { pageHref, type Guide } from "@/data/guides/types";
 
 type Branch = { name: string; note: string; guide?: Guide };
@@ -17,9 +18,41 @@ const branches: Branch[] = [
   { name: "日本", note: japan.tagline, guide: japan },
   { name: "希臘", note: greece.tagline, guide: greece },
   { name: "中國", note: china.tagline, guide: china },
-  { name: "台灣原住民族", note: "依族別整理（製作中）" },
+  { name: "台灣原住民族", note: taiwan.tagline, guide: taiwan },
 ];
 const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+const compare = [
+  {
+    name: "北歐",
+    href: pageHref(norse, "world"),
+    a: "太初只有一道空隙；奧丁三兄弟殺了巨人尤彌爾，用他的身體造世界",
+    b: "尤彌爾的血淹死霜巨人，只剩 Bergelmir（只在斯諾里的版本）",
+    c: "赫爾被丟到尼福爾海姆，管理死於疾病和年老的人",
+  },
+  {
+    name: "日本",
+    href: pageHref(japan, "stories"),
+    a: "《古事記》從天地初開、諸神出現開始；《日本書紀》正文是像蛋一樣的混沌。伊邪那岐、伊邪那美生下國土",
+    b: "這裡沒有介紹",
+    c: "伊邪那岐到黃泉國想帶伊邪那美回來（《古事記》；《日本書紀》正文沒有）",
+  },
+  {
+    name: "希臘",
+    href: pageHref(greece, "world"),
+    a: "《神譜》：最先出現的是卡俄斯，接著是大地蓋亞等",
+    b: "這裡沒有介紹",
+    c: "黑帝斯掌管冥界和死者；波瑟芬妮每年有三分之一的時間在冥界；奧菲斯下冥界帶妻子歐律狄刻回來",
+  },
+  {
+    name: "中國",
+    href: pageHref(china, "stories"),
+    a: "盤古開天（現存記載在三國）；女媧造人（東漢佚文）",
+    b: "鯀偷息壤治水被殺，禹接著治水；女媧補天時也止住洪水（《淮南子‧覽冥訓》）",
+    c: "這裡沒有介紹",
+  },
+];
 ---
 
 <Layout
@@ -71,6 +104,56 @@ const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
           </li>
         ))
       }
+    </ul>
+
+    <h2 class="mt-10 text-xl font-semibold">對照：創世、洪水、冥界</h2>
+    <p class="mt-2 text-sm leading-relaxed">
+      只把各分支頁面已經介紹的內容並排，列出相同和不同的地方，不推論彼此有沒有影響。分支沒有介紹的寫「這裡沒有介紹」，不代表那個神話沒有這類故事。台灣原住民族的故事依族別各自介紹，不放進這個對照。
+    </p>
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr>
+            <th class={th}></th>
+            <th class={th}>創世</th>
+            <th class={th}>洪水</th>
+            <th class={th}>冥界</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            compare.map(r => (
+              <tr>
+                <td class={td + " font-semibold whitespace-nowrap"}>
+                  <a class={link} href={r.href}>
+                    {r.name}
+                  </a>
+                </td>
+                <td class={td}>{r.a}</td>
+                <td class={td}>{r.b}</td>
+                <td class={td}>{r.c}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <ul class="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+      <li>
+        相同：《日本書紀》正文和中國的盤古，開頭都是像蛋一樣的混沌。不同：北歐的開頭是一道空隙；希臘《神譜》只說最先出現的是卡俄斯。
+      </li>
+      <li>
+        相同：北歐的尤彌爾和中國的盤古，身體都變成了世界的一部分。不同：尤彌爾是被奧丁兄弟殺死、拿來造世界；盤古是自己死後化成萬物。而且兩者的文獻年代、出處都不一樣。
+      </li>
+      <li>
+        不同：中國的洪水故事有人去治水（鯀、禹），也有女媧止住洪水；北歐「尤彌爾的血淹死霜巨人」只在斯諾里的版本。
+      </li>
+      <li>
+        相同：日本的伊邪那岐和希臘的奧菲斯，都到冥界想帶回死去的妻子，都因為「看了不該看的」而失敗：伊邪那岐點火偷看，奧菲斯在出口前回頭。
+      </li>
+      <li>
+        不同：北歐、希臘這裡介紹的是掌管冥界的神（赫爾、黑帝斯）；日本這裡介紹的是活人（伊邪那岐）去黃泉的故事。
+      </li>
     </ul>
   </main>
   <Footer />

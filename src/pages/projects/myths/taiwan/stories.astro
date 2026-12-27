@@ -1,0 +1,71 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { taiwan } from "@/data/guides/myths/taiwan";
+import { peoples } from "@/data/guides/myths/taiwan/peoples";
+import { S } from "@/data/guides/myths/taiwan/sources";
+
+const all = [
+  ...peoples.flatMap(p => p.entries.flatMap(e => e.src)),
+  S.titic,
+  S.titicCsv,
+];
+const k = "font-semibold";
+---
+
+<GuideLayout guide={taiwan} page="stories" sources={all}>
+  <p class="mt-6 leading-relaxed">
+    十六族依原住民族委員會的順序排列。每族先列原民會的介紹，再列有部落或講述者的版本。摘要只有一兩句，完整內容請看出處。
+  </p>
+  <p class="mt-2 text-sm leading-relaxed">
+    標「已登記智慧創作」的，是原民會傳統智慧創作專用權登記總表（政府資料開放平台
+    2024 年 7 月上架的版本，95
+    項）裡的口傳故事和神話，專用權屬於該族或部落；祭儀、歌舞、服飾等其他登記項目這裡不列。已登記的故事這裡只列名稱和號碼，不轉述內容，請看出處（見「記錄與保護」）。
+  </p>
+
+  <div class="mt-4">
+    {
+      peoples.map((p, i) => (
+        <GuideSection
+          id={p.id}
+          title={p.name}
+          summary={p.self}
+          open={i === 0}
+          sources={p.entries.flatMap(e => e.src)}
+        >
+          {p.entries.map(e => (
+            <div class="my-3 rounded-lg border border-border p-3 text-sm">
+              <p class="text-base font-semibold text-accent">{e.kind}</p>
+              <p class="mt-1">
+                <span class={k}>部落或社群：</span>
+                {e.where}
+              </p>
+              <p>
+                <span class={k}>講述或採集：</span>
+                {e.who}
+              </p>
+              <p>
+                <span class={k}>年代：</span>
+                {e.when}
+              </p>
+              <p class="mt-2 leading-relaxed">{e.text}</p>
+              {e.note && <p class="mt-1 opacity-90">註：{e.note}</p>}
+            </div>
+          ))}
+          {p.registered && (
+            <p class="text-sm">
+              <span class={k}>已登記智慧創作：</span>
+              {p.registered.join("；")}
+            </p>
+          )}
+          {p.pending && (
+            <p class="text-sm">
+              <span class={k}>待查：</span>
+              {p.pending}
+            </p>
+          )}
+        </GuideSection>
+      ))
+    }
+  </div>
+</GuideLayout>
