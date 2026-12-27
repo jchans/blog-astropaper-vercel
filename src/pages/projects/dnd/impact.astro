@@ -1,0 +1,155 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { dnd } from "@/data/guides/dnd";
+import { photos } from "@/data/guides/dnd/images";
+
+const W = (t: string) => ({
+  label: `維基百科：${decodeURIComponent(t).replace(/_/g, " ")}`,
+  url: `https://en.wikipedia.org/wiki/${t}`,
+});
+type I = {
+  year: string;
+  title: string;
+  text: string;
+  src: { label: string; url: string }[];
+};
+const groups: { h: string; items: I[] }[] = [
+  {
+    h: "電玩",
+    items: [
+      {
+        year: "1974–1975",
+        title: "dnd、pedit5",
+        text: "美國大學生在 PLATO 教學電腦系統上寫的地城遊戲，被認為是最早的電腦角色扮演遊戲之一。",
+        src: [W("Dnd_(video_game)"), W("Pedit5")],
+      },
+      {
+        year: "1988",
+        title: "Pool of Radiance",
+        text: "SSI 公司的 D&D 授權遊戲，它的引擎變成後來一整個「金盒子」系列的基礎。",
+        src: [W("Pool_of_Radiance")],
+      },
+      {
+        year: "1998",
+        title: "柏德之門（Baldur's Gate）",
+        text: "BioWare 開發。IGN 認為它讓角色扮演遊戲重新熱起來。",
+        src: [W("Baldur%27s_Gate_(video_game)")],
+      },
+      {
+        year: "2002",
+        title: "無冬之夜（Neverwinter Nights）",
+        text: "附了編輯工具，玩家可以自己做冒險、連線一起玩。",
+        src: [W("Neverwinter_Nights")],
+      },
+      {
+        year: "2023",
+        title: "柏德之門 3（Baldur's Gate 3）",
+        text: "Larian Studios 開發。第一款在五大遊戲獎項都拿到年度遊戲的作品。",
+        src: [W("Baldur%27s_Gate_3")],
+      },
+    ],
+  },
+  {
+    h: "小說",
+    items: [
+      {
+        year: "1984",
+        title: "龍槍編年史",
+        text: "Margaret Weis 和 Tracy Hickman 合寫。到 1998 年，最初的三部曲在全球賣出三百多萬本。",
+        src: [
+          W("Dragonlance"),
+          {
+            label: "中文維基百科：龍槍",
+            url: "https://zh.wikipedia.org/zh-tw/%E9%BE%8D%E6%A7%8D",
+          },
+        ],
+      },
+      {
+        year: "1988",
+        title: "崔斯特（Drizzt）",
+        text: "R. A. Salvatore 筆下的角色，原本只是配角；所有以他為主角的小說都上過紐約時報暢銷榜。",
+        src: [W("Drizzt_Do%27Urden")],
+      },
+    ],
+  },
+  {
+    h: "影視",
+    items: [
+      {
+        year: "1983–1985",
+        title: "卡通《Dungeons & Dragons》",
+        text: "美國 CBS 電視台播了三季，共 27 集。",
+        src: [W("Dungeons_%26_Dragons_(TV_series)")],
+      },
+      {
+        year: "2000",
+        title: "電影《神龍傳奇》",
+        text: "評價很差，爛番茄的影評好評率只有 9%。",
+        src: [W("Dungeons_%26_Dragons_(2000_film)")],
+      },
+      {
+        year: "2016",
+        title: "影集《怪奇物語》",
+        text: "Netflix 影集，主角一群小孩在地下室玩 D&D；第一集裡，一個孩子在玩完回家的路上失蹤。2019 年還出了聯名的新手盒。",
+        src: [
+          W("Stranger_Things_(season_1)"),
+          W("Dungeons_%26_Dragons_Starter_Set"),
+        ],
+      },
+      {
+        year: "2023",
+        title: "電影《龍與地下城：盜賊榮耀》",
+        text: "影評普遍不錯，但全球票房 2.08 億美元、預算 1.5 億美元，被認為票房不如預期。",
+        src: [W("Dungeons_%26_Dragons:_Honor_Among_Thieves")],
+      },
+    ],
+  },
+  {
+    h: "看別人玩",
+    items: [
+      {
+        year: "2015 起",
+        title: "Critical Role",
+        text: "一群配音員玩 D&D 的直播節目。2019 年在群眾募資平台募到 1,130 萬美元做動畫，2022 年在 Prime Video 上線。",
+        src: [W("Critical_Role")],
+      },
+      {
+        year: "2018 起",
+        title: "Dimension 20",
+        text: "Dropout 的節目，固定由 Brennan Lee Mulligan 當城主。",
+        src: [W("Dimension_20")],
+      },
+    ],
+  },
+];
+const sources = groups.flatMap(g => g.items.flatMap(i => i.src));
+---
+
+<GuideLayout guide={dnd} page="impact" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    D&amp;D 影響了很多電玩、小說和影視作品。下面列一些跟 D&amp;D 直接有關的。
+  </p>
+  <div class="mt-4 max-w-xl">
+    <Photo photo={photos.gencon} base="/projects/dnd/img/" eager />
+  </div>
+
+  {
+    groups.map(g => (
+      <div class="mt-8">
+        <h2 class="text-xl font-semibold">{g.h}</h2>
+        <ol class="mt-3 space-y-2">
+          {g.items.map(i => (
+            <li class="rounded-xl border border-border p-3 text-sm leading-relaxed">
+              <p>
+                <span class="font-semibold text-accent">{i.title}</span>{" "}
+                <span class="opacity-70">（{i.year}）</span>
+              </p>
+              <p class="mt-1">{i.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))
+  }
+</GuideLayout>

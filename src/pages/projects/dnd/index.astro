@@ -1,0 +1,138 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { dnd } from "@/data/guides/dnd";
+import { pageHref } from "@/data/guides/types";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/dnd/images";
+
+const SRD = {
+  label: "SRD 5.2.1（官方 PDF）",
+  url: "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+};
+const sources = [
+  {
+    label: "維基百科：Dungeons & Dragons",
+    url: "https://en.wikipedia.org/wiki/Dungeons_%26_Dragons",
+  },
+  SRD,
+  { label: "D&D Beyond：SRD", url: "https://www.dndbeyond.com/srd" },
+];
+
+// 自己寫的示範對話，不是官方內容
+const scene = [
+  {
+    who: "城主",
+    text: "你們推開石門，一股冷風吹熄了火把。黑暗裡傳來翅膀拍動的聲音。你們要怎麼做？",
+  },
+  { who: "玩家 A（矮人戰士）", text: "我舉起盾牌，站到最前面。" },
+  { who: "玩家 B（法師）", text: "我想施法照亮房間。" },
+  {
+    who: "城主",
+    text: "好，房間亮了：天花板上倒掛著三隻巨大的蝙蝠。戰士，請擲一下察覺檢定，看你有沒有注意到別的東西。",
+  },
+  { who: "玩家 A", text: "（擲出 14，加 1）15！" },
+  {
+    who: "城主",
+    text: "你注意到地上有一道新的拖痕，一路通到房間另一頭的木門……",
+  },
+];
+const basics = [
+  {
+    h: "一位城主，幾位玩家",
+    p: "通常是一位「城主」（Dungeon Master，DM）加三到六位玩家。城主描述世界、扮演所有配角和怪物；每位玩家扮演一個角色。",
+  },
+  {
+    h: "說你想做什麼",
+    p: "沒有棋盤或固定選項。玩家說「我想爬上那道牆」「我想說服守衛放行」，城主決定要不要擲骰。",
+  },
+  {
+    h: "結果不確定就擲 d20",
+    p: "擲一顆二十面骰，加上角色的能力調整值，達到難度就成功。這叫「d20 檢定」。",
+  },
+  {
+    h: "沒有輸贏，故事一直走下去",
+    p: "一次聚會叫一「場」，幾個小時；同一群角色可以玩好幾個月，叫一個「戰役」。角色會成長，從 1 級升到 20 級。",
+  },
+];
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<GuideLayout guide={dnd} page="" sources={sources}>
+  <div class="prose mt-6 max-w-3xl">
+    <p>
+      龍與地下城（<span lang="en">Dungeons &amp; Dragons</span>，常簡寫成
+      D&amp;D）是一款「桌上角色扮演遊戲」：大家圍著桌子，用說話、紙筆和骰子一起說一個冒險故事。它由
+      Gary Gygax 和 Dave Arneson 設計，1974 年出版，現在由 Wizards of the Coast
+      發行。
+    </p>
+    <p>
+      它跟桌遊不一樣的地方是：沒有固定的路線，玩家可以嘗試任何事，結果由規則、骰子和城主一起決定。
+    </p>
+  </div>
+  <div class="mt-4 max-w-2xl">
+    <Photo photo={photos.table} base="/projects/dnd/img/" eager />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">一分鐘看懂</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      basics.map((b, i) => (
+        <li class="rounded-xl border border-border bg-muted/40 p-4">
+          <p class="font-semibold text-accent">
+            {i + 1}. {b.h}
+          </p>
+          <p class="mt-1 text-sm leading-relaxed">{b.p}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="mt-8 text-xl font-semibold">一場遊戲聽起來像這樣</h2>
+  <p class="mt-1 text-sm opacity-80">
+    小坪自己編的一小段示範，不是官方的冒險內容。
+  </p>
+  <ol
+    class="mt-3 space-y-2 rounded-xl border border-border p-4 text-sm leading-relaxed"
+  >
+    {
+      scene.map(s => (
+        <li class="flex gap-3">
+          <span class="w-24 shrink-0 font-semibold text-accent sm:w-36">
+            {s.who}
+          </span>
+          <span>{s.text}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="mt-2 text-sm">
+    擲骰怎麼算，<a class={link} href={pageHref(dnd, "play")}>「怎麼玩」</a
+    >一頁有可以自己擲的示範。
+  </p>
+
+  <h2 class="mt-8 text-xl font-semibold">這裡有什麼</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      dnd.pages
+        .filter(p => p.slug)
+        .map(p => (
+          <li>
+            <a
+              href={pageHref(dnd, p.slug)}
+              class="block h-full rounded-xl border border-border bg-muted/40 p-4 hover:border-accent"
+            >
+              <span class="block font-semibold text-accent">{p.title}</span>
+              <span class="mt-0.5 block text-sm">{p.summary}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+
+  <p class="mt-6 text-sm opacity-80">
+    用詞說明：D&amp;D
+    目前沒有官方的繁體中文規則書，遊戲用語用台灣玩家社群常見的叫法，並附英文原名。規則內容依據官方公開的
+    SRD 5.2.1（2024 年版規則的開放授權版本）；SRD
+    沒有的內容，例如世界設定和部分怪物，只用自己的話簡單介紹。
+  </p>
+</GuideLayout>

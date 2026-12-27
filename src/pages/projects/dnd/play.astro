@@ -1,0 +1,283 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import DiceCheck from "@/components/guide/dnd/DiceCheck.astro";
+import { dnd } from "@/data/guides/dnd";
+import { photos } from "@/data/guides/dnd/images";
+
+const PDF =
+  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf";
+const S = (pages: string) => ({ label: `SRD 5.2.1，第 ${pages} 頁`, url: PDF });
+const free = {
+  label: "官方：D&D Free Rules，Playing the Game",
+  url: "https://www.dndbeyond.com/sources/dnd/free-rules/playing-the-game",
+};
+
+const abilities = [
+  ["力量", "Strength", "體能和力氣：推、舉、破門，近戰攻擊"],
+  ["敏捷", "Dexterity", "靈巧和反應：閃躲、潛行，遠程攻擊，也影響護甲等級"],
+  ["體質", "Constitution", "健康和耐力：影響生命值"],
+  ["智力", "Intelligence", "推理和記憶：回想知識、查線索"],
+  ["感知", "Wisdom", "觀察力和意志：察覺周圍、看穿別人的意圖"],
+  ["魅力", "Charisma", "自信和魅力：說服、表演、欺騙"],
+];
+const mods = [
+  ["1", "−5"],
+  ["8–9", "−1"],
+  ["10–11", "+0"],
+  ["12–13", "+1"],
+  ["14–15", "+2"],
+  ["16–17", "+3"],
+  ["18–19", "+4"],
+  ["20", "+5"],
+];
+const dcs = [
+  ["非常容易", "5"],
+  ["容易", "10"],
+  ["中等", "15"],
+  ["困難", "20"],
+  ["非常困難", "25"],
+  ["幾乎不可能", "30"],
+];
+const levels = [
+  ["1", "0", "+2"],
+  ["2", "300", "+2"],
+  ["3", "900", "+2"],
+  ["5", "6,500", "+3"],
+  ["9", "48,000", "+4"],
+  ["13", "120,000", "+5"],
+  ["17", "225,000", "+6"],
+  ["20", "355,000", "+6"],
+];
+
+const sources = [S("5–8"), S("9–18"), S("23"), S("185–187"), free];
+const th = "py-2 pr-3";
+---
+
+<GuideLayout guide={dnd} page="play" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    D&amp;D 的規則很厚，但核心只有一句：<strong
+      >結果不確定時，擲一顆 d20，加上調整值，達到目標數字就成功。</strong
+    >下面依序介紹角色的數字、檢定、戰鬥和升級。規則依據 2024
+    年版規則的開放授權版本 SRD 5.2.1。
+  </p>
+
+  <h2 class="mt-8 text-xl font-semibold">骰子</h2>
+  <div class="mt-3 grid gap-4 sm:grid-cols-[1fr_1.2fr] sm:items-start">
+    <Photo photo={photos.dice} base="/projects/dnd/img/" eager />
+    <div class="text-sm leading-relaxed">
+      <p>
+        骰子用「d＋面數」稱呼：d4、d6、d8、d10、d12、d20。「2d6」是擲兩顆六面骰加起來。官方免費規則說，d20
+        是最重要的一顆。
+      </p>
+      <p class="mt-2">
+        要擲 1 到 100 時，用兩顆 d10，一顆當十位數（常見骰組裡那顆標
+        00、10、20……的就是）。
+      </p>
+    </div>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">自己擲擲看</h2>
+  <DiceCheck />
+
+  <h2 class="mt-10 text-xl font-semibold">六大屬性</h2>
+  <p class="mt-1 text-sm opacity-80">
+    每個角色都有六個屬性值，一般在 1 到 20 之間，10 或 11
+    是一般人的平均。中文用台灣玩家社群常見的叫法。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead
+        ><tr class="border-b border-border"
+          ><th class={th}>屬性</th><th class={th}>代表什麼</th></tr
+        ></thead
+      >
+      <tbody>
+        {
+          abilities.map(a => (
+            <tr class="border-b border-border/60 align-top">
+              <td class={th}>
+                {a[0]}
+                <br />
+                <span class="text-xs opacity-70" lang="en">
+                  {a[1]}
+                </span>
+              </td>
+              <td class="py-2">{a[2]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-3 text-sm">
+    擲骰時加的不是屬性值，而是它換算出來的<strong>調整值</strong>：
+  </p>
+  <div class="mt-2 flex flex-wrap gap-2 text-sm">
+    {
+      mods.map(m => (
+        <span class="rounded-lg border border-border px-2.5 py-1">
+          屬性 {m[0]} → <strong>{m[1]}</strong>
+        </span>
+      ))
+    }
+  </div>
+  <p class="mt-2 text-xs opacity-80">
+    算法：屬性值減 10，除以 2，有小數就捨去。例如 15 → 2.5 → +2。
+  </p>
+
+  <h2 class="mt-10 text-xl font-semibold">三種 d20 檢定</h2>
+  <div class="mt-3 space-y-3">
+    <GuideSection
+      id="check"
+      title="屬性檢定：做得到嗎"
+      summary="跟難度等級（DC）比"
+      sources={[S("6")]}
+      open
+    >
+      <p>
+        結果不確定、失敗也有意思的時候才擲。城主訂一個難度等級（DC），擲出的總數大於或等於它就成功。
+      </p>
+      <div class="mt-2 flex flex-wrap gap-2">
+        {
+          dcs.map(d => (
+            <span class="rounded-lg border border-border px-2.5 py-1">
+              {d[0]} <strong>DC {d[1]}</strong>
+            </span>
+          ))
+        }
+      </div>
+    </GuideSection>
+    <GuideSection
+      id="save"
+      title="豁免檢定：躲得掉嗎"
+      summary="抵抗爆炸、毒、法術"
+      sources={[S("7")]}
+    >
+      <p>
+        遇到危險時擲，通常不是自己決定要擲。例如用敏捷躲開爆炸、用體質撐過毒、用感知抵抗控制心靈的法術。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="attack"
+      title="攻擊檢定：打得中嗎"
+      summary="跟護甲等級（AC）比"
+      sources={[S("7")]}
+    >
+      <p>
+        擲出的總數大於或等於目標的護甲等級（AC）就打中。沒穿護甲時，AC 是 10
+        加敏捷調整值。
+      </p>
+      <p class="mt-2">
+        攻擊時擲出 20（「自然 20」）一定打中，而且是傷害加倍骰的「重擊」；擲出 1
+        一定打不中。這條只適用攻擊，屬性檢定沒有。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="adv"
+      title="優勢和劣勢"
+      summary="擲兩顆，取高或取低"
+      sources={[S("7–8")]}
+    >
+      <p>
+        情況對你有利時有「優勢」：擲兩顆 d20
+        取高的；不利時有「劣勢」：取低的。有好幾個優勢也只擲兩顆；同時有優勢和劣勢就互相抵消，只擲一顆。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="prof"
+      title="熟練加值"
+      summary="擅長的事多加一點"
+      sources={[S("8"), S("23")]}
+    >
+      <p>
+        角色擅長的技能、武器、豁免，擲骰時再加上熟練加值：1 到 4 級是 +2，之後每
+        4 級加 1，到 17 級是 +6。
+      </p>
+    </GuideSection>
+  </div>
+
+  <h2 class="mt-10 text-xl font-semibold">戰鬥</h2>
+  <div class="mt-3 space-y-3">
+    <GuideSection
+      id="round"
+      title="一輪大約 6 秒"
+      summary="擲先攻，照順序輪流"
+      sources={[S("13")]}
+    >
+      <p>
+        戰鬥開始時，每個人擲先攻（一次敏捷檢定），從高到低輪流行動。所有人各行動一次叫一「輪」，在故事裡大約是
+        6 秒。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="turn"
+      title="你的回合能做什麼"
+      summary="移動，加一個動作"
+      sources={[S("9–10"), S("13–14")]}
+    >
+      <p>
+        移動最多等於速度的距離，加上一個「動作」，先後都可以，移動也可以拆成兩段。常見的動作有攻擊、施法、疾走（多走一倍）、撤離、閃避、協助、躲藏。
+      </p>
+      <p class="mt-2">
+        有些能力標明用「附贈動作」，每回合最多一次；「反應」則是對別人的動作即時回應，例如敵人想從身邊跑走時順手打一下。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="hp"
+      title="生命值降到 0"
+      summary="死亡豁免：三次成功或三次失敗"
+      sources={[S("16–18")]}
+    >
+      <p>
+        生命值降到 0，怪物通常直接死掉，玩家角色則是昏倒，每回合開始擲一顆 d20
+        做「死亡豁免」：10
+        以上算成功。累積三次成功就穩定下來，累積三次失敗就死亡，不用連續。
+      </p>
+      <p class="mt-2">
+        擲到 1 算兩次失敗，擲到 20 直接恢復 1
+        點生命值。隊友也可以過來急救，或用治療法術把人救起來。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="rest"
+      title="休息"
+      summary="短休 1 小時，長休 8 小時"
+      sources={[S("185"), S("187")]}
+    >
+      <p>
+        短休是至少 1
+        小時的閒事時間（吃東西、聊天、站哨），可以用「生命骰」補一點血。長休至少
+        8 小時，其中睡 6 小時，結束時生命值全滿；兩次長休至少隔 16 小時。
+      </p>
+    </GuideSection>
+  </div>
+
+  <h2 class="mt-10 text-xl font-semibold">升級</h2>
+  <p class="mt-1 text-sm opacity-80">
+    打倒怪物、完成任務得到經驗值（XP），累積到門檻就升級，生命值變多、能力變強。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead
+        ><tr class="border-b border-border"
+          ><th class={th}>等級</th><th class={th}>累積經驗值</th><th class={th}
+            >熟練加值</th
+          ></tr
+        ></thead
+      >
+      <tbody
+        >{
+          levels.map(r => (
+            <tr class="border-b border-border/60">
+              {r.map(c => (
+                <td class={th}>{c}</td>
+              ))}
+            </tr>
+          ))
+        }</tbody
+      >
+    </table>
+  </div>
+</GuideLayout>

@@ -1,0 +1,290 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { dnd } from "@/data/guides/dnd";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/dnd/images";
+
+const W = (t: string) => ({
+  label: `維基百科：${decodeURIComponent(t).replace(/_/g, " ")}`,
+  url: `https://en.wikipedia.org/wiki/${t}`,
+});
+const O = (label: string, url: string) => ({ label: `官方：${label}`, url });
+type Src = { label: string; url: string };
+type Event = { year: string; title: string; text: string; sources: Src[] };
+
+const DND = W("Dungeons_%26_Dragons");
+const ED = W("Editions_of_Dungeons_%26_Dragons");
+const TSR = W("TSR,_Inc.");
+const ARN = W("Dave_Arneson");
+const events: Event[] = [
+  {
+    year: "1969",
+    title: "兩位作者認識",
+    text: "Gary Gygax 和 Dave Arneson 在 8 月的第二屆 Gen Con 遊戲聚會認識。兩人都玩模型兵棋。",
+    sources: [W("Gary_Gygax")],
+  },
+  {
+    year: "1971",
+    title: "Chainmail 和 Blackmoor",
+    text: "3 月，Gygax 和 Jeff Perren 出版中世紀兵棋規則 Chainmail，裡面附了 14 頁的奇幻補充規則。同一年，Arneson 做出奇幻世界 Blackmoor，讓每位玩家只操作一個角色。兩人後來把這些想法發展成 D&D。",
+    sources: [W("Chainmail_(game)"), ARN, DND],
+  },
+  {
+    year: "1973",
+    title: "TSR 成立",
+    text: "10 月，Gygax 和 Don Kaye 成立 Tactical Studies Rules（後來的 TSR）。",
+    sources: [TSR],
+  },
+  {
+    year: "1974",
+    title: "第一版上市",
+    text: "裝三本小冊子的盒裝，首刷約 1,000 套，製作預算只有 2,000 美元。上市月份說法不一：有的寫 1 月印好，有的寫春天才開始打廣告。首刷是棕色木紋盒，1976 年的再刷才改成大家說的「白盒」。",
+    sources: [W("Dungeons_%26_Dragons_(1974)"), TSR],
+  },
+  {
+    year: "1977–1979",
+    title: "分成兩條路",
+    text: "一邊是給新手的「基本版」（1977 年的入門盒只到 3 級）；一邊是三本精裝核心書的《Advanced Dungeons & Dragons》（AD&D），陣營從三種擴充成九種。",
+    sources: [ED, W("Player%27s_Handbook")],
+  },
+  {
+    year: "1979–1981",
+    title: "掛名和版稅的官司",
+    text: "Arneson 為了掛名和版稅控告 TSR，前後五件，1981 年 3 月庭外和解，內容保密。",
+    sources: [ARN],
+  },
+  {
+    year: "1980 年代",
+    title: "道德恐慌",
+    text: "美國有人把 D&D 和撒旦崇拜、自殺連在一起，見下面的「爭議」。",
+    sources: [W("Dungeons_%26_Dragons_controversies")],
+  },
+  {
+    year: "1983",
+    title: "基本版擴充成五盒",
+    text: "Frank Mentzer 把基本版改寫成 Basic、Expert、Companion、Master、Immortals 五個盒裝（BECMI），一路玩到 36 級。",
+    sources: [ED],
+  },
+  {
+    year: "1989",
+    title: "AD&D 第二版",
+    text: "新規則和新職業；拿掉刺客和武僧，書裡不再寫 demon 和 devil，改叫 tanar'ri 和 baatezu。",
+    sources: [ED],
+  },
+  {
+    year: "1997",
+    title: "Wizards of the Coast 買下 TSR",
+    text: "快要破產的 TSR 被出魔法風雲會的 Wizards of the Coast 收購。",
+    sources: [DND, W("Wizards_of_the_Coast")],
+  },
+  {
+    year: "1999",
+    title: "孩之寶買下 Wizards",
+    text: "9 月，玩具公司孩之寶（Hasbro）用約 3.25 億美元買下 Wizards，D&D 也跟著過去。",
+    sources: [W("Wizards_of_the_Coast")],
+  },
+  {
+    year: "2000",
+    title: "第三版和開放授權",
+    text: "8 月出版。名字拿掉「Advanced」，改用以 d20 為核心的 d20 系統，並用開放遊戲授權（Open Game License，OGL）讓其他出版社做相容的產品。2003 年 7 月小改成 3.5 版。",
+    sources: [ED, W("Open_Game_License")],
+  },
+  {
+    year: "2008",
+    title: "第四版",
+    text: "6 月 6 日出版，系統大改，每個職業都有數量相近的「隨時、每場遭遇、每天」能力。",
+    sources: [DND, ED],
+  },
+  {
+    year: "2009",
+    title: "Pathfinder",
+    text: "出版社 Paizo 擔心第四版的授權比 OGL 嚴格，用 OGL 下的 3.5 版規則推出自己的 Pathfinder。",
+    sources: [W("Pathfinder_Roleplaying_Game")],
+  },
+  {
+    year: "2014",
+    title: "第五版",
+    text: "開發時叫「D&D Next」，2012 年起第一次讓玩家公開試玩回饋。規則簡化，例如用「優勢、劣勢」取代一堆情境加減值。《玩家手冊》8 月 19 日出版。",
+    sources: [W("Dungeons_%26_Dragons_5th_edition"), ED],
+  },
+  {
+    year: "2022",
+    title: "D&D Beyond 收歸官方",
+    text: "孩之寶用 1.463 億美元買下線上工具 D&D Beyond，5 月交給 Wizards。",
+    sources: [
+      {
+        label: "Hasbro 2022 年第二季財報（美國證管會）",
+        url: "https://www.sec.gov/Archives/edgar/data/46080/000004608022000096/exhibit991q22022.htm",
+      },
+      W("D%26D_Beyond"),
+    ],
+  },
+  {
+    year: "2023",
+    title: "OGL 風波",
+    text: "見下面的「爭議」。結果是舊授權保留，規則摘要 SRD 5.1 改用 CC BY 4.0 釋出。",
+    sources: [
+      O(
+        "OGL 1.0a & Creative Commons",
+        "https://www.dndbeyond.com/posts/1439-ogl-1-0a-creative-commons"
+      ),
+    ],
+  },
+  {
+    year: "2024",
+    title: "2024 年版核心規則書",
+    text: "官方說這是第五版「改頭換面」，不是第六版，可以跟 2014 年的書混用。新《玩家手冊》9 月 17 日上市，三本核心書到 2025 年 2 月出齊。2025 年 5 月，對應的 SRD 5.2.1 以 CC BY 4.0 釋出。",
+    sources: [
+      O(
+        "2024 Player's Handbook previews",
+        "https://www.dndbeyond.com/posts/1747-where-to-find-2024-players-handbook-previews"
+      ),
+      ED,
+      { label: "D&D Beyond：SRD", url: "https://www.dndbeyond.com/srd" },
+    ],
+  },
+];
+
+const CON = W("Dungeons_%26_Dragons_controversies");
+const HIS = {
+  label: "History.com：D&D 在 1980 年代的爭議",
+  url: "https://www.history.com/articles/dungeons-and-dragons-1980s-craze-controversy-explained",
+};
+const OGL = W("Open_Game_License");
+const io9 = {
+  label: "io9（Gizmodo）：OGL 1.1 外洩報導（2023-01-05）",
+  url: "https://gizmodo.com/dnd-wizards-of-the-coast-ogl-1-1-open-gaming-license-1849950634",
+};
+const sorry = O(
+  "An Update on the Open Game License",
+  "https://www.dndbeyond.com/posts/1428-an-update-on-the-open-game-license-ogl"
+);
+const cc = O(
+  "OGL 1.0a & Creative Commons",
+  "https://www.dndbeyond.com/posts/1439-ogl-1-0a-creative-commons"
+);
+
+const sources = [
+  ...new Map(
+    [
+      ...events.flatMap(e => e.sources),
+      CON,
+      HIS,
+      W("James_Dallas_Egbert_III"),
+      W("Patricia_Pulling"),
+      io9,
+      sorry,
+      cc,
+      OGL,
+    ].map(s => [s.url, s])
+  ).values(),
+];
+---
+
+<GuideLayout guide={dnd} page="history" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    D&amp;D
+    從模型兵棋長出來：玩家原本指揮一整支軍隊，後來變成每人只扮演一個角色。下面是五十年來的大事，點年份看細節。
+  </p>
+
+  <div class="mt-4 grid max-w-xl grid-cols-2 gap-3">
+    <Photo photo={photos.gygax} base="/projects/dnd/img/" eager />
+    <Photo photo={photos.arneson} base="/projects/dnd/img/" eager />
+  </div>
+
+  <ol class="mt-6 space-y-3 border-l-2 border-accent/40 pl-4">
+    {
+      events.map(e => (
+        <li>
+          <GuideSection
+            id={`y${e.year.slice(0, 4)}`}
+            title={`${e.year}　${e.title}`}
+            sources={e.sources}
+          >
+            <p>{e.text}</p>
+          </GuideSection>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 class="mt-10 text-xl font-semibold">版本一覽</h2>
+  <p class="mt-1 text-sm opacity-80">
+    玩家說的「五版」「5e」就是第五版。2024
+    年版算第五版的修訂，有人叫它「5.5e」。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead
+        ><tr class="border-b border-border"
+          ><th class="py-2 pr-3">版本</th><th class="py-2 pr-3">年份</th><th
+            class="py-2">重點</th
+          ></tr
+        ></thead
+      >
+      <tbody>
+        {
+          [
+            ["原版", "1974", "三本小冊子的盒裝"],
+            ["基本版", "1977、1981、1983", "給新手，三次改版，最後是五個盒裝"],
+            ["AD&D 第一版", "1977–1979", "三本精裝核心書，九種陣營"],
+            ["AD&D 第二版", "1989", "拿掉刺客和武僧"],
+            ["第三版、3.5 版", "2000、2003", "d20 系統，開放授權"],
+            ["第四版", "2008", "大改，能力分成隨時、每場、每天"],
+            ["第五版", "2014", "規則簡化，優勢和劣勢"],
+            ["2024 年版", "2024–2025", "第五版的修訂，可以跟舊書混用"],
+          ].map(r => (
+            <tr class="border-b border-border/60 align-top">
+              {r.map(c => (
+                <td class="py-2 pr-3">{c}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mt-10 text-xl font-semibold">爭議</h2>
+  <div class="mt-3 space-y-3">
+    <GuideSection
+      id="panic"
+      title="1980 年代的道德恐慌"
+      sources={[CON, HIS, W("James_Dallas_Egbert_III"), W("Patricia_Pulling")]}
+    >
+      <p>
+        1979 年，一位 16
+        歲的大學生在校園失蹤，家人找的私家偵探對媒體推測他在蒸氣管道裡「玩真人版
+        D&amp;D」迷路，媒體多半當成事實報導。偵探後來在書裡否認失蹤跟遊戲有關，但這件事已經被拍成電視電影。
+      </p>
+      <p class="mt-2">
+        1982 年，Patricia Pulling 的兒子自殺，她認為跟 D&amp;D 有關，成立團體
+        BADD（成立年份有 1982、1983 兩種說法），上過電視節目《60
+        Minutes》。她的訴訟都被駁回。
+      </p>
+      <p class="mt-2">
+        Gygax 在節目上說：「This is
+        make-believe.」（這是假裝的遊戲。）幾個研究和衛生單位的結論是，奇幻遊戲和自殺之間沒有因果關係。TSR
+        在第二版拿掉了書裡的惡魔、魔鬼字眼。恐慌後來慢慢退了。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="ogl"
+      title="2023 年的 OGL 風波"
+      sources={[io9, OGL, sorry, cc]}
+    >
+      <p>
+        2023 年 1 月 5 日，io9 報導外洩的新版授權 OGL 1.1 草案：年營收超過 75
+        萬美元的業者要付 20% 或 25% 的權利金，而且舊的 OGL 1.0a
+        會「不再授權」。很多玩家和用 OGL 出書的創作者強烈反彈。
+      </p>
+      <p class="mt-2">
+        Wizards 後來發文道歉（「We are sorry. We got it wrong.」），1 月 27
+        日宣布 OGL 1.0a 原封不動保留，並把 SRD 5.1 改用創用 CC 授權（CC BY
+        4.0）釋出；公告引用超過一萬五千份問卷的結果。之後新的 SRD 都只用 CC BY
+        4.0。
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>

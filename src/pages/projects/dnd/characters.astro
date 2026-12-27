@@ -1,0 +1,168 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { dnd } from "@/data/guides/dnd";
+import { photos } from "@/data/guides/dnd/images";
+
+const PDF =
+  "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf";
+const S = (pages: string) => ({ label: `SRD 5.2.1，第 ${pages} 頁`, url: PDF });
+const jg = {
+  label: "ㄐㄍ的 DND5E 中文資料網：職業（社群譯名）",
+  url: "https://sites.google.com/view/dnd5e-2/%E8%81%B7%E6%A5%AD",
+};
+const izumi = {
+  label: "泉媽團 D&D 5e 資料站：能力值（社群譯名）",
+  url: "https://sites.google.com/view/izumi-dnd-5e/%E5%89%B5%E5%BB%BA%E8%A7%92%E8%89%B2/%E8%83%BD%E5%8A%9B%E5%80%BC%E7%9B%B8%E9%97%9C",
+};
+
+// 主要屬性、生命骰取自 SRD 各職業的 Core Traits 表；一句話是小坪依 1 級能力寫的
+const classes = [
+  [
+    "野蠻人",
+    "Barbarian",
+    "力量",
+    "d12",
+    "靠「狂暴」爆發蠻力的前線猛將。",
+    "28",
+  ],
+  ["吟遊詩人", "Bard", "魅力", "d8", "用音樂和話語施法，鼓舞隊友。", "31"],
+  ["牧師", "Cleric", "感知", "d8", "借神的力量施法、治療隊友。", "36"],
+  [
+    "德魯伊",
+    "Druid",
+    "感知",
+    "d8",
+    "使用自然的魔法，會說德魯伊的祕密語言。",
+    "41",
+  ],
+  [
+    "戰士",
+    "Fighter",
+    "力量或敏捷",
+    "d10",
+    "什麼武器都會用，還能喘口氣自己恢復。",
+    "47",
+  ],
+  ["武僧", "Monk", "敏捷和感知", "d8", "不穿護甲，用武術空手戰鬥。", "49"],
+  [
+    "聖騎士",
+    "Paladin",
+    "力量和魅力",
+    "d10",
+    "立下誓言的神聖戰士，能用手治療傷口。",
+    "53",
+  ],
+  ["遊俠", "Ranger", "敏捷和感知", "d10", "結合武器和自然魔法的獵人。", "57"],
+  ["遊蕩者", "Rogue", "敏捷", "d8", "技能專家，趁對方不注意時偷襲。", "61"],
+  ["術士", "Sorcerer", "魅力", "d6", "天生就有魔力的施法者。", "64"],
+  ["契術師", "Warlock", "魅力", "d8", "跟異界的存在締約，換來魔法。", "70"],
+  ["法師", "Wizard", "智力", "d6", "研讀法術書的學者型施法者。", "77"],
+];
+const species = [
+  ["人類", "Human", "適應力強，每次長休後都能得到一次「英雄激勵」重擲骰子。"],
+  ["精靈", "Elf", "不需要睡覺，用冥想代替；血統分成卓爾、高等精靈、木精靈。"],
+  ["矮人", "Dwarf", "強壯耐打，生命值比較高，能在黑暗中看見。"],
+  ["半身人", "Halfling", "個子小、運氣好：擲出 1 可以重擲。"],
+  ["侏儒", "Gnome", "腦筋靈活：智力、感知、魅力的豁免檢定都有優勢。"],
+  ["龍裔", "Dragonborn", "龍的後代，依祖先龍的顏色有不同的吐息。"],
+  ["歌利亞", "Goliath", "巨人的後代，5 級起還能暫時變大。"],
+  ["獸人", "Orc", "體力驚人，倒下時還能撐住一口氣。"],
+  ["提夫林", "Tiefling", "身上流著異界的血統，天生會一點魔法。"],
+];
+const backgrounds = [
+  ["侍僧", "Acolyte", "在神殿服侍過"],
+  ["罪犯", "Criminal", "在街頭討過生活"],
+  ["賢者", "Sage", "在圖書館讀了很多年書"],
+  ["士兵", "Soldier", "當過兵、打過仗"],
+];
+const sources = [S("28–82"), S("83–86"), jg, izumi];
+const th = "py-2 pr-3";
+---
+
+<GuideLayout guide={dnd} page="characters" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    做一個角色，主要是決定三件事：<strong>職業</strong>（會做什麼）、<strong
+      >物種</strong
+    >（是什麼人）、<strong>背景</strong
+    >（冒險之前在做什麼）。然後把屬性值、技能和裝備寫在角色卡上。
+  </p>
+  <div class="mt-4 max-w-xl">
+    <Photo photo={photos.sheet} base="/projects/dnd/img/" eager />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">12 個職業</h2>
+  <p class="mt-1 text-sm opacity-80">
+    中文是台灣玩家社群常見的叫法，有些職業有不只一種譯名（例如聖騎士也有人叫聖武士、遊蕩者也叫盜賊）。生命骰愈大，生命值愈多。
+  </p>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      classes.map(c => (
+        <li class="rounded-xl border border-border p-4">
+          <p class="font-semibold text-accent">
+            {c[0]}{" "}
+            <span class="text-sm font-normal opacity-80" lang="en">
+              {c[1]}
+            </span>
+          </p>
+          <p class="mt-1 text-sm leading-relaxed">{c[4]}</p>
+          <p class="mt-2 text-xs opacity-80">
+            主要屬性：{c[2]}　生命骰：{c[3]}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-2 text-xs opacity-80">
+    一句話介紹是小坪依 SRD 列出的 1 級能力寫的。
+  </p>
+
+  <h2 class="mt-10 text-xl font-semibold">9 個物種</h2>
+  <p class="mt-1 text-sm opacity-80">
+    2024 年版把以前的「種族」（race）改叫「物種」（species）。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead
+        ><tr class="border-b border-border"
+          ><th class={th}>物種</th><th class={th}>特色</th></tr
+        ></thead
+      >
+      <tbody>
+        {
+          species.map(s => (
+            <tr class="border-b border-border/60 align-top">
+              <td class={th}>
+                {s[0]}
+                <br />
+                <span class="text-xs opacity-70" lang="en">
+                  {s[1]}
+                </span>
+              </td>
+              <td class="py-2">{s[2]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mt-10 text-xl font-semibold">背景</h2>
+  <p class="mt-1 text-sm leading-relaxed">
+    背景決定角色加強哪些屬性、會哪些技能和工具，還附一個「專長」。SRD
+    收了四個，規則書有更多，也可以跟城主商量自己做一個。
+  </p>
+  <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+    {
+      backgrounds.map(b => (
+        <li class="rounded-lg border border-border px-3 py-1.5">
+          {b[0]}{" "}
+          <span class="opacity-70" lang="en">
+            {b[1]}
+          </span>
+          ：{b[2]}
+        </li>
+      ))
+    }
+  </ul>
+</GuideLayout>

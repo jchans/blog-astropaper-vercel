@@ -1,0 +1,183 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { dnd } from "@/data/guides/dnd";
+
+const W = (t: string) => ({
+  label: `維基百科：${decodeURIComponent(t).replace(/_/g, " ")}`,
+  url: `https://en.wikipedia.org/wiki/${t}`,
+});
+type M = {
+  zh: string;
+  en: string;
+  first: string;
+  from: string;
+  text: string;
+  srd: boolean;
+  src: { label: string; url: string }[];
+};
+const monsters: M[] = [
+  {
+    zh: "龍",
+    en: "Dragon",
+    first: "1974 年第一版",
+    from: "神話和小說",
+    text: "遊戲名字裡的「龍」。彩色龍（紅、藍、綠、黑、白）通常邪惡，金屬龍（金、銀、銅……）通常善良；金龍取材自中國神話。SRD 裡每種都分雛龍、幼年、成年、遠古四個年齡。",
+    srd: true,
+    src: [W("Dragon_(Dungeons_%26_Dragons)")],
+  },
+  {
+    zh: "膠質方塊",
+    en: "Gelatinous Cube",
+    first: "1974 年第一版",
+    from: "D&D 原創",
+    text: "透明的果凍方塊，剛好塞滿地城走廊，慢慢往前移動，把路上的東西吞進身體。",
+    srd: true,
+    src: [W("Gelatinous_cube")],
+  },
+  {
+    zh: "巨魔",
+    en: "Troll",
+    first: "1974 年第一版",
+    from: "北歐神話和奇幻小說",
+    text: "砍斷了還會長回來，要用火或酸才殺得死。會再生、怕火這兩點來自 Poul Anderson 的小說《Three Hearts and Three Lions》。",
+    srd: true,
+    src: [W("Troll_(Dungeons_%26_Dragons)")],
+  },
+  {
+    zh: "狗頭人",
+    en: "Kobold",
+    first: "1971 年 Chainmail 就有",
+    from: "德國民間傳說",
+    text: "名字取自德國傳說裡的家宅精靈；在 D&D 裡是弱小、愛設陷阱的小型爬蟲人形生物，常是新手冒險者的第一個對手。",
+    srd: true,
+    src: [W("Kobold_(Dungeons_%26_Dragons)"), W("Kobold")],
+  },
+  {
+    zh: "梟熊",
+    en: "Owlbear",
+    first: "1975 年補充書 Greyhawk",
+    from: "D&D 原創",
+    text: "貓頭鷹的頭、熊的身體，很凶，粉絲又覺得很可愛。靈感是香港製的塑膠玩具。",
+    srd: true,
+    src: [
+      W("Owlbear"),
+      {
+        label: "官方：Owlbears",
+        url: "https://www.dndbeyond.com/posts/1397-owlbears-a-look-at-these-adorable-monstrosities-in",
+      },
+    ],
+  },
+  {
+    zh: "鏽蝕怪",
+    en: "Rust Monster",
+    first: "1975 年補充書 Greyhawk",
+    from: "D&D 原創",
+    text: "碰到金屬就讓它鏽掉，戰士的劍和盔甲都怕它。也是從便宜的塑膠玩具來的靈感。",
+    srd: true,
+    src: [W("Rust_monster")],
+  },
+  {
+    zh: "巫妖",
+    en: "Lich",
+    first: "1975 年補充書 Greyhawk",
+    from: "奇幻小說",
+    text: "把靈魂藏在「護命匣」裡讓自己不死的法師。Gygax 說是根據 Gardner Fox 的短篇小說；lich 在古英語是「屍體」的意思。",
+    srd: true,
+    src: [W("Lich_(Dungeons_%26_Dragons)")],
+  },
+  {
+    zh: "寶箱怪",
+    en: "Mimic",
+    first: "1977 年《怪物圖鑑》",
+    from: "D&D 原創",
+    text: "偽裝成寶箱或門，等冒險者伸手。專門為地城設計的陷阱型怪物。",
+    srd: true,
+    src: [W("Mimic_(Dungeons_%26_Dragons)")],
+  },
+  {
+    zh: "塔拉斯克",
+    en: "Tarrasque",
+    first: "1983 年《怪物圖鑑 II》",
+    from: "法國傳說",
+    text: "巨大到幾乎殺不死的毀滅怪獸。名字取自法國南部塔拉斯孔一帶的傳說怪物 Tarasque。",
+    srd: true,
+    src: [W("Tarasque"), W("Monsters_in_Dungeons_%26_Dragons")],
+  },
+  {
+    zh: "眼魔",
+    en: "Beholder",
+    first: "1975 年補充書 Greyhawk",
+    from: "D&D 原創",
+    text: "浮在空中的大眼球，有一張大嘴，觸手末端的小眼睛會放出魔法射線。",
+    srd: false,
+    src: [W("Beholder_(Dungeons_%26_Dragons)")],
+  },
+  {
+    zh: "奪心魔",
+    en: "Mind Flayer",
+    first: "1975 年 TSR 刊物",
+    from: "D&D 原創",
+    text: "章魚頭的人形生物，吃智慧生物的大腦。Gygax 說靈感是一本恐怖小說的封面。",
+    srd: false,
+    src: [W("Mind_flayer")],
+  },
+  {
+    zh: "閃現獸",
+    en: "Displacer Beast",
+    first: "1975 年補充書 Greyhawk",
+    from: "科幻小說",
+    text: "六條腿、像美洲獅的猛獸，肩上長兩條觸手；你看到牠的位置不是牠真正在的地方。借用 A. E. van Vogt 1939 年小說裡的生物。",
+    srd: false,
+    src: [W("Displacer_beast")],
+  },
+];
+const srd = {
+  label: "官方：SRD 5.1（OGL 版）第 1 頁的產品識別清單",
+  url: "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD-OGL_V5.1.pdf",
+};
+const sources = [...monsters.flatMap(m => m.src), srd];
+const groups = [
+  {
+    h: "在 SRD 裡的怪物",
+    p: "這些怪物有放進開放授權的 SRD，任何人都可以照授權使用它們的規則資料。",
+    list: monsters.filter(m => m.srd),
+  },
+  {
+    h: "Wizards 留著不公開的怪物",
+    p: "這幾隻是 D&D 的招牌，Wizards 把它們列為「產品識別」，沒有放進 SRD。這裡只簡單介紹，不寫數值。",
+    list: monsters.filter(m => !m.srd),
+  },
+];
+---
+
+<GuideLayout guide={dnd} page="monsters" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    D&amp;D 的怪物有的來自神話傳說，有的是 D&amp;D
+    自己發明、後來被很多奇幻作品借去用。中文名用台灣玩家常見的叫法。
+  </p>
+
+  {
+    groups.map(g => (
+      <div class="mt-8">
+        <h2 class="text-xl font-semibold">{g.h}</h2>
+        <p class="mt-1 text-sm opacity-80">{g.p}</p>
+        <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+          {g.list.map(m => (
+            <li class="rounded-xl border border-border p-4">
+              <p class="font-semibold text-accent">
+                {m.zh}{" "}
+                <span class="text-sm font-normal opacity-80" lang="en">
+                  {m.en}
+                </span>
+              </p>
+              <p class="mt-1 text-sm leading-relaxed">{m.text}</p>
+              <p class="mt-2 text-xs opacity-80">
+                第一次出現：{m.first}・來源：{m.from}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</GuideLayout>

@@ -1,0 +1,26 @@
+---
+// 自由授權照片：顯示作者、授權、原始檔案頁，有修改時註明。
+import type { Photo } from "@/data/guides/dnd/images";
+
+type Props = { photo: Photo; base: string; eager?: boolean; class?: string };
+const { photo: p, base, eager = false, class: cls = "" } = Astro.props;
+const a = "underline decoration-dotted underline-offset-2 hover:text-accent";
+---
+
+<figure class={`my-0 ${cls}`}>
+  <img
+    src={`${base}${p.file}`}
+    width={p.w}
+    height={p.h}
+    alt={p.alt}
+    loading={eager ? "eager" : "lazy"}
+    class="h-auto w-full rounded-lg border border-border"
+  />
+  <figcaption class="mt-1.5 text-xs leading-relaxed opacity-80">
+    {p.caption}
+    攝影：{p.author}，<a class={a} href={p.licenseUrl}>{p.license}</a>，<a
+      class={a}
+      href={p.page}>Wikimedia Commons</a
+    >{p.changed && `（${p.changed}）`}。
+  </figcaption>
+</figure>

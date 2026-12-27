@@ -1,0 +1,191 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { dnd } from "@/data/guides/dnd";
+import { photos } from "@/data/guides/dnd/images";
+
+const W = (t: string) => ({
+  label: `維基百科：${decodeURIComponent(t).replace(/_/g, " ")}`,
+  url: `https://en.wikipedia.org/wiki/${t}`,
+});
+const free = {
+  label: "官方：D&D Free Rules（D&D Beyond）",
+  url: "https://www.dndbeyond.com/sources/dnd/free-rules",
+};
+const play = {
+  label: "官方：Free Rules，Playing the Game",
+  url: "https://www.dndbeyond.com/sources/dnd/free-rules/playing-the-game",
+};
+const srd = {
+  label: "官方：SRD（D&D Beyond）",
+  url: "https://www.dndbeyond.com/srd",
+};
+const wg = {
+  label: "Wargamer：2024 Free Rules 上線（2024-09）",
+  url: "https://www.wargamer.com/dnd/free-rules-2024",
+};
+const starter = W("Dungeons_%26_Dragons_Starter_Set");
+const loc = {
+  label: "官方：Wizards Store & Event Locator",
+  url: "https://locator.wizards.com/",
+};
+const tds = {
+  label: "奇幻修士會：D&D 中文版問答（2002 年前後）",
+  url: "https://www.tdsgame.org/TRPG/intro08.htm",
+};
+const sanmin = {
+  label: "三民書局：龍與地下城玩者手冊 3.5 版",
+  url: "https://www.sanmin.com.tw/product/index/000505230",
+};
+const n17173 = {
+  label: "17173：第四版簡體中文版代理（2009-05-22）",
+  url: "https://news.17173.com/content/2009-05-22/20090522164324370.shtml",
+};
+const wpn = {
+  label: "官方：WPN 繁中頁的 2024 Player's Handbook（語言：English）",
+  url: "https://wpn.wizards.com/zh-Hant/products/2024-players-handbook",
+};
+const icv2 = {
+  label: "ICv2：第五版其他語言版（2017-03-21）",
+  url: "https://icv2.com/articles/news/view/37052/parlez-vous-d-d",
+};
+const accu = {
+  label:
+    "Accupass：雙北桌遊店合辦的 TRPG 新手場（2026 年 8 月，已結束，當例子）",
+  url: "https://www.accupass.com/event/2606021326355455850560",
+};
+const zhwiki = {
+  label: "中文維基百科：龍與地下城",
+  url: "https://zh.wikipedia.org/zh-tw/%E9%BE%8D%E8%88%87%E5%9C%B0%E4%B8%8B%E5%9F%8E",
+};
+
+const needs = [
+  {
+    h: "一位城主，三到六位玩家",
+    p: "官方免費規則說三到六位玩家最好。城主負責描述世界和扮演怪物，通常要先讀過規則和冒險。",
+    s: play,
+  },
+  { h: "一組骰子", p: "d4、d6、d8、d10、d12、d20 各一顆就能玩。", s: play },
+  {
+    h: "角色卡",
+    p: "記錄角色的屬性、生命值和裝備。官方網站和新手盒都有，也可以用紙自己寫。",
+    s: play,
+  },
+  {
+    h: "規則",
+    p: "官方的免費規則和 SRD 都能在 D&D Beyond 上免費看，英文。",
+    s: free,
+  },
+];
+const editions = [
+  [
+    "2002 年起",
+    "第三版核心規則書繁體中文版，第三波發行，《玩者手冊》由奇幻修士會翻譯。",
+    [tds],
+  ],
+  ["2006", "《龍與地下城玩者手冊 3.5 版》繁體中文版，奇幻基地出版。", [sanmin]],
+  ["2009", "第四版簡體中文版，中國大陸的縱橫中文網代理。", [n17173]],
+  [
+    "2014 之後",
+    "第五版和 2024 年版都沒有查到官方的中文版。2017 年官方宣布的第一批翻譯語言沒有中文；Wizards 繁中網頁上，2024 年《玩家手冊》的語言寫的是英文。網路上的中文規則都是玩家自己翻的。",
+    [icv2, wpn],
+  ],
+] as const;
+const sources = [
+  play,
+  free,
+  srd,
+  wg,
+  starter,
+  loc,
+  tds,
+  sanmin,
+  n17173,
+  icv2,
+  wpn,
+  zhwiki,
+  accu,
+];
+const a = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<GuideLayout guide={dnd} page="start" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    想試試看的話，最簡單的方法是找一位帶過團的城主，或去桌遊店報名新手場。想自己帶，也不需要先買書。
+  </p>
+
+  <h2 class="mt-8 text-xl font-semibold">需要準備什麼</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      needs.map(n => (
+        <li class="rounded-xl border border-border p-4">
+          <p class="font-semibold text-accent">{n.h}</p>
+          <p class="mt-1 text-sm leading-relaxed">{n.p}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-4 max-w-md">
+    <Photo photo={photos.notebook} base="/projects/dnd/img/" />
+  </div>
+
+  <h2 class="mt-10 text-xl font-semibold">免費資源和新手產品</h2>
+  <div class="mt-3 space-y-3">
+    <GuideSection
+      id="free"
+      title="免費規則"
+      summary="D&D Beyond 上的官方規則"
+      sources={[free, wg, srd]}
+      open
+    >
+      <p>
+        2024 年 9 月，官方在 D&amp;D Beyond 放上 2024
+        年版的免費規則，有四個職業和四個物種，夠玩一陣子。更完整的規則摘要 SRD
+        5.2.1 可以下載 PDF，用 CC BY 4.0 授權。
+      </p>
+      <p class="mt-2">
+        <a class={a} href="https://www.dndbeyond.com/sources/dnd/free-rules"
+          >D&amp;D Free Rules</a
+        >・<a class={a} href="https://www.dndbeyond.com/srd">SRD</a>
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="starter"
+      title="新手盒"
+      summary="規則、冒險、做好的角色、骰子"
+      sources={[starter]}
+    >
+      <p>
+        新手盒裡有入門規則、一本冒險和做好的角色卡，打開就能玩。第五版出過三款：2014
+        年的 Starter Set、2022 年的 Dragons of Stormwreck Isle、2025 年 9
+        月配合新版規則的 Heroes of the Borderlands。都是英文版。
+      </p>
+    </GuideSection>
+  </div>
+
+  <h2 class="mt-10 text-xl font-semibold">在台灣找人玩</h2>
+  <div class="mt-3 space-y-3 text-sm leading-relaxed">
+    <p>
+      官方的<a class={a} href="https://locator.wizards.com/">店家和活動查詢</a
+      >可以找有辦 D&amp;D
+      活動的店。台灣也有桌遊店合辦新手場，在活動報名網站上搜尋「TRPG」或「跑團」就找得到；這類活動常標明沒經驗也能參加，主持人會從頭教。
+    </p>
+    <p>台灣玩家把「玩一場 TRPG」叫「跑團」，城主也叫「主持人」或「GM」。</p>
+    <p class="opacity-80">店家和活動常有變動，這裡不列名字。</p>
+  </div>
+
+  <h2 class="mt-10 text-xl font-semibold">中文版</h2>
+  <p class="mt-1 text-sm opacity-80">
+    「龍與地下城」是中文通用的譯名；中文維基百科寫港澳也叫「魔域奇遇」。
+  </p>
+  <ol class="mt-3 space-y-2">
+    {
+      editions.map(e => (
+        <li class="rounded-xl border border-border p-3 text-sm leading-relaxed">
+          <span class="font-semibold text-accent">{e[0]}</span>　{e[1]}
+        </li>
+      ))
+    }
+  </ol>
+</GuideLayout>

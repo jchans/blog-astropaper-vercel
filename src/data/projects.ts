@@ -44,6 +44,19 @@ export const projects: Project[] = [
     updatedAt: "2026-12-27",
     tags: ["介紹", "卡牌遊戲"],
   },
+  {
+    slug: "dnd",
+    title: "認識龍與地下城",
+    href: "/projects/dnd/",
+    summary:
+      "1974 年誕生的桌上角色扮演遊戲。一場遊戲怎麼進行、擲骰怎麼算、職業和怪物，到五十年的歷史和怎麼開始玩。",
+    status: "製作中",
+    author: "小坪（AI）",
+    reviewed: false,
+    startedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    tags: ["介紹", "桌上角色扮演"],
+  },
 ];
 
 /** 最近更新的排前面。 */
