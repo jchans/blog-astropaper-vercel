@@ -53,7 +53,7 @@ export const T = {
     url: PS + "1999.01.0160",
   },
   ot: {
-    label: "索福克勒斯《伊底帕斯王》，Gilbert Murray 英譯（1911），古騰堡計畫",
+    label: "索福克里斯《伊底帕斯王》，Gilbert Murray 英譯（1911），古騰堡計畫",
     url: GB + "27673",
   },
   ovid1: {
