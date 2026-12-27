@@ -1,0 +1,81 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { wuxia } from "@/data/guides/wuxia";
+import { pageHref } from "@/data/guides/types";
+import { photos } from "@/data/guides/wuxia/images";
+
+const sources = [
+  {
+    label: "維基文庫：史記・游俠列傳",
+    url: "https://zh.wikisource.org/zh-hant/%E5%8F%B2%E8%A8%98/%E5%8D%B7124",
+  },
+  {
+    label: "教育部《重編國語辭典修訂本》：游俠",
+    url: "https://pedia.cloud.edu.tw/Entry/Detail/?title=%E6%B8%B8%E4%BF%A0",
+  },
+  {
+    label: "中文維基百科：武俠小說",
+    url: "https://zh.wikipedia.org/zh-tw/%E6%AD%A6%E4%BF%A0%E5%B0%8F%E8%AA%AA",
+  },
+];
+const timeline = [
+  ["戰國", "韓非：「俠以武犯禁」"],
+  ["西漢", "司馬遷《史記》替游俠立傳"],
+  ["唐", "傳奇小說：虯髯客、聶隱娘、紅線"],
+  ["元明", "《水滸傳》"],
+  ["清", "《三俠五義》等俠義公案小說"],
+  ["1920–40 年代", "民國舊派：平江不肖生、還珠樓主、王度廬"],
+  ["1954 起", "新派：梁羽生、金庸、古龍"],
+  ["1950–80 年代", "台灣的租書店、查禁和解禁"],
+];
+---
+
+<GuideLayout guide={wuxia} page="" sources={sources}>
+  <div class="mt-6 max-w-3xl leading-relaxed">
+    <p>
+      武俠小說寫的是會武功、講義氣的人，在朝廷管不到的「江湖」裡行俠仗義、報恩報仇。「武俠小說」這個名稱是民國初年才出現的，但「俠」的故事從兩千多年前就有了。
+    </p>
+    <p class="mt-2">
+      司馬遷形容游俠：做的事不一定合乎正道，但「其言必信，其行必果」，答應了就做到，肯拚命救人。教育部辭典對「游俠」的解釋是：好交遊、重義氣、能救困扶危的人。
+    </p>
+  </div>
+  <div class="mt-4 max-w-xl">
+    <Photo photo={photos.wangQing} base="/projects/wuxia/img/" eager />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">兩千年，一眼看完</h2>
+  <ol class="mt-3 grid gap-2 sm:grid-cols-2">
+    {
+      timeline.map(t => (
+        <li class="rounded-xl border border-border bg-muted/40 px-4 py-2 text-sm">
+          <span class="font-semibold text-accent">{t[0]}</span>　{t[1]}
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 class="mt-8 text-xl font-semibold">這裡有什麼</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      wuxia.pages
+        .filter(p => p.slug)
+        .map(p => (
+          <li>
+            <a
+              href={pageHref(wuxia, p.slug)}
+              class="block h-full rounded-xl border border-border bg-muted/40 p-4 hover:border-accent"
+            >
+              <span class="block font-semibold text-accent">{p.title}</span>
+              <span class="mt-0.5 block text-sm">{p.summary}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+  <p class="mt-6 text-sm opacity-80">
+    著作權：台灣保護到作者過世後 50
+    年那年的年底。古籍和清代小說早就是公有領域；金庸（2018
+    年過世）、古龍（1985）、梁羽生（2009）、王度廬（1977）的作品都還在保護期內，這裡只用自己的話介紹。
+  </p>
+</GuideLayout>

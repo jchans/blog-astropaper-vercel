@@ -1,0 +1,111 @@
+---
+// 金庸十五部：可以切換「寫作順序」和「故事年代」，也可以只看短的。沒有 JavaScript 時照寫作順序顯示。
+import { jinyong } from "@/data/guides/wuxia/jinyong";
+const btn =
+  "rounded-full border border-border px-3 py-1 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-background";
+const size = (w: number) => (w < 15 ? "short" : w < 60 ? "mid" : "long");
+const sizeZh = { short: "短", mid: "中", long: "長" } as const;
+---
+
+<div data-jy>
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="text-sm">排序：</span>
+    <button type="button" class={btn} data-sort="year" aria-pressed="true"
+      >寫作順序</button
+    >
+    <button type="button" class={btn} data-sort="era" aria-pressed="false"
+      >故事年代</button
+    >
+    <span class="ml-2 text-sm">篇幅：</span>
+    {
+      [
+        ["all", "全部"],
+        ["short", "短篇"],
+        ["mid", "中篇"],
+        ["long", "長篇"],
+      ].map(([v, t]) => (
+        <button
+          type="button"
+          class={btn}
+          data-size={v}
+          aria-pressed={v === "all" ? "true" : "false"}
+        >
+          {t}
+        </button>
+      ))
+    }
+  </div>
+  <p data-jy-count class="mt-2 text-xs opacity-80" aria-live="polite">
+    共 15 部
+  </p>
+  <ol data-jy-list class="mt-2 space-y-2">
+    {
+      jinyong.map(j => (
+        <li
+          data-year={j.year}
+          data-era={j.eraOrder}
+          data-size={size(j.wan)}
+          class="rounded-xl border border-border p-3 text-sm"
+        >
+          <p>
+            <span class="font-semibold text-accent">《{j.title}》</span>
+            <span class="opacity-70">
+              　{j.year} 年起連載・{j.paper}
+            </span>
+          </p>
+          <p class="mt-1">
+            故事背景：{j.era}
+            {j.eraNote && `（${j.eraNote}）`}　篇幅：{sizeZh[size(j.wan)]}，約{" "}
+            {j.wan} 萬字，遠流版 {j.vols}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  function setup() {
+    document.querySelectorAll<HTMLElement>("[data-jy]").forEach(root => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = "1";
+      const list = root.querySelector<HTMLElement>("[data-jy-list]")!;
+      const count = root.querySelector<HTMLElement>("[data-jy-count]")!;
+      const items = [...list.children] as HTMLElement[];
+      let sort = "year";
+      let sz = "all";
+      const render = () => {
+        const sorted = [...items].sort((a, b) =>
+          sort === "year"
+            ? Number(a.dataset.year) - Number(b.dataset.year)
+            : Number(a.dataset.era) - Number(b.dataset.era) ||
+              Number(a.dataset.year) - Number(b.dataset.year)
+        );
+        let n = 0;
+        for (const li of sorted) {
+          const show = sz === "all" || li.dataset.size === sz;
+          li.hidden = !show;
+          if (show) n++;
+          list.append(li);
+        }
+        count.textContent = `共 ${n} 部${sort === "era" ? "；同一朝代裡的先後沒有一致的說法，照寫作年份排" : ""}`;
+      };
+      const group = (attr: string, set: (v: string) => void) => {
+        const bs = [
+          ...root.querySelectorAll<HTMLButtonElement>(`button[${attr}]`),
+        ];
+        bs.forEach(b =>
+          b.addEventListener("click", () => {
+            set(b.getAttribute(attr) ?? "");
+            bs.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+            render();
+          })
+        );
+      };
+      group("data-sort", v => (sort = v));
+      group("data-size", v => (sz = v));
+    });
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

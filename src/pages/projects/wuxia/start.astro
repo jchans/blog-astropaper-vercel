@@ -1,0 +1,165 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { wuxia } from "@/data/guides/wuxia";
+import { pageHref } from "@/data/guides/types";
+
+const okapi = {
+  label: "OKAPI 青春博客來：高中生投稿談金庸入門（2022-04-26）",
+  url: "https://okapi.books.com.tw/article/15709",
+};
+const udnPtt = {
+  label: "聯合新聞網：網友推薦的金庸入門",
+  url: "https://udn.com/news/story/120912/7503114",
+};
+const ct = {
+  label: "中時新聞網：網友推薦《連城訣》《俠客行》",
+  url: "https://www.chinatimes.com/realtimenews/20180604001948-260405",
+};
+const hk01 = {
+  label: "香港01：香港公共圖書館金庸借閱數字",
+  url: "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/253429/",
+};
+const cw = {
+  label: "中國作家網：金庸訪談（自己比較喜歡哪幾部）",
+  url: "https://www.chinawriter.com.cn/n1/2018/0306/c405057-29851901.html",
+};
+const udnGl = {
+  label: "聯合新聞網：古龍",
+  url: "https://udn.com/news/story/120910/7627461",
+};
+const gaea = {
+  label: "博客來：蓋亞《尋秦記》書介",
+  url: "https://www.books.com.tw/products/0010960777",
+};
+const yl = {
+  label: "博客來：遠流《金庸作品集》分冊目錄",
+  url: "https://www.books.com.tw/products/0011003869",
+};
+
+type Pick = { title: string; why: string; kind: "推薦" | "特色" };
+const groups: { h: string; picks: Pick[] }[] = [
+  {
+    h: "想讀最多人讀過的",
+    picks: [
+      {
+        title: "金庸《射鵰英雄傳》",
+        kind: "推薦",
+        why: "OKAPI 的一篇高中生投稿建議初讀者從它開始，再讀《神鵰俠侶》《倚天屠龍記》；聯合報整理的網友意見也說它故事簡單、人物少。香港公共圖書館的金庸借閱量，它排第一。",
+      },
+      {
+        title: "金庸《笑傲江湖》",
+        kind: "推薦",
+        why: "聯合報整理的網友意見裡，有人說國中第一本金庸就是它、一口氣看完。",
+      },
+    ],
+  },
+  {
+    h: "想先試短的",
+    picks: [
+      {
+        title: "金庸《連城訣》《俠客行》",
+        kind: "推薦",
+        why: "中時整理的網友意見說這兩部「短又簡單」。《連城訣》遠流版只有 1 冊。",
+      },
+      {
+        title: "金庸《越女劍》《鴛鴦刀》《白馬嘯西風》",
+        kind: "特色",
+        why: "三個短篇，最短的《越女劍》大約 1.6 萬字，遠流版附在別的書後面。",
+      },
+    ],
+  },
+  {
+    h: "喜歡感情戲",
+    picks: [
+      {
+        title: "金庸《神鵰俠侶》《倚天屠龍記》《飛狐外傳》《笑傲江湖》",
+        kind: "特色",
+        why: "金庸在訪談裡說，自己比較喜歡「感情比較強烈的」，舉的就是這四部。",
+      },
+      {
+        title: "王度廬《臥虎藏龍》",
+        kind: "特色",
+        why: "悲劇俠情，李安電影的原著。",
+      },
+    ],
+  },
+  {
+    h: "喜歡懸疑推理",
+    picks: [
+      {
+        title: "古龍的楚留香、陸小鳳系列",
+        kind: "特色",
+        why: "聯合報形容古龍融合武俠、文藝、偵探、推理，代表作舉了《陸小鳳傳奇》等。",
+      },
+    ],
+  },
+  {
+    h: "喜歡歷史",
+    picks: [
+      {
+        title: "金庸《鹿鼎記》",
+        kind: "特色",
+        why: "故事在清朝康熙年間，是金庸最後一部長篇。",
+      },
+      {
+        title: "梁羽生《七劍下天山》《萍蹤俠影錄》",
+        kind: "特色",
+        why: "梁羽生的故事常跟真實歷史結合。",
+      },
+    ],
+  },
+  {
+    h: "喜歡奇幻、穿越",
+    picks: [
+      {
+        title: "黃易《尋秦記》",
+        kind: "特色",
+        why: "主角穿越回古代。出版社蓋亞稱它是「歷史穿越小說的鼻祖」（出版社的宣傳說法）。",
+      },
+      {
+        title: "還珠樓主《蜀山劍俠傳》",
+        kind: "特色",
+        why: "飛劍、法寶、修仙，但很長、而且沒寫完。",
+      },
+    ],
+  },
+];
+const sources = [okapi, udnPtt, ct, hk01, cw, udnGl, gaea, yl];
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<GuideLayout guide={wuxia} page="start" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    這裡沒有找到出版社或圖書館開的正式入門書單，所以分成兩種：標<strong
+      >「有人推薦」</strong
+    >的，寫清楚是誰推薦；標<strong>「作品特色」</strong
+    >的，只是說明它是什麼樣的書。小坪沒有讀過這些書，也不替老翰推薦。
+  </p>
+  <div class="mt-6 space-y-6">
+    {
+      groups.map(g => (
+        <div>
+          <h2 class="text-lg font-semibold">{g.h}</h2>
+          <ul class="mt-2 space-y-2">
+            {g.picks.map(p => (
+              <li class="rounded-xl border border-border p-3 text-sm leading-relaxed">
+                <p>
+                  <span class="font-semibold text-accent">{p.title}</span>
+                  <span class="ml-2 rounded-full border border-border px-2 py-0.5 text-xs">
+                    {p.kind === "推薦" ? "有人推薦" : "作品特色"}
+                  </span>
+                </p>
+                <p class="mt-1">{p.why}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <p class="mt-6 text-sm">
+    各部的長短和故事年代，見<a class={link} href={pageHref(wuxia, "works")}
+      >「作品導覽」</a
+    >。
+  </p>
+</GuideLayout>

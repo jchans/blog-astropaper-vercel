@@ -1,0 +1,74 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import JianghuMap from "@/components/guide/wuxia/JianghuMap.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { wuxia } from "@/data/guides/wuxia";
+import { places } from "@/data/guides/wuxia/places";
+import { photos } from "@/data/guides/wuxia/images";
+
+const toSrc = (s: string) =>
+  s.startsWith("http")
+    ? {
+        label: `維基百科：${decodeURIComponent(s.split("/wiki/")[1] ?? s).replace(/_/g, " ")}`,
+        url: s,
+      }
+    : {
+        label: `中文維基百科：${s}`,
+        url: `https://zh.wikipedia.org/zh-tw/${encodeURIComponent(s)}`,
+      };
+const sources = [
+  ...new Map(
+    places.flatMap(p => p.src.map(toSrc)).map(s => [s.url, s])
+  ).values(),
+];
+const mapPlaces = places.map(p => {
+  const { src, ...rest } = p;
+  void src;
+  return rest;
+});
+const kindZh = {
+  sect: "門派的山",
+  scene: "小說場景",
+  history: "跟史實有關",
+} as const;
+const fake = ["絕情谷", "黑木崖", "俠客島", "冰火島", "靈鷲宮"];
+---
+
+<GuideLayout guide={wuxia} page="map" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    武俠小說常把故事放在真實的山和城市。下面標了 {places.length} 個真實地點；地圖下方有同樣的清單，沒有
+    JavaScript 也看得到。
+  </p>
+  <JianghuMap places={mapPlaces} />
+
+  <div class="mt-4 max-w-xs">
+    <Photo photo={photos.huashan} base="/projects/wuxia/img/" />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">地點清單</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      places.map(p => (
+        <li
+          id={`place-${p.id}`}
+          class="rounded-xl border border-border p-4 text-sm leading-relaxed"
+        >
+          <p class="font-semibold text-accent">{p.name}</p>
+          <p class="text-xs opacity-70">{kindZh[p.kind]}</p>
+          <p class="mt-1">{p.text}</p>
+          {p.works.length > 0 && (
+            <p class="mt-1 opacity-80">相關作品：{p.works.join("、")}</p>
+          )}
+          <p class="mt-1 text-xs opacity-70">座標：{p.coord}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="mt-8 text-xl font-semibold">不在地圖上的</h2>
+  <p class="mt-1 text-sm leading-relaxed">
+    {
+      fake.join("、")
+    }是小說虛構的地方，沒有真實位置。另外，廣西的「花山岩畫」不是華山，山西的「北武當山」、河北的「古武當山」也不是湖北的武當山。
+  </p>
+</GuideLayout>

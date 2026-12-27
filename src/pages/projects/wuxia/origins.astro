@@ -1,0 +1,141 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { wuxia } from "@/data/guides/wuxia";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/wuxia/images";
+
+const Z = (t: string) => ({
+  label: `中文維基百科：${t}`,
+  url: `https://zh.wikipedia.org/zh-tw/${encodeURIComponent(t)}`,
+});
+const E = (t: string) => ({
+  label: `教育部《重編國語辭典修訂本》：${t}`,
+  url: `https://pedia.cloud.edu.tw/Entry/Detail/?title=${encodeURIComponent(t)}`,
+});
+const WS = (label: string, path: string) => ({
+  label: `維基文庫：${label}`,
+  url: `https://zh.wikisource.org/zh-hant/${path}`,
+});
+type Src = { label: string; url: string };
+type Item = {
+  id: string;
+  era: string;
+  title: string;
+  body: string[];
+  sources: Src[];
+};
+
+const hanfei = WS(
+  "韓非子・五蠹",
+  "%E9%9F%93%E9%9D%9E%E5%AD%90/%E4%BA%94%E8%A0%B9"
+);
+const youxia = WS("史記・游俠列傳", "%E5%8F%B2%E8%A8%98/%E5%8D%B7124");
+const cike = WS("史記・刺客列傳", "%E5%8F%B2%E8%A8%98/%E5%8D%B7086");
+const items: Item[] = [
+  {
+    id: "hanfei",
+    era: "戰國",
+    title: "「俠以武犯禁」",
+    body: [
+      "「俠」最早出現在批評裡。韓非在〈五蠹〉把「帶劍者」列為危害國家的五種人之一，說：「儒以文亂法，俠以武犯禁。」",
+      "也就是說，一開始的俠，就是會用武力違反禁令的人。",
+    ],
+    sources: [hanfei],
+  },
+  {
+    id: "shiji",
+    era: "西漢",
+    title: "司馬遷的〈游俠列傳〉",
+    body: [
+      "司馬遷在《史記》替游俠立傳。他說游俠做的事不一定合乎正道，但「其言必信，其行必果」：說話算話，答應了就做到，肯拚命救人，事後也不誇耀。",
+      "書裡寫了朱家、劇孟、郭解等人。郭解名氣太大，最後被朝廷滅族。教育部辭典對「游俠」的解釋是：好交遊、重義氣、能救困扶危的人。",
+      "同一部書另有〈刺客列傳〉，寫曹沫、專諸、豫讓、聶政、荊軻五人。刺客是為了報答知遇之恩去行刺，跟在民間替人解危的游俠是兩回事。",
+    ],
+    sources: [youxia, cike, E("游俠")],
+  },
+  {
+    id: "tang",
+    era: "唐代",
+    title: "唐傳奇裡的俠客",
+    body: [
+      "晚唐的文言短篇小說（傳奇）出現了一批奇人異士：〈虯髯客傳〉的李靖、紅拂女、虯髯客，後人稱「風塵三俠」；裴鉶筆下的女刺客聶隱娘、替主人救出心上人的崑崙奴；袁郊筆下夜入敵營取走金盒、化解一場戰爭的婢女紅線。",
+      "〈虯髯客傳〉的作者通常說是杜光庭，教育部辭典也並列張說一說。據說「傳奇」成為唐代小說的通稱，就是從裴鉶的書名《傳奇》來的。",
+    ],
+    sources: [
+      E("虯髯客傳"),
+      Z("虯髯客傳"),
+      Z("聶隱娘"),
+      Z("崑崙奴"),
+      Z("紅線傳"),
+      Z("裴鉶"),
+    ],
+  },
+  {
+    id: "shuihu",
+    era: "元末明初",
+    title: "《水滸傳》",
+    body: [
+      "梁山泊一百零八條好漢打抱不平、聚眾造反，最後接受朝廷招安。作者教育部辭典寫「相傳為元施耐庵或明初羅貫中作」，學界還有好幾種說法；成書年代也有元末明初和明代嘉靖年間等說法。",
+      "常見的版本有百回本、百二十回本，以及清初金聖歎刪改、到招安前就結束的七十回本。",
+    ],
+    sources: [E("水滸傳"), Z("水滸傳")],
+  },
+  {
+    id: "qing",
+    era: "清代",
+    title: "俠義公案小說",
+    body: [
+      "清代流行「清官加俠客」的故事：俠客替包公、施公、彭公這些清官辦案抓賊。",
+      "《三俠五義》來自說書人石玉崑的唱本，1879 年以《忠烈俠義傳》的書名印行；學者俞樾 1889 年改訂，重寫第一回，因為覺得原本的「狸貓換太子」太荒誕，並改名《七俠五義》。",
+      "同一時期還有《施公案》《彭公案》，以及文康把俠義和兒女情長寫在一起的《兒女英雄傳》（主角是俠女十三妹）。",
+    ],
+    sources: [
+      E("三俠五義"),
+      E("七俠五義"),
+      E("兒女英雄傳"),
+      {
+        label: "三民書局版《三俠五義》版本說明（博客來）",
+        url: "https://www.books.com.tw/products/0010905701",
+      },
+      {
+        label: "謝超凡：俞樾與《七俠五義》（鳳凰網）",
+        url: "https://history.ifeng.com/c/7q35ZJLFl7O",
+      },
+      Z("施公案"),
+      Z("彭公案"),
+    ],
+  },
+];
+const sources = [
+  ...new Map(items.flatMap(i => i.sources).map(s => [s.url, s])).values(),
+];
+---
+
+<GuideLayout guide={wuxia} page="origins" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    武俠小說是二十世紀才有的名稱，但「俠」的故事已經講了兩千多年。古籍都已經是公有領域，這頁引用了幾句原文。
+  </p>
+  <div class="mt-4 grid max-w-2xl grid-cols-[1.4fr_1fr] gap-3">
+    <Photo photo={photos.wangQing} base="/projects/wuxia/img/" eager />
+    <Photo photo={photos.luZhishen} base="/projects/wuxia/img/" eager />
+  </div>
+  <ol class="mt-6 space-y-3 border-l-2 border-accent/40 pl-4">
+    {
+      items.map((it, i) => (
+        <li>
+          <GuideSection
+            id={it.id}
+            title={`${it.era}　${it.title}`}
+            sources={it.sources}
+            open={i === 0}
+          >
+            {it.body.map((p, j) => (
+              <p class={j ? "mt-2" : ""}>{p}</p>
+            ))}
+          </GuideSection>
+        </li>
+      ))
+    }
+  </ol>
+</GuideLayout>

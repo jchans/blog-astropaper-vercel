@@ -1,0 +1,170 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { wuxia } from "@/data/guides/wuxia";
+
+const Z = (t: string) => ({
+  label: `中文維基百科：${t}`,
+  url: `https://zh.wikipedia.org/zh-tw/${encodeURIComponent(t)}`,
+});
+type Src = { label: string; url: string };
+type A = {
+  id: string;
+  pen: string;
+  real: string;
+  life: string;
+  works: string;
+  style: string;
+  body: string[];
+  sources: Src[];
+  pd: boolean;
+};
+const authors: A[] = [
+  {
+    id: "buxiaosheng",
+    pen: "平江不肖生",
+    real: "向愷然（本名向逵）",
+    life: "1889 或 1890–1957",
+    works: "《江湖奇俠傳》（1923 起連載）、《近代俠義英雄傳》",
+    style: "江湖傳聞和奇人異術",
+    body: [
+      "《江湖奇俠傳》1923 年在上海的《紅雜誌》連載，常被視為第一部「舊派武俠小說」。1928 年明星電影公司取材它拍成《火燒紅蓮寺》，三年內連拍 18 集，帶起中國第一波武俠電影熱。",
+      "《近代俠義英雄傳》寫霍元甲、大刀王五這些清末真實人物。",
+    ],
+    sources: [Z("平江不肖生"), Z("火燒紅蓮寺"), Z("武俠小說")],
+    pd: true,
+  },
+  {
+    id: "huanzhu",
+    pen: "還珠樓主",
+    real: "李壽民（原名李善基）",
+    life: "1902–1961",
+    works: "《蜀山劍俠傳》（1932 起在天津《天風報》連載）",
+    style: "飛劍、法寶、修仙，規模龐大",
+    body: [
+      "《蜀山劍俠傳》寫到五百萬字左右，還是沒寫完。修仙、飛劍、鬥法寶，想像力天馬行空，維基百科形容他「以宏富奇詭見稱」。",
+    ],
+    sources: [Z("還珠樓主"), Z("蜀山劍俠傳")],
+    pd: true,
+  },
+  {
+    id: "wangdulu",
+    pen: "王度廬",
+    real: "王葆祥",
+    life: "1909–1977",
+    works:
+      "「鶴鐵五部曲」：《鶴驚崑崙》《寶劍金釵》《劍氣珠光》《臥虎藏龍》《鐵騎銀瓶》",
+    style: "悲劇俠情",
+    body: [
+      "寫俠客的愛情和人生遺憾。《臥虎藏龍》是五部曲的第四部，1941 到 1942 年在《青島新民報》連載；2000 年李安改編成電影。",
+      "五部曲的寫作順序和故事順序不一樣：《寶劍金釵》先寫，前傳《鶴驚崑崙》後來才補。",
+    ],
+    sources: [Z("王度廬"), Z("臥虎藏龍")],
+    pd: false,
+  },
+  {
+    id: "baiyu",
+    pen: "白羽",
+    real: "宮竹心",
+    life: "1899–1966",
+    works: "《十二金錢鏢》（1938）",
+    style: "寫普通人，帶一點「反武俠」的味道",
+    body: [
+      "《十二金錢鏢》讓他成名。小說裡的人物多是凡人，不是無所不能的大俠。他年輕時還跟魯迅、周作人兄弟通過信。",
+    ],
+    sources: [Z("白羽 (作家)")],
+    pd: true,
+  },
+  {
+    id: "zhengzhengyin",
+    pen: "鄭證因",
+    real: "鄭汝霈",
+    life: "1900–1960",
+    works: "《鷹爪王》（1941 起在北平《369畫報》連載）",
+    style: "江湖幫會、寫實的武打招式",
+    body: ["寫江湖幫會和武打細節，招式寫得很實在。"],
+    sources: [
+      Z("鄭證因"),
+      {
+        label: "中國都市藝能研究會：影卷に見る武侠小説",
+        url: "https://chengyan.wagang.jp/?%E5%8C%97%E4%BA%AC%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E2%85%A0%E6%88%90%E6%9E%9C%E5%A0%B1%E5%91%8A/%E5%BD%B1%E5%B7%BB%E3%81%AB%E8%A6%8B%E3%82%8B%E6%AD%A6%E4%BE%A0%E5%B0%8F%E8%AA%AC",
+      },
+    ],
+    pd: true,
+  },
+  {
+    id: "zhuzhenmu",
+    pen: "朱貞木",
+    real: "朱楨元",
+    life: "1895–1955",
+    works: "《鐵板銅琵錄》（1934）、《七殺碑》（1949）",
+    style: "奇情、推理",
+    body: [
+      "被後人稱為「新派武俠小說啟蒙」。生卒年以前一直不清楚，近年才有研究者考訂出來。",
+    ],
+    sources: [
+      Z("朱貞木"),
+      {
+        label: "顧臻：朱貞木生平考（北京晚報，新浪轉載）",
+        url: "https://k.sina.cn/article_1893892941_70e2834d02000wb3o.html?from=society",
+      },
+    ],
+    pd: true,
+  },
+];
+const law = {
+  label: "全國法規資料庫：著作權法（第 30、35 條）",
+  url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0070017",
+};
+const sources = [
+  ...new Map(
+    [...authors.flatMap(a => a.sources), Z("北派五大家"), law].map(s => [
+      s.url,
+      s,
+    ])
+  ).values(),
+];
+---
+
+<GuideLayout guide={wuxia} page="republic" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    民國初年，報紙和雜誌連載讓武俠小說大流行。1915
+    年，上海的《小說大觀》第一次把「武俠小說」當成一個分類。一般把 1912 到 1949
+    年的作品叫「舊派武俠」，跟 1950 年代以後的「新派」區分。
+  </p>
+  <p class="mt-2 text-sm opacity-80">
+    「北派五大家」是武俠研究者葉洪生 1994
+    年提出的說法：還珠樓主、白羽、王度廬、鄭證因、朱貞木，五人多在天津一帶寫作。
+  </p>
+
+  <div class="mt-6 space-y-3">
+    {
+      authors.map((a, i) => (
+        <GuideSection
+          id={a.id}
+          title={a.pen}
+          summary={`${a.life}・${a.style}`}
+          sources={a.sources}
+          open={i === 0}
+        >
+          <p class="text-sm opacity-80">本名：{a.real}</p>
+          <p class="mt-1 text-sm opacity-80">代表作：{a.works}</p>
+          {a.body.map(p => (
+            <p class="mt-2">{p}</p>
+          ))}
+          {!a.pd && (
+            <p class="mt-2 text-sm opacity-80">
+              王度廬 1977 年過世，作品在台灣保護到 2027 年底，這裡不引原文。
+            </p>
+          )}
+        </GuideSection>
+      ))
+    }
+  </div>
+
+  <p class="mt-6 text-xs leading-relaxed opacity-80">
+    著作權：台灣保護到作者過世後 50
+    年那一年的年底。王度廬以外的這幾位，小說原文在台灣都已經過了保護期；但後來出版社的校注、插圖和改編電影各有自己的著作權。生卒年多半只查到維基百科，平江不肖生的生年有
+    1889、1890 兩種說法。
+  </p>
+</GuideLayout>

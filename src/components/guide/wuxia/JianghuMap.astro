@@ -1,0 +1,114 @@
+---
+// 江湖地圖：Leaflet + OpenStreetMap。沒有 JavaScript 時，下面的地點清單照樣看得到。
+import "leaflet/dist/leaflet.css";
+
+export type MapPlace = {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+  /** sect：門派所在；scene：小說場景；history：史實事件 */
+  kind: "sect" | "scene" | "history";
+  text: string;
+  works: string[];
+  /** 座標的來源，例如「維基百科座標」或「大約位置」 */
+  coord: string;
+};
+type Props = { places: MapPlace[] };
+const { places } = Astro.props;
+const config = JSON.stringify(places);
+const KINDS = [
+  ["sect", "#0f766e", "門派的山"],
+  ["scene", "#b45309", "小說場景"],
+  ["history", "#7c3aed", "跟史實有關"],
+] as const;
+---
+
+<figure class="my-6">
+  <div
+    id="jh-map"
+    data-places={config}
+    class="h-[420px] w-full overflow-hidden rounded-xl border border-border sm:h-[540px]"
+    role="region"
+    aria-label="武俠小說真實地點的互動地圖"
+  >
+    <noscript
+      ><p class="p-4">
+        地圖需要 JavaScript。下面的地點清單不受影響。
+      </p></noscript
+    >
+  </div>
+  <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="圖例">
+    {
+      KINDS.map(k => (
+        <li class="flex items-center gap-1">
+          <span
+            class="inline-block size-3 rounded-full"
+            style={`background:${k[1]}`}
+          />
+          {k[2]}
+        </li>
+      ))
+    }
+  </ul>
+  <figcaption class="mt-2 text-xs leading-relaxed opacity-80">
+    點圓點看說明。座標是地點本身（山、寺、城市）的位置，不是小說裡某個場景的精確位置。手機上請用兩指移動或縮放地圖。
+  </figcaption>
+</figure>
+
+<script>
+  import L from "leaflet";
+  type P = {
+    id: string;
+    name: string;
+    lat: number;
+    lng: number;
+    kind: string;
+    text: string;
+    works: string[];
+    coord: string;
+  };
+  const COLORS: Record<string, string> = {
+    sect: "#0f766e",
+    scene: "#b45309",
+    history: "#7c3aed",
+  };
+  const esc = (s: string) =>
+    s.replace(/[&<>"]/g, c =>
+      c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&quot;"
+    );
+
+  function init() {
+    const el = document.getElementById("jh-map");
+    if (!el || el.dataset.ready) return;
+    el.dataset.ready = "1";
+    const places: P[] = JSON.parse(el.dataset.places || "[]");
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const map = L.map(el, { scrollWheelZoom: false, dragging: !touch });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 12,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    }).addTo(map);
+    for (const p of places) {
+      L.circleMarker([p.lat, p.lng], {
+        radius: 8,
+        color: "#fff",
+        weight: 2,
+        fillColor: COLORS[p.kind] ?? "#333",
+        fillOpacity: 0.95,
+      })
+        .addTo(map)
+        .bindTooltip(p.name)
+        .bindPopup(
+          `<strong>${esc(p.name)}</strong><br>${esc(p.text)}${p.works.length ? `<br>相關作品：${esc(p.works.join("、"))}` : ""}<br><a href="#place-${p.id}">看下面的說明</a>`
+        );
+    }
+    map.fitBounds(
+      L.latLngBounds(places.map(p => [p.lat, p.lng] as [number, number])),
+      { padding: [24, 24] }
+    );
+  }
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>

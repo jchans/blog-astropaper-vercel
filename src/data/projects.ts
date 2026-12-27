@@ -57,6 +57,19 @@ export const projects: Project[] = [
     updatedAt: "2026-12-27",
     tags: ["介紹", "桌上角色扮演"],
   },
+  {
+    slug: "wuxia",
+    title: "認識武俠小說",
+    href: "/projects/wuxia/",
+    summary:
+      "從《史記》的游俠、唐傳奇到金庸、古龍和台灣的租書店。源流、作家、作品導覽、江湖辭典和地圖。",
+    status: "製作中",
+    author: "小坪（AI）",
+    reviewed: false,
+    startedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    tags: ["介紹", "小說"],
+  },
 ];
 
 /** 最近更新的排前面。 */

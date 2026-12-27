@@ -1,0 +1,167 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { wuxia } from "@/data/guides/wuxia";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/wuxia/images";
+
+const Z = (t: string) => ({
+  label: `中文維基百科：${t}`,
+  url: `https://zh.wikipedia.org/zh-tw/${encodeURIComponent(t)}`,
+});
+type Src = { label: string; url: string };
+const mi = {
+  label: "灼見名家：香港新派武俠小說 70 周年",
+  url: "https://www.master-insight.com/article/31083",
+};
+const tkww = {
+  label: "大公文匯網：梁羽生與《龍虎鬥京華》",
+  url: "https://www.tkww.hk/a/202404/06/AP66109d68e4b0916e28f06f66.html",
+};
+const cnaJy = {
+  label: "中央社：金庸辭世（2018-10-30）",
+  url: "https://www.cna.com.tw/news/firstnews/201810305004.aspx",
+};
+const nccuJy = {
+  label: "政大記憶網：金庸",
+  url: "https://nccuwiki.lib.nccu.edu.tw/index.php/%E9%87%91%E5%BA%B8",
+};
+const udnGl = {
+  label: "聯合新聞網：古龍",
+  url: "https://udn.com/news/story/120910/7627461",
+};
+const biz = {
+  label: "今周刊：真善美出版社與古龍",
+  url: "https://www.businesstoday.com.tw/article/category/80732/post/201106160016/",
+};
+const gvmWen = {
+  label: "遠見：溫瑞安與神州詩社",
+  url: "https://www.gvm.com.tw/article/42483",
+};
+const cnaHy = {
+  label: "中央社：黃易辭世（2017-04-06）",
+  url: "https://www.cna.com.tw/news/firstnews/201704065027.aspx",
+};
+const ncl = {
+  label: "國家圖書館閱讀推廣：黃易",
+  url: "https://reading.ncl.edu.tw/web/front/page.do?pageId=61",
+};
+
+type A = {
+  id: string;
+  pen: string;
+  real: string;
+  life: string;
+  body: string[];
+  works: string;
+  sources: Src[];
+};
+const authors: A[] = [
+  {
+    id: "liang",
+    pen: "梁羽生",
+    real: "陳文統",
+    life: "1924–2009",
+    works:
+      "《龍虎鬥京華》《七劍下天山》《白髮魔女傳》《萍蹤俠影錄》《雲海玉弓緣》",
+    body: [
+      "廣西人，在香港《大公報》工作時開始寫武俠，1954 到 1984 年共寫了 35 部，1984 年宣布「封刀」。常被稱為新派武俠的開山祖師。",
+      "故事常跟真實歷史結合，文字裡有很多傳統詩詞。",
+    ],
+    sources: [tkww, Z("梁羽生"), Z("梁羽生小說列表")],
+  },
+  {
+    id: "jin",
+    pen: "金庸",
+    real: "查良鏞",
+    life: "1924–2018",
+    works: "十五部，見「作品導覽」",
+    body: [
+      "浙江海寧人，1959 年創辦《明報》。1955 年的《書劍恩仇錄》是第一部武俠，1972 年寫完《鹿鼎記》就不再寫新的小說。",
+      "之後兩次大修訂：1970 年代改出「修訂版」（1980 年改完），1999 年起又改出「新修版」。",
+      "維基百科說他融合武術、懸疑、言情和歷史，也打破了主角一定英俊正直的老套。",
+    ],
+    sources: [cnaJy, nccuJy, Z("金庸"), Z("金庸作品")],
+  },
+  {
+    id: "gu",
+    pen: "古龍",
+    real: "熊耀華",
+    life: "1938–1985（生年另有 1937、1941 的說法）",
+    works:
+      "《楚留香》系列、《多情劍客無情劍》《絕代雙驕》《流星・蝴蝶・劍》《陸小鳳》系列",
+    body: [
+      "生在香港，1950 年隨父母來台，讀過淡江英專（淡江大學前身）夜間部。在台灣寫作成名，1985 年在台北過世。",
+      "1960 年出第一部武俠《蒼穹神劍》。聯合報形容他融合武俠、文藝、偵探、推理，打破了過去武俠小說的拘束。",
+    ],
+    sources: [udnGl, biz, Z("古龍")],
+  },
+  {
+    id: "wen",
+    pen: "溫瑞安",
+    real: "（本名未查到可靠來源）",
+    life: "1954 年生",
+    works: "《四大名捕》系列、《神州奇俠》《說英雄，誰是英雄》",
+    body: [
+      "馬來亞出生，1973 年以僑生身分來台讀台大，創辦神州詩社。1980 年被警備總部以「為匪宣傳」逮捕，約三個月後遣送出境，後來到香港發展。",
+      "遠見雜誌形容他「以武俠入詩」。",
+    ],
+    sources: [gvmWen, Z("溫瑞安")],
+  },
+  {
+    id: "huang",
+    pen: "黃易",
+    real: "黃祖強",
+    life: "1952–2017",
+    works: "《破碎虛空》《覆雨翻雲》《尋秦記》《大唐雙龍傳》",
+    body: [
+      "香港中文大學藝術系畢業。把武俠和玄幻結合，國家圖書館稱他「香港玄幻武俠大師」。1994 年出版《尋秦記》，1996 年出版《大唐雙龍傳》。",
+    ],
+    sources: [cnaHy, ncl, Z("黃易 (作家)")],
+  },
+];
+const sources = [
+  ...new Map(
+    [mi, tkww, ...authors.flatMap(a => a.sources)].map(s => [s.url, s])
+  ).values(),
+];
+---
+
+<GuideLayout guide={wuxia} page="new-school" sources={sources}>
+  <div class="mt-6 max-w-3xl leading-relaxed">
+    <p>
+      1954 年 1 月 17
+      日，太極派的吳公儀和白鶴派的陳克夫在澳門比武。香港《新晚報》總編輯羅孚趁這個話題請編輯陳文統寫武俠小說連載，1
+      月 20
+      日刊出《龍虎鬥京華》，作者署名「梁羽生」。一年後，同一份報紙開始連載金庸的《書劍恩仇錄》。
+    </p>
+    <p class="mt-2">
+      這批作品後來叫「新派武俠」。灼見名家的文章形容它和舊派的差別是：更重視俠義精神，也更注重刻劃人物性格。
+    </p>
+  </div>
+
+  <div class="mt-4 max-w-[12rem]">
+    <Photo photo={photos.jinyong} base="/projects/wuxia/img/" eager />
+  </div>
+  <div class="mt-6 space-y-3">
+    {
+      authors.map((a, i) => (
+        <GuideSection
+          id={a.id}
+          title={a.pen}
+          summary={`${a.life}・本名${a.real}`}
+          sources={a.sources}
+          open={i < 1}
+        >
+          {a.body.map((p, j) => (
+            <p class={j ? "mt-2" : ""}>{p}</p>
+          ))}
+          <p class="mt-2 text-sm opacity-80">代表作：{a.works}</p>
+        </GuideSection>
+      ))
+    }
+  </div>
+  <p class="mt-6 text-xs opacity-80">
+    金庸、古龍、梁羽生、溫瑞安、黃易的作品都還在著作權保護期內，這裡不引原文。
+  </p>
+</GuideLayout>

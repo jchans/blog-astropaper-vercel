@@ -1,0 +1,218 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { wuxia } from "@/data/guides/wuxia";
+
+const Z = (t: string) => ({
+  label: `中文維基百科：${t}`,
+  url: `https://zh.wikipedia.org/zh-tw/${encodeURIComponent(t)}`,
+});
+const nmth = {
+  label: "國立臺灣歷史博物館：「我的奇幻租書店」特展",
+  url: "https://the.nmth.gov.tw/nmth/zh-tw/Special/SpecialDetail/7b71490f-42e8-4ef3-bf8d-e50e703acdf4",
+};
+const story = {
+  label: "故事 StoryStudio：台灣租書店的歷史",
+  url: "https://storystudio.tw/article/gushi/book-rental-store-in-taiwan",
+};
+const biz = {
+  label: "今周刊：真善美出版社與古龍",
+  url: "https://www.businesstoday.com.tw/article/category/80732/post/201106160016/",
+};
+const nccuSm = {
+  label: "政大記憶網：司馬翎",
+  url: "https://nccuwiki.lib.nccu.edu.tw/index.php/%E5%8F%B8%E9%A6%AC%E7%BF%8E",
+};
+const gvm = {
+  label: "遠見：金庸在台灣的查禁史",
+  url: "https://www.gvm.com.tw/article/54668",
+};
+const pp = {
+  label: "澎湃新聞：林保淳談台灣武俠查禁",
+  url: "https://www.thepaper.cn/newsDetail_forward_26873728",
+};
+const fx = {
+  label:
+    "林保淳〈台灣查禁武俠小說之「暴雨專案」始末探析〉摘要（西南大學學報 2018）",
+  url: "https://m.fx361.com/news/2018/0201/17019030.html",
+};
+const cna = {
+  label: "中央社：金庸小說在台灣曾改名出版",
+  url: "https://www.cna.com.tw/news/firstnews/201810300352.aspx",
+};
+const ltn = {
+  label: "自由時報：射鵰改名大漠英雄傳",
+  url: "https://news.ltn.com.tw/news/life/breakingnews/3082032",
+};
+const shen = Z("沈登恩");
+const bnext = {
+  label: "數位時代：遠流王榮文與金庸",
+  url: "https://www.bnext.com.tw/article/82776/ylib-chairman",
+};
+const cnaYl = {
+  label: "中央社：遠流與金庸作品集（2018-10-30）",
+  url: "https://www.cna.com.tw/news/acul/201810300334.aspx",
+};
+
+const writers = [
+  [
+    "臥龍生",
+    "牛鶴亭",
+    "1930–1997",
+    "《飛燕驚龍》（1958）《玉釵盟》",
+    [Z("臥龍生")],
+  ],
+  [
+    "司馬翎",
+    "吳思明",
+    "1933–1987 或 1989",
+    "《關洛風雲錄》（1958）《劍海鷹揚》",
+    [nccuSm, Z("司馬翎")],
+  ],
+  [
+    "諸葛青雲",
+    "張建新",
+    "1929–1996",
+    "《紫電青霜》（1959，《自立晚報》連載）《奪魂旗》",
+    [Z("諸葛青雲")],
+  ],
+  ["東方玉", "陳瑜", "1925 年生", "《縱鶴擒龍》（1960）", [Z("東方玉")]],
+  [
+    "柳殘陽",
+    "高見幾",
+    "1941–2014",
+    "《玉面修羅》（1960）《梟中雄》，以鐵血江湖的風格著稱",
+    [Z("柳殘陽")],
+  ],
+  [
+    "上官鼎",
+    "劉兆玄與兄弟合用的筆名",
+    "—",
+    "《蘆野俠蹤》（1960）；2014 年復出寫《王道劍》",
+    [Z("上官鼎")],
+  ],
+  [
+    "蕭逸",
+    "蕭敬人",
+    "1935–2018",
+    "《鐵雁霜翎》（1960）《甘十九妹》",
+    [Z("蕭逸")],
+  ],
+] as const;
+const events = [
+  {
+    y: "1950 年代末",
+    t: "租書店和武俠出版社",
+    p: "戰後物資缺乏，武俠小說成了便宜的娛樂。台灣的租書店可以追溯到日治時期的「貸本屋」；1950 年代末開始有專門供貨給租書店的出版社，十年間有數百位作家發表武俠。真善美出版社每週出新書，最出名的作者是司馬翎、臥龍生、古龍。",
+    s: [nmth, story, biz],
+  },
+  {
+    y: "1957",
+    t: "金庸的書第一次進台灣",
+    p: "時時出版社出版了掛金庸本名的《書劍恩仇錄》《碧血劍》《射鵰英雄傳》，很快被查禁。研究者林保淳認為，金庸在台灣被禁從這時一直到 1979 年。",
+    s: [
+      {
+        label: "林保淳〈金庸小說台灣流傳簡史〉（轉載）",
+        url: "https://www.jinyongbook.com/jybb/bsdd/1248.html",
+      },
+    ],
+  },
+  {
+    y: "1959–1960",
+    t: "暴雨專案",
+    p: "警備總部 1959 年底下令、1960 年 2 月執行，是台灣唯一專門針對一種文類（武俠小說）的全面查禁，特別針對金庸、梁羽生等香港作家。查禁數量有 97 種和 404 種兩種說法。",
+    s: [fx, gvm, pp],
+  },
+  {
+    y: "1960–70 年代",
+    t: "改名出版",
+    p: "金庸的書在台灣被改名、甚至換作者名出版：《射鵰英雄傳》改叫《大漠英雄傳》（據說因為「射鵰」讓人聯想到毛澤東的詞），《鹿鼎記》改叫《小白龍》、作者掛「司馬翎」。",
+    s: [cna, ltn],
+  },
+  {
+    y: "1979",
+    t: "解禁",
+    p: "遠景出版社的沈登恩陳情兩年，1979 年 9 月政府以「尚未發現不妥之處」同意出版。9 月 7 日《連城訣》在《聯合報》副刊連載，是金庸小說第一次在台灣合法刊出；遠景的單行本 1980 年推出。",
+    s: [shen, gvm],
+  },
+  {
+    y: "1986",
+    t: "遠流版《金庸作品集》",
+    p: "1985 年遠景的合約快到期，遠流的王榮文談成新合約，1986 年推出《金庸作品集》。數位時代報導，遠流的金庸作品集銷量將近兩千萬冊。",
+    s: [bnext, cnaYl],
+  },
+  {
+    y: "1987",
+    t: "最後解禁的《射鵰》",
+    p: "《射鵰英雄傳》1987 年 10 月確認解禁，1988 年 5 月電視劇《射鵰英雄傳》在中視播出，遠見雜誌說這正式結束了長達三十年的金庸查禁史。",
+    s: [gvm],
+  },
+];
+const sources = [
+  ...new Map(
+    [...events.flatMap(e => e.s), ...writers.flatMap(w => w[4])].map(s => [
+      s.url,
+      s,
+    ])
+  ).values(),
+];
+---
+
+<GuideLayout guide={wuxia} page="taiwan" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    1950 到 70
+    年代，香港有金庸、梁羽生，台灣也有一大批自己的武俠作家。那時候的讀者多半是在租書店借來看的；同一時期，香港作家的書在台灣長期被禁。
+  </p>
+
+  <h2 class="mt-8 text-xl font-semibold">台灣的武俠作家</h2>
+  <p class="mt-1 text-sm opacity-80">
+    臥龍生、司馬翎、諸葛青雲被並稱為「三劍客」，加上古龍又叫「四大天王」。生卒年大多只查到維基百科。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead
+        ><tr class="border-b border-border"
+          ><th class="py-2 pr-3">筆名</th><th class="py-2 pr-3">本名</th><th
+            class="py-2">代表作</th
+          ></tr
+        ></thead
+      >
+      <tbody>
+        {
+          writers.map(w => (
+            <tr class="border-b border-border/60 align-top">
+              <td class="py-2 pr-3 whitespace-nowrap">
+                {w[0]}
+                <br />
+                <span class="text-xs opacity-70">{w[2]}</span>
+              </td>
+              <td class="py-2 pr-3">{w[1]}</td>
+              <td class="py-2">{w[3]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-xs opacity-80">
+    古龍見「新派武俠」一頁。他也是在台灣寫作成名的。
+  </p>
+
+  <h2 class="mt-10 text-xl font-semibold">租書店、查禁和解禁</h2>
+  <ol class="mt-3 space-y-3 border-l-2 border-accent/40 pl-4">
+    {
+      events.map((e, i) => (
+        <li>
+          <GuideSection
+            id={`t${i}`}
+            title={`${e.y}　${e.t}`}
+            sources={e.s}
+            open={i === 0}
+          >
+            <p>{e.p}</p>
+          </GuideSection>
+        </li>
+      ))
+    }
+  </ol>
+</GuideLayout>

@@ -1,0 +1,134 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { wuxia } from "@/data/guides/wuxia";
+import { entries, type Tag } from "@/data/guides/wuxia/glossary";
+import { photos } from "@/data/guides/wuxia/images";
+
+const toSrc = (s: string) =>
+  s.startsWith("http")
+    ? {
+        label: s.includes("unesco")
+          ? "UNESCO 世界遺產"
+          : `維基百科：${decodeURIComponent(s.split("/wiki/")[1] ?? s).replace(/_/g, " ")}`,
+        url: s,
+      }
+    : {
+        label: `中文維基百科：${s}`,
+        url: `https://zh.wikipedia.org/zh-tw/${encodeURIComponent(s)}`,
+      };
+const sources = [
+  ...new Map(
+    entries.flatMap(e => e.src.map(toSrc)).map(s => [s.url, s])
+  ).values(),
+];
+const TAGS: Tag[] = ["史實", "傳說", "小說虛構"];
+const tagCls: Record<Tag, string> = {
+  史實: "border-emerald-600 text-emerald-700 dark:text-emerald-300",
+  傳說: "border-amber-600 text-amber-700 dark:text-amber-300",
+  小說虛構: "border-violet-600 text-violet-700 dark:text-violet-300",
+};
+const btn =
+  "rounded-full border border-border px-3 py-1 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-background";
+const groups = ["門派", "武功", "兵器", "行話"] as const;
+---
+
+<GuideLayout guide={wuxia} page="glossary" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    武俠小說裡的門派、武功和地方，很多是真的，也有很多是傳說或作家編的。每個詞條都標了：<strong
+      >史實</strong
+    >是有史料或文物可查，<strong>傳說</strong>是流傳很久但沒有可靠史料，<strong
+      >小說虛構</strong
+    >是作家創造的。大多數詞條只查到維基百科，標記可以當參考。
+  </p>
+  <div class="mt-4 grid max-w-2xl grid-cols-3 gap-3">
+    <Photo photo={photos.stele} base="/projects/wuxia/img/" eager />
+    <Photo
+      photo={photos.wudang}
+      base="/projects/wuxia/img/"
+      eager
+      class="col-span-2"
+    />
+  </div>
+
+  <div data-gl class="mt-6">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-sm">只看：</span>
+      <button type="button" class={btn} data-tag="" aria-pressed="true"
+        >全部</button
+      >
+      {
+        TAGS.map(t => (
+          <button type="button" class={btn} data-tag={t} aria-pressed="false">
+            {t}
+          </button>
+        ))
+      }
+    </div>
+    <p data-gl-count class="mt-2 text-xs opacity-80" aria-live="polite">
+      共 {entries.length} 條
+    </p>
+    {
+      groups.map(g => (
+        <div data-gl-group class="mt-6">
+          <h2 class="text-xl font-semibold">{g}</h2>
+          <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+            {entries
+              .filter(e => e.group === g)
+              .map(e => (
+                <li
+                  id={e.id}
+                  data-tags={e.tags.join(",")}
+                  class="rounded-xl border border-border p-4"
+                >
+                  <p class="font-semibold text-accent">{e.term}</p>
+                  <p class="mt-1 flex flex-wrap gap-1">
+                    {e.tags.map(t => (
+                      <span
+                        class={`rounded-full border px-2 py-0.5 text-xs ${tagCls[t]}`}
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </p>
+                  <p class="mt-2 text-sm leading-relaxed">{e.text}</p>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</GuideLayout>
+
+<script>
+  function setup() {
+    document.querySelectorAll<HTMLElement>("[data-gl]").forEach(root => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = "1";
+      const bs = [
+        ...root.querySelectorAll<HTMLButtonElement>("button[data-tag]"),
+      ];
+      const count = root.querySelector<HTMLElement>("[data-gl-count]")!;
+      bs.forEach(b =>
+        b.addEventListener("click", () => {
+          const tag = b.dataset.tag ?? "";
+          bs.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+          let n = 0;
+          root.querySelectorAll<HTMLElement>("li[data-tags]").forEach(li => {
+            const show =
+              !tag || (li.dataset.tags ?? "").split(",").includes(tag);
+            li.hidden = !show;
+            if (show) n++;
+          });
+          root.querySelectorAll<HTMLElement>("[data-gl-group]").forEach(g => {
+            g.hidden = !g.querySelector("li:not([hidden])");
+          });
+          count.textContent = `共 ${n} 條`;
+        })
+      );
+    });
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

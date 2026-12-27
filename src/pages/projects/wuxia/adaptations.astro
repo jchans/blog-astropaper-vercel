@@ -1,0 +1,232 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { wuxia } from "@/data/guides/wuxia";
+
+const Z = (t: string) => ({
+  label: `中文維基百科：${t}`,
+  url: `https://zh.wikipedia.org/zh-tw/${encodeURIComponent(t)}`,
+});
+const W = (t: string) => ({
+  label: `維基百科：${decodeURIComponent(t).replace(/_/g, " ")}`,
+  url: `https://en.wikipedia.org/wiki/${t}`,
+});
+type Src = { label: string; url: string };
+type I = { year: string; title: string; text: string; src: Src[] };
+const tc = {
+  label: "文化部台灣電影網：龍門客棧",
+  url: "https://taiwancinema.bamid.gov.tw/Film/Filmcontent/?ContentUrl=25709",
+};
+const om1 = {
+  label: "國家電影及視聽文化中心開放博物館：龍門客棧",
+  url: "https://openmuseum.tw/muse/digi_object/0b555f54915fb505743ceb1a64d13bea",
+};
+const om2 = {
+  label: "國家電影及視聽文化中心開放博物館：俠女",
+  url: "https://tfai.openmuseum.tw/muse/digi_object/dfc25e40ace80855f0c8a0e6e1e33709",
+};
+const kfa = {
+  label: "高雄市電影館：俠女",
+  url: "https://kfa.kcg.gov.tw/tw/movies-content/B035d08b6325",
+};
+const hkfa = {
+  label: "香港電影資料館：獨臂刀",
+  url: "https://www.filmarchive.gov.hk/tc/web/hkfa/pe-event-2020-4-1-11.html",
+};
+const wwp = {
+  label: "文匯報：《獨臂刀》與《神鵰俠侶》",
+  url: "https://www.wenweipo.com/a/202204/26/AP62670650e4b036dce9aa1e37.html",
+};
+const osc01 = {
+  label: "美國影藝學院：第 73 屆奧斯卡（2001）",
+  url: "https://www.oscars.org/oscars/ceremonies/2001",
+};
+const osc03 = {
+  label: "美國影藝學院：第 75 屆奧斯卡（2003）",
+  url: "https://www.oscars.org/oscars/ceremonies/2003",
+};
+const bfi = {
+  label: "BFI：2015 坎城影展得獎名單",
+  url: "https://www.bfi.org.uk/news/cannes-2015-winners",
+};
+const cnaNy = {
+  label: "中央社：侯孝賢坎城最佳導演",
+  url: "https://www.cna.com.tw/news/amov/201507220201.aspx",
+};
+const udnCl = {
+  label: "聯合報：1982 年中視《楚留香》",
+  url: "https://time.udn.com/udntime/story/122834/7248912",
+};
+const mirror = {
+  label: "鏡週刊：大宇資訊與《軒轅劍》",
+  url: "https://www.mirrormedia.mg/story/20210205insight003",
+};
+const steamHl = {
+  label: "Steam：河洛群俠傳",
+  url: "https://store.steampowered.com/app/952860/",
+};
+const steamWk = {
+  label: "Steam：黑神話：悟空",
+  url: "https://store.steampowered.com/app/2358720/",
+};
+
+const groups: { h: string; items: I[] }[] = [
+  {
+    h: "電影",
+    items: [
+      {
+        year: "1928",
+        title: "火燒紅蓮寺",
+        text: "取材自平江不肖生《江湖奇俠傳》，1928 到 1931 年連拍十多集，帶起第一波武俠電影熱。拷貝現在已經找不到了。",
+        src: [Z("火燒紅蓮寺")],
+      },
+      {
+        year: "1967",
+        title: "龍門客棧",
+        text: "胡金銓編導、台灣聯邦影業出品的原創故事，得到 1968 年金馬獎優等劇情片和最佳編劇。",
+        src: [tc, om1],
+      },
+      {
+        year: "1967",
+        title: "獨臂刀",
+        text: "邵氏出品、張徹導演、王羽主演。不是改編小說，但點子來自金庸《神鵰俠侶》裡楊過斷臂。",
+        src: [hkfa, wwp],
+      },
+      {
+        year: "1970–1971",
+        title: "俠女",
+        text: "胡金銓改編《聊齋誌異》，1975 年在坎城影展得到技術大獎。片子的年份各家寫 1970 或 1971。",
+        src: [om2, kfa],
+      },
+      {
+        year: "1990–1992",
+        title: "笑傲江湖、東方不敗",
+        text: "徐克監製的金庸改編。1992 年的《笑傲江湖 II 東方不敗》由林青霞演東方不敗，角色寫法跟原著很不一樣。",
+        src: [Z("笑傲江湖 (1990年電影)"), Z("笑傲江湖II東方不敗")],
+      },
+      {
+        year: "2000",
+        title: "臥虎藏龍",
+        text: "李安改編王度廬的小說，奧斯卡 10 項提名、得到最佳外語片（代表台灣）、攝影、藝術指導、原創配樂 4 項。",
+        src: [osc01, Z("臥虎藏龍 (電影)")],
+      },
+      {
+        year: "2002",
+        title: "英雄",
+        text: "張藝謀的原創故事，背景是刺殺秦王，入圍奧斯卡最佳外語片。",
+        src: [osc03, W("Hero_(2002_film)")],
+      },
+      {
+        year: "2015",
+        title: "刺客聶隱娘",
+        text: "侯孝賢改編唐代裴鉶的傳奇〈聶隱娘〉，得到坎城影展最佳導演和金馬獎最佳劇情片。",
+        src: [bfi, cnaNy, Z("刺客聶隱娘")],
+      },
+    ],
+  },
+  {
+    h: "電視劇",
+    items: [
+      {
+        year: "1979",
+        title: "楚留香（香港 TVB）",
+        text: "鄭少秋主演的古龍改編，1982 年在中視播出。聯合報引當年的《民生報》說，每週日晚上有六、七百萬人守在電視機前。",
+        src: [udnCl, Z("楚留香 (電視劇)")],
+      },
+      {
+        year: "1983",
+        title: "射鵰英雄傳（香港 TVB）",
+        text: "黃日華、翁美玲主演，分三部共 59 集。",
+        src: [Z("射鵰英雄傳 (1983年電視劇)")],
+      },
+      {
+        year: "1984",
+        title: "神鵰俠侶（台灣中視）",
+        text: "孟飛、潘迎紫主演。",
+        src: [Z("神鵰俠侶 (1984年電視劇)")],
+      },
+      {
+        year: "1994",
+        title: "倚天屠龍記（台灣台視）",
+        text: "楊佩佩製作，馬景濤、葉童、周海媚主演，64 集。",
+        src: [Z("倚天屠龍記 (1994年電視劇)")],
+      },
+      {
+        year: "2001",
+        title: "笑傲江湖（中國央視）",
+        text: "央視拍的第一部金庸劇，據說金庸只收了象徵性的人民幣 1 元授權費。",
+        src: [Z("笑傲江湖 (2001年电视剧)")],
+      },
+    ],
+  },
+  {
+    h: "電玩",
+    items: [
+      {
+        year: "1990",
+        title: "軒轅劍",
+        text: "台灣大宇資訊的作品，鏡週刊稱它是第一款中文武俠角色扮演遊戲。後來的續作比較偏仙俠和歷史奇幻。",
+        src: [mirror, Z("軒轅劍 (遊戲)")],
+      },
+      {
+        year: "1995",
+        title: "仙劍奇俠傳",
+        text: "狂徒創作群開發、大宇發行。有妖怪和法術，比較接近「仙俠」；2004 年拍成電視劇。",
+        src: [Z("仙劍奇俠傳 (遊戲)")],
+      },
+      {
+        year: "1996",
+        title: "金庸群俠傳",
+        text: "河洛工作室開發、智冠發行，以金庸小說為題材的角色扮演遊戲。",
+        src: [Z("金庸群俠傳")],
+      },
+      {
+        year: "2016",
+        title: "天涯明月刀",
+        text: "騰訊的線上遊戲，改編古龍的《天涯・明月・刀》。",
+        src: [Z("天涯明月刀 (遊戲)")],
+      },
+      {
+        year: "2018",
+        title: "河洛群俠傳",
+        text: "河洛的開放世界武俠遊戲。",
+        src: [steamHl],
+      },
+      {
+        year: "2024",
+        title: "（對照）黑神話：悟空",
+        text: "常跟武俠遊戲放在一起談，但官方說它是以中國神話、《西遊記》為背景，不是武俠。",
+        src: [steamWk],
+      },
+    ],
+  },
+];
+const sources = [
+  ...new Map(
+    groups.flatMap(g => g.items.flatMap(i => i.src)).map(s => [s.url, s])
+  ).values(),
+];
+---
+
+<GuideLayout guide={wuxia} page="adaptations" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    武俠小說很早就搬上銀幕。下面只列一些有代表性、查得到可靠來源的作品；為了避免著作權問題，這頁不放劇照和遊戲畫面。
+  </p>
+  {
+    groups.map(g => (
+      <div class="mt-8">
+        <h2 class="text-xl font-semibold">{g.h}</h2>
+        <ol class="mt-3 space-y-2">
+          {g.items.map(i => (
+            <li class="rounded-xl border border-border p-3 text-sm leading-relaxed">
+              <p>
+                <span class="font-semibold text-accent">{i.title}</span>{" "}
+                <span class="opacity-70">（{i.year}）</span>
+              </p>
+              <p class="mt-1">{i.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))
+  }
+</GuideLayout>

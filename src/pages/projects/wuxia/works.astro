@@ -1,0 +1,90 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import JinYongTable from "@/components/guide/wuxia/JinYongTable.astro";
+import { wuxia } from "@/data/guides/wuxia";
+import { pageHref } from "@/data/guides/types";
+
+const Z = (t: string) => ({
+  label: `中文維基百科：${t}`,
+  url: `https://zh.wikipedia.org/zh-tw/${encodeURIComponent(t)}`,
+});
+const yl = {
+  label: "博客來：遠流《金庸作品集》亮彩映象修訂版（全 36 冊）分冊目錄",
+  url: "https://www.books.com.tw/products/0011003869",
+};
+const cw = {
+  label: "中國作家網：金庸訪談（對聯的由來）",
+  url: "https://www.chinawriter.com.cn/n1/2018/0306/c405057-29851901.html",
+};
+const others = [
+  ["梁羽生", "七劍下天山", "1956"],
+  ["梁羽生", "白髮魔女傳", "1957"],
+  ["梁羽生", "萍蹤俠影錄", "1959"],
+  ["古龍", "絕代雙驕", "1966"],
+  ["古龍", "楚留香系列（第一部《鐵血傳奇》）", "1960 年代後期"],
+  ["古龍", "多情劍客無情劍", "1960 年代末"],
+  ["古龍", "陸小鳳系列", "1970 年代"],
+  ["溫瑞安", "四大名捕系列", "1970 年代起"],
+  ["黃易", "覆雨翻雲", "1992 起"],
+  ["黃易", "尋秦記", "1994"],
+  ["黃易", "大唐雙龍傳", "1996"],
+  ["王度廬", "臥虎藏龍", "1941"],
+  ["還珠樓主", "蜀山劍俠傳", "1932 起"],
+] as const;
+const sources = [
+  Z("金庸作品"),
+  Z("金庸"),
+  yl,
+  cw,
+  Z("梁羽生小說列表"),
+  Z("古龍"),
+  Z("黃易 (作家)"),
+];
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<GuideLayout guide={wuxia} page="works" sources={sources}>
+  <h2 class="mt-6 text-xl font-semibold">金庸的十五部</h2>
+  <div class="mt-2 max-w-3xl text-sm leading-relaxed">
+    <p>
+      金庸把其中十四部書名的第一個字湊成一副對聯：「飛雪連天射白鹿，笑書神俠倚碧鴛」，他說是為了讓讀者容易分辨，也承認「說不上工整」。短篇《越女劍》不在對聯裡。
+    </p>
+    <p class="mt-2">
+      寫作順序和故事年代差很多：最早寫的《書劍恩仇錄》在清朝，最晚的《越女劍》反而在春秋。篇幅短的可以先試讀，見<a
+        class={link}
+        href={pageHref(wuxia, "start")}>「從哪一本開始」</a
+      >。
+    </p>
+  </div>
+  <div class="mt-4"><JinYongTable /></div>
+  <p class="mt-3 text-xs leading-relaxed opacity-80">
+    連載年份、朝代取自中文維基百科，香港《明報月刊》的金庸年表沒能讀到原頁；幾部的朝代是讀者依書中細節推測的，表上有標。字數各家算法不同，這裡用維基百科的約略數字。
+  </p>
+
+  <h2 class="mt-10 text-xl font-semibold">其他作家的代表作</h2>
+  <p class="mt-1 text-sm opacity-80">
+    古龍的作品版本很亂，同一本書常有好幾個書名，年份只寫到大概。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead
+        ><tr class="border-b border-border"
+          ><th class="py-2 pr-3">作者</th><th class="py-2 pr-3">作品</th><th
+            class="py-2">年份</th
+          ></tr
+        ></thead
+      >
+      <tbody
+        >{
+          others.map(r => (
+            <tr class="border-b border-border/60 align-top">
+              {r.map(c => (
+                <td class="py-2 pr-3">{c}</td>
+              ))}
+            </tr>
+          ))
+        }</tbody
+      >
+    </table>
+  </div>
+</GuideLayout>
