@@ -1,9 +1,20 @@
 ---
-// 「從哪一部開始看」：回答幾個問題，依分數挑出兩部。沒有 JavaScript 時顯示全部候選。
-export type QuizPick = { id: string; title: string; meta: string; why: string };
+// 「從哪一部開始看」：先用「時間」和「世界」篩掉不合的，再依年代排序，最多顯示兩部。
+// 沒有完全符合的，就說「沒有完全符合的」並列出最接近的。沒有 JavaScript 時顯示全部候選。
+export type QuizKey = "time" | "era" | "world";
+export type QuizPick = {
+  id: string;
+  title: string;
+  meta: string;
+  why: string;
+  time: string[];
+  era: string;
+  world: string;
+};
 export type QuizQ = {
+  key: QuizKey;
   q: string;
-  options: { t: string; add: Record<string, number> }[];
+  options: { t: string; v: string }[];
 };
 type Props = { questions: QuizQ[]; picks: QuizPick[] };
 const { questions, picks } = Astro.props;
@@ -11,15 +22,11 @@ const btn =
   "rounded-full border border-border px-3 py-1 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-background";
 ---
 
-<div
-  data-quiz
-  data-picks={JSON.stringify(picks.map(p => p.id))}
-  class="rounded-xl border border-border p-4"
->
+<div data-quiz class="rounded-xl border border-border p-4">
   <ol class="space-y-4">
     {
       questions.map((q, i) => (
-        <li data-q={i}>
+        <li data-q={q.key}>
           <p class="font-semibold">
             {i + 1}. {q.q}
           </p>
@@ -29,7 +36,7 @@ const btn =
                 type="button"
                 class={btn}
                 aria-pressed="false"
-                data-add={JSON.stringify(o.add)}
+                data-v={o.v}
               >
                 {o.t}
               </button>
@@ -47,6 +54,9 @@ const btn =
       picks.map(p => (
         <li
           data-pick={p.id}
+          data-time={p.time.join(" ")}
+          data-era={p.era}
+          data-world={p.world}
           class="rounded-xl border border-border bg-muted/40 p-4 text-sm"
         >
           <p class="font-semibold text-accent">{p.title}</p>
@@ -65,40 +75,66 @@ const btn =
 </div>
 
 <script>
+  type Ans = { time: string; era: string; world: string };
+  type P = { time: string[]; era: string; world: string };
+  // 回傳要顯示的索引和訊息；跟 notes 裡的 27 組測試用的是同一套規則
+  function choose(ps: P[], a: Ans): { idx: number[]; msg: string } {
+    const all = ps.map((p, i) => ({ p, i }));
+    const fit = all.filter(
+      x => x.p.time.includes(a.time) && x.p.world === a.world
+    );
+    const exact = fit.filter(x => x.p.era === a.era);
+    if (exact.length)
+      return { idx: exact.slice(0, 2).map(x => x.i), msg: "符合你回答的：" };
+    if (fit.length)
+      return {
+        idx: fit.slice(0, 2).map(x => x.i),
+        msg: "沒有這個年代、又符合另外兩題的；時間和世界符合的是：",
+      };
+    const score = (p: P) =>
+      (p.time.includes(a.time) ? 1 : 0) +
+      (p.world === a.world ? 1 : 0) +
+      (p.era === a.era ? 1 : 0);
+    const best = all
+      .map(x => ({ ...x, s: score(x.p) }))
+      .sort((m, n) => n.s - m.s || m.i - n.i);
+    const top = best.filter(x => x.s === best[0].s);
+    return {
+      idx: top.slice(0, 2).map(x => x.i),
+      msg: "沒有完全符合的，最接近的是：",
+    };
+  }
   function setup() {
     document.querySelectorAll<HTMLElement>("[data-quiz]").forEach(root => {
       if (root.dataset.ready) return;
       root.dataset.ready = "1";
       const qs = [...root.querySelectorAll<HTMLElement>("[data-q]")];
       const status = root.querySelector<HTMLElement>("[data-quiz-status]")!;
-      const list = root.querySelector<HTMLElement>("[data-quiz-list]")!;
       const reset = root.querySelector<HTMLButtonElement>("[data-quiz-reset]")!;
-      const items = [...list.querySelectorAll<HTMLElement>("[data-pick]")];
+      const items = [...root.querySelectorAll<HTMLElement>("[data-pick]")];
+      const ps: P[] = items.map(li => ({
+        time: (li.dataset.time ?? "").split(" "),
+        era: li.dataset.era ?? "",
+        world: li.dataset.world ?? "",
+      }));
       const render = () => {
-        const chosen = qs.map(q =>
-          q.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
-        );
-        if (chosen.some(c => !c)) {
+        const a: Record<string, string> = {};
+        let left = 0;
+        qs.forEach(q => {
+          const b = q.querySelector<HTMLButtonElement>(
+            'button[aria-pressed="true"]'
+          );
+          if (b) a[q.dataset.q ?? ""] = b.dataset.v ?? "";
+          else left++;
+        });
+        if (left) {
           items.forEach(li => (li.hidden = false));
-          status.textContent = `還有 ${chosen.filter(c => !c).length} 題沒回答。`;
+          status.textContent = `還有 ${left} 題沒回答。`;
           return;
         }
-        const score: Record<string, number> = {};
-        chosen.forEach(c => {
-          const add = JSON.parse(c!.dataset.add ?? "{}") as Record<
-            string,
-            number
-          >;
-          for (const [k, v] of Object.entries(add))
-            score[k] = (score[k] ?? 0) + v;
-        });
-        const order = items
-          .map((li, i) => ({ li, i, s: score[li.dataset.pick ?? ""] ?? 0 }))
-          .sort((a, b) => b.s - a.s || a.i - b.i);
-        const top = new Set(order.slice(0, 2).map(o => o.li));
-        order.forEach(o => list.append(o.li));
-        items.forEach(li => (li.hidden = !top.has(li)));
-        status.textContent = "依你的回答，可以先看這兩部：";
+        const r = choose(ps, a as Ans);
+        items.forEach((li, i) => (li.hidden = !r.idx.includes(i)));
+        status.textContent = r.msg;
         reset.classList.remove("hidden");
       };
       qs.forEach(q => {

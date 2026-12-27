@@ -11,16 +11,15 @@ import { S, jw, zw } from "@/data/guides/gundam/sources";
 const nodes: RNode[] = [
   { id: "degwin", name: "德金・薩比", x: 200, y: 45, side: "zeon" },
   { id: "gihren", name: "基連", x: 50, y: 165, side: "zeon" },
-  { id: "dozle", name: "多茲爾", x: 250, y: 165, side: "zeon" },
   { id: "kycilia", name: "基西莉亞", x: 150, y: 165, side: "zeon" },
+  { id: "dozle", name: "多茲爾", x: 250, y: 165, side: "zeon" },
   { id: "garma", name: "加爾馬", x: 350, y: 165, side: "zeon" },
   { id: "daikun", name: "吉翁・戴昆", x: 570, y: 45, side: "other" },
   { id: "char", name: "夏亞", x: 490, y: 165, side: "zeon" },
   { id: "sayla", name: "雪拉", x: 650, y: 165, side: "fed" },
-  { id: "ramba", name: "蘭巴・拉爾", x: 250, y: 400, side: "zeon" },
-  { id: "lalah", name: "拉拉", x: 490, y: 300, side: "zeon" },
-  { id: "amuro", name: "阿姆羅", x: 650, y: 300, side: "fed" },
-  { id: "bright", name: "布萊特", x: 610, y: 410, side: "fed" },
+  { id: "ramba", name: "蘭巴・拉爾", x: 250, y: 330, side: "zeon" },
+  { id: "amuro", name: "阿姆羅", x: 520, y: 300, side: "fed" },
+  { id: "bright", name: "布萊特", x: 620, y: 400, side: "fed" },
 ];
 const edges: REdge[] = [
   { a: "degwin", b: "gihren", label: "父子" },
@@ -28,13 +27,8 @@ const edges: REdge[] = [
   { a: "degwin", b: "kycilia", label: "父女" },
   { a: "degwin", b: "garma", label: "父子" },
   { a: "degwin", b: "daikun", label: "昔日的盟友" },
-  { a: "daikun", b: "char", label: "父子" },
-  { a: "daikun", b: "sayla", label: "父女" },
-  { a: "char", b: "sayla", label: "親兄妹" },
   { a: "char", b: "garma", label: "軍校好友" },
   { a: "char", b: "amuro", label: "宿敵" },
-  { a: "char", b: "lalah", label: "互相愛慕" },
-  { a: "lalah", b: "amuro", label: "新人類的共鳴" },
   { a: "ramba", b: "dozle", label: "上司" },
   { a: "ramba", b: "amuro", label: "交手" },
   { a: "bright", b: "amuro", label: "艦長和部下" },
@@ -74,7 +68,7 @@ const sources = [
       >。主角阿姆羅是聯邦這邊的平民少年，被捲進戰爭，坐上戰艦「白色基地」作戰；吉翁那邊由薩比家掌權，王牌駕駛員夏亞是阿姆羅的宿敵。
     </p>
     <p class="text-sm opacity-80">
-      關係圖只畫故事一開始就知道、或很早就揭曉的關係。誰最後怎麼了，收在下面「有劇情透露」的段落裡。人名用台灣常見的寫法，台灣代理商的官方譯名沒有找到完整的對照表。
+      關係圖只畫故事前段就看得到的關係。人物的身世、後半才登場的角色和誰最後怎麼了，都收在下面「有劇情透露」的段落裡。人名用台灣常見的寫法，台灣代理商的官方譯名沒有找到完整的對照表。
     </p>
   </div>
   <div class="mt-4">
@@ -115,8 +109,8 @@ const sources = [
   </GuideSection>
   <GuideSection
     id="spoilers"
-    title="人物的下場"
-    summary="第一部的結局"
+    title="身世和下場"
+    summary="第一部後半和結局"
     spoiler
     sources={[
       jw("ギレン・ザビ"),
@@ -124,8 +118,12 @@ const sources = [
       jw("ドズル・ザビ"),
       jw("ララァ・スン"),
       jw("シャア・アズナブル"),
+      jw("セイラ・マス"),
     ]}
   >
+    <p>
+      夏亞的本名是卡斯巴爾・戴昆，是吉翁・戴昆的兒子；雪拉（本名阿爾黛西亞）是他的親妹妹。後半登場的拉拉是夏亞發掘的新人類少女，兩人互相愛慕；她和阿姆羅在戰場上產生新人類之間的心靈共鳴。
+    </p>
     <p>
       薩比家幾乎在一年戰爭中全滅：多茲爾在所羅門被阿姆羅的鋼彈擊敗；德金私下想和聯邦談和，被基連用殖民衛星雷射砲一起轟掉；基西莉亞在阿・巴瓦・庫射殺基連，最後又被夏亞射殺。加爾馬更早就死在夏亞設下的圈套裡。
     </p>

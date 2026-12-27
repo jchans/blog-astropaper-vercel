@@ -23,7 +23,7 @@ export const works: Work[] = [
   },
   {
     slug: "mobile-suit-gundam-movie-i",
-    title: "機動戰士鋼彈",
+    title: "機動戰士鋼彈（劇場版）",
     ja: "機動戦士ガンダム",
     date: "1981-03-14",
     format: "電影",
@@ -98,7 +98,7 @@ export const works: Work[] = [
     date: "1989-03-25",
     format: "OVA",
     group: "宇宙世紀系列",
-    era: "AD（西元）",
+    era: "UC（宇宙世紀）",
     eps: "6 集",
   },
   {
@@ -158,7 +158,7 @@ export const works: Work[] = [
     date: "1991-05-23",
     format: "OVA",
     group: "宇宙世紀系列",
-    era: "AD（西元）",
+    era: "UC（宇宙世紀）",
     eps: "13 集",
   },
   {
@@ -168,7 +168,7 @@ export const works: Work[] = [
     date: "1992-08-29",
     format: "電影",
     group: "宇宙世紀系列",
-    era: "AD（西元）",
+    era: "UC（宇宙世紀）",
     eps: "120 分鐘",
   },
   {
@@ -203,7 +203,7 @@ export const works: Work[] = [
   },
   {
     slug: "wing",
-    title: "機動戰記鋼彈W",
+    title: "新機動戰記鋼彈W",
     ja: "新機動戦記ガンダムＷ",
     date: "1995-04-07",
     format: "TV",
@@ -817,7 +817,7 @@ export const works: Work[] = [
     title: "機動戰士鋼彈 水星的魔女",
     ja: "機動戦士ガンダム 水星の魔女",
     date: "2022-10-02",
-    format: "網路",
+    format: "TV",
     group: "其他紀元系列",
     era: "AS（星元）",
     eps: "1＋12＋12 集",

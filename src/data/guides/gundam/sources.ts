@@ -64,9 +64,9 @@ export const S = {
     label: "巴哈姆特：GUNDAM docks at TAIWAN（2017）",
     url: "https://gnn.gamer.com.tw/detail.php?sn=152075",
   },
-  huashan: {
-    label: "華山 1914：萬代組裝模型巡迴特展（2025）",
-    url: "https://www.huashan1914.com/w/huashan1914/exhibition_25081211435780513",
+  gnnTour: {
+    label: "巴哈姆特：萬代組裝模型巡迴特展台北場（2025）",
+    url: "https://gnn.gamer.com.tw/detail.php?sn=290523",
   },
   g4Seed: {
     label: "4Gamers：《SEED FREEDOM》4 月 19 日在台上映",

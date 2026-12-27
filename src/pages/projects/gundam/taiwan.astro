@@ -6,9 +6,9 @@ import { S, zw } from "@/data/guides/gundam/sources";
 
 const tv = [
   [
-    "1988–1989",
-    "華視播出《Z鋼彈》和《鋼彈ZZ》，片名《剛彈勇士》。中文維基百科說這是台灣第一次在電視播鋼彈。",
-    [zw("機動戰士Z鋼彈")],
+    "1988–1990",
+    "華視播出《Z鋼彈》（1988 年 11 月到 1989 年 10 月）和《鋼彈ZZ》（1989 年 10 月到 1990 年 9 月），片名《剛彈勇士》。中文維基百科說這是台灣第一次在電視播鋼彈。",
+    [zw("機動戰士Z鋼彈"), zw("機動戰士鋼彈ZZ")],
   ],
   ["1997", "中視播出《新機動戰記鋼彈W》。", [zw("新機動戰記GUNDAM_W")]],
   [
@@ -18,11 +18,7 @@ const tv = [
   ],
   ["2022", "《水星的魔女》由羚邦代理，在巴哈姆特動畫瘋播出。", [S.acgMercury]],
   ["2024", "電影《SEED FREEDOM》4 月 19 日在台灣上映，羚邦發行。", [S.g4Seed]],
-  [
-    "2025",
-    "電影《GQuuuuuuX -Beginning-》在台灣上映，羚邦發行；電視版在 Amazon Prime Video 播出。",
-    [S.gnnGqx],
-  ],
+  ["2025", "電影《GQuuuuuuX -Beginning-》在台灣上映，羚邦發行。", [S.gnnGqx]],
 ] as const;
 const sources = [
   ...new Map(
@@ -33,7 +29,7 @@ const sources = [
       S.techbang,
       S.bandaiTw,
       S.gnnDocks,
-      S.huashan,
+      S.gnnTour,
       S.booksOrigin,
     ].map(s => [s.url, s])
   ).values(),
@@ -59,13 +55,13 @@ const sources = [
   <h2 class="mt-8 text-xl font-semibold">更多</h2>
   <GuideSection
     id="names"
-    title="鋼彈、高達、敢達"
-    summary="三個譯名"
+    title="鋼彈和高達"
+    summary="不同地區的譯名"
     open
     sources={[zw("GUNDAM系列")]}
   >
     <p>
-      台灣叫「鋼彈」，香港、澳門叫「高達」。中國大陸一般也叫「高達」，但萬代進入中國大陸時，「高達」的商標已經被別家公司註冊，官方一度改用「敢達」。
+      中文維基百科的資料：台灣叫「鋼彈」，香港和中國大陸叫「高達」。網路上常見「中國大陸官方用過『敢達』」的說法，這裡沒有找到可靠的來源，所以不寫原因。
     </p>
     <p>
       「鋼彈」這個譯名是誰最先用的，沒有找到可靠的資料。1988
@@ -99,7 +95,7 @@ const sources = [
     id="events"
     title="展覽"
     summary="台灣最大的鋼彈活動"
-    sources={[S.gnnDocks, S.huashan]}
+    sources={[S.gnnDocks, S.gnnTour]}
   >
     <p>
       2017 年 10 月，「GUNDAM docks at TAIWAN」在台北的統一時代百貨舉辦，有約 6
@@ -107,8 +103,8 @@ const sources = [
       18 公尺的實物大立像。
     </p>
     <p>
-      2025 年 8 月，萬代組裝模型巡迴特展在華山 1914 文創園區展出 3 公尺的 PG
-      UNLEASHED 鋼彈立像。
+      2025 年 8 月，萬代組裝模型巡迴特展的台北場在華山 1914
+      文創園區舉辦，巴哈姆特報導會展出以 PG UNLEASHED 鋼彈為原型的 3 米高立像。
     </p>
   </GuideSection>
   <GuideSection

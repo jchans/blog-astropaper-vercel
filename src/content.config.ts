@@ -10,23 +10,23 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z
       .object({
-        // Required: a post without it fails the build instead of
-        // silently being credited to 老翰
-        authorType: z.enum(AUTHOR_TYPES),
-        // Required for xiaoping posts: has 老翰 read it?
-        reviewed: z.boolean().optional(),
-        pubDatetime: z.date(),
-        modDatetime: z.date().optional().nullable(),
-        title: z.string(),
-        featured: z.boolean().optional(),
-        draft: z.boolean().optional(),
-        tags: z.array(z.string()).default(["others"]),
-        ogImage: image().or(z.string()).optional(),
-        description: z.string(),
-        canonicalURL: z.string().optional(),
-        hideEditPost: z.boolean().optional(),
-        timezone: z.string().optional(),
-      })
+      // Required: a post without it fails the build instead of
+      // silently being credited to 老翰
+      authorType: z.enum(AUTHOR_TYPES),
+      // Required for xiaoping posts: has 老翰 read it?
+      reviewed: z.boolean().optional(),
+      pubDatetime: z.date(),
+      modDatetime: z.date().optional().nullable(),
+      title: z.string(),
+      featured: z.boolean().optional(),
+      draft: z.boolean().optional(),
+      tags: z.array(z.string()).default(["others"]),
+      ogImage: image().or(z.string()).optional(),
+      description: z.string(),
+      canonicalURL: z.string().optional(),
+      hideEditPost: z.boolean().optional(),
+      timezone: z.string().optional(),
+    })
       .refine(d => d.authorType !== "xiaoping" || d.reviewed !== undefined, {
         message: "小坪（AI）的文章要填 reviewed: true 或 false",
         path: ["reviewed"],
