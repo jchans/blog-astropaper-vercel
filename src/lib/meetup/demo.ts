@@ -1,7 +1,15 @@
 // 樣本的虛構資料。人名、團名都是虛構的。
 import { addDays, weekday, type DateStr } from "./dates.ts";
 import { slotOf, weeklyKey, type Avail } from "./schedule.ts";
-import type { Answers, Gathering, Player, PlayerKind, Range } from "./flow.ts";
+import {
+  answerAll,
+  answerNone,
+  type Answers,
+  type Gathering,
+  type Player,
+  type PlayerKind,
+  type Range,
+} from "./flow.ts";
 
 /** 樣本裡每個身分扮演誰。 */
 export const ACTING: Record<PlayerKind, string> = {
@@ -62,27 +70,30 @@ export function demoGathering(today: DateStr): Gathering {
   const fri = nth(from, 4, 0);
   const sat = nth(from, 5, 0);
   const sat2 = nth(from, 5, 1);
+  const windows = {
+    [fri]: [r("19:00", "23:00")],
+    [sat]: [r("14:00", "18:00"), r("19:00", "25:00")],
+    [sat2]: [r("13:00", "22:00")],
+  };
+  const all = (d: DateStr) => answerAll(windows[d]);
+  const none = (d: DateStr) => answerNone(windows[d]);
   return {
     title: "虛構的週末桌遊團：下次聚會",
     length: 6,
     dates: [fri, sat, sat2].sort(),
-    windows: {
-      [fri]: [r("19:00", "23:00")],
-      [sat]: [r("14:00", "18:00"), r("19:00", "25:00")],
-      [sat2]: [r("13:00", "22:00")],
-    },
+    windows,
     organizerId: "rabbit",
     players: [
       player("rabbit", "兔兔", "organizer"),
       player("bear", "熊熊", "member", {
         submitted: true,
         answers: {
-          [fri]: { mode: "none" },
+          [fri]: none(fri),
           [sat]: partial([
             ["14:00", "18:00", "no"],
             ["19:00", "25:00", "yes"],
           ]),
-          [sat2]: { mode: "all" },
+          [sat2]: all(sat2),
         },
       }),
       player("cat", "貓貓", "member", {
@@ -92,7 +103,7 @@ export function demoGathering(today: DateStr): Gathering {
             ["19:00", "20:00", "maybe"],
             ["20:00", "23:00", "yes"],
           ]),
-          [sat]: { mode: "all" },
+          [sat]: all(sat),
           [sat2]: partial([
             ["13:00", "17:00", "yes"],
             ["17:00", "22:00", "no"],
@@ -102,13 +113,13 @@ export function demoGathering(today: DateStr): Gathering {
       player("fox", "狐狸", "guest", {
         submitted: true,
         answers: {
-          [fri]: { mode: "all" },
+          [fri]: all(fri),
           [sat]: partial([
             ["14:00", "18:00", "yes"],
             ["19:00", "22:00", "yes"],
             ["22:00", "25:00", "no"],
           ]),
-          [sat2]: { mode: "none" },
+          [sat2]: none(sat2),
         },
       }),
       player("penguin", "企鵝", "member", {

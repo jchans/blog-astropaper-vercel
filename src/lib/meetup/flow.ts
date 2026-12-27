@@ -25,10 +25,13 @@ export interface Range {
 /** 主揪選的時段：日期 → 那天的幾段。 */
 export type Windows = Record<DateStr, Range[]>;
 
-/** 玩家對一天的回答。partial 的 cells 用那天起算的格子（可以超過一天）。 */
+/**
+ * 玩家對一天的回答。all、none 記下回答時看到的格子（seen），主揪後來加的格子算還沒填。
+ * partial 的 cells 用那天起算的格子（可以超過一天），沒有的格子算還沒填。
+ */
 export type DayAnswer =
-  | { mode: "all" }
-  | { mode: "none" }
+  | { mode: "all"; seen: number[] }
+  | { mode: "none"; seen: number[] }
   | { mode: "partial"; cells: Record<number, Avail> };
 export type Answers = Record<DateStr, DayAnswer>;
 
@@ -178,12 +181,66 @@ export function answerCells(
 ): Record<number, Avail> {
   const out: Record<number, Avail> = {};
   if (!a) return out;
-  for (const s of rangeCells(rs)) {
-    if (a.mode === "all") out[s] = "yes";
-    else if (a.mode === "none") out[s] = "no";
-    else if (a.cells[s]) out[s] = a.cells[s];
+  const cur = rangeCells(rs);
+  if (a.mode === "partial") {
+    // 一格可以或勉強都沒有，這天算還沒填
+    if (!cur.some(s => a.cells[s] === "yes" || a.cells[s] === "maybe"))
+      return out;
+    for (const s of cur) if (a.cells[s]) out[s] = a.cells[s];
+    return out;
   }
+  const v: Avail = a.mode === "all" ? "yes" : "no";
+  for (const s of cur) if (a.seen.includes(s)) out[s] = v;
   return out;
+}
+
+export type DayKind = "all" | "partial" | "none" | "unset";
+
+/** 一天的回答實際上算什麼，以及主揪是不是在回答之後改過時段（有沒看過的格子）。 */
+export function dayState(
+  a: DayAnswer | undefined,
+  rs: readonly Range[]
+): { kind: DayKind; changed: boolean } {
+  const cur = rangeCells(rs);
+  if (!a || !cur.length) return { kind: "unset", changed: false };
+  const covered =
+    a.mode === "partial" ? Object.keys(a.cells).map(Number) : a.seen;
+  const changed = cur.some(s => !covered.includes(s));
+  const eff = answerCells(a, rs);
+  const yesish = cur.filter(s => eff[s] === "yes" || eff[s] === "maybe").length;
+  let kind: DayKind;
+  if (yesish === 0) kind = cur.some(s => eff[s] === "no") ? "none" : "unset";
+  else kind = cur.every(s => eff[s] === "yes") ? "all" : "partial";
+  return { kind, changed };
+}
+
+export const answerAll = (rs: readonly Range[]): DayAnswer => ({
+  mode: "all",
+  seen: rangeCells(rs),
+});
+export const answerNone = (rs: readonly Range[]): DayAnswer => ({
+  mode: "none",
+  seen: rangeCells(rs),
+});
+
+/** 進入「部分可以」：原本整段可以就全部可以，原本是部分就照舊，其他沒標的格子都先算不行。 */
+export function startPartial(
+  prev: DayAnswer | undefined,
+  rs: readonly Range[]
+): DayAnswer {
+  const cells: Record<number, Avail> = {};
+  const eff = answerCells(prev, rs);
+  const keep = prev?.mode === "partial" ? prev.cells : {};
+  for (const s of rangeCells(rs))
+    cells[s] = keep[s] ?? (eff[s] === "yes" ? "yes" : "no");
+  return { mode: "partial", cells };
+}
+
+/** 送出前整理：部分可以全部標成可以，就當成整段可以。 */
+export function normalizeAnswer(a: DayAnswer, rs: readonly Range[]): DayAnswer {
+  if (a.mode !== "partial") return a;
+  const cur = rangeCells(rs);
+  return cur.length && cur.every(s => a.cells[s] === "yes") ? answerAll(rs) : a;
 }
 
 /** 「那天起算」的格子換成實際日期的格子（跨午夜的放到隔天）。 */
@@ -209,7 +266,7 @@ export function eventPeople(ev: Gathering): Person[] {
         const rs = ev.windows[d] ?? [];
         const a: DayAnswer | undefined =
           p.id === ev.organizerId
-            ? { mode: "all" }
+            ? answerAll(rs)
             : p.submitted
               ? p.answers[d]
               : undefined;
@@ -257,18 +314,19 @@ export function prefillFromUsual(
   ev: Gathering
 ): Answers {
   const out: Answers = {};
+  if (!Object.keys(usual).length) return out;
   for (const date of ev.dates) {
+    const rs = ev.windows[date] ?? [];
+    const all = rangeCells(rs);
+    if (!all.length) continue;
     const cells: Record<number, Avail> = {};
-    const all = rangeCells(ev.windows[date] ?? []);
     for (const s of all) {
       const [d, x] = normalize(date, s);
-      const v = usual[weeklyKey(weekday(d), x)];
-      if (v) cells[s] = v;
+      // 平常沒說有空的格子先算不行，讓玩家確認
+      cells[s] = usual[weeklyKey(weekday(d), x)] ?? "no";
     }
-    const vals = all.map(s => cells[s]);
-    if (!vals.some(Boolean)) continue;
-    if (vals.every(v => v === "yes")) out[date] = { mode: "all" };
-    else if (vals.every(v => v === "no")) out[date] = { mode: "none" };
+    if (all.every(s => cells[s] === "yes")) out[date] = answerAll(rs);
+    else if (all.every(s => cells[s] === "no")) out[date] = answerNone(rs);
     else out[date] = { mode: "partial", cells };
   }
   return out;
@@ -291,25 +349,34 @@ export function cycleAvail(a: Avail | undefined): Avail {
 }
 
 /** 還沒回答的日期。 */
-export function unanswered(a: Answers, dates: readonly DateStr[]): DateStr[] {
-  return dates.filter(d => !a[d]);
+export function unanswered(a: Answers, ev: Pick2): DateStr[] {
+  return ev.dates.filter(
+    d => dayState(a[d], ev.windows[d] ?? []).kind === "unset"
+  );
 }
+
+/** 主揪在回答之後改過時段、要玩家再確認的日期。 */
+export function changedDays(a: Answers, ev: Pick2): DateStr[] {
+  return ev.dates.filter(
+    d => a[d] && dayState(a[d], ev.windows[d] ?? []).changed
+  );
+}
+
+type Pick2 = { dates: readonly DateStr[]; windows: Windows };
 
 /** 某天有幾個人整段可以、部分可以、不行、還沒填（主揪算整段可以）。 */
 export function dayCounts(ev: Gathering, date: DateStr) {
   const c = { all: 0, partial: 0, none: 0, unset: 0 };
+  const rs = ev.windows[date] ?? [];
   for (const p of ev.players) {
     if (ev.removed.includes(p.id)) continue;
     const a =
       p.id === ev.organizerId
-        ? { mode: "all" as const }
+        ? answerAll(rs)
         : p.submitted
           ? p.answers[date]
           : undefined;
-    if (!a) c.unset++;
-    else if (a.mode === "all") c.all++;
-    else if (a.mode === "none") c.none++;
-    else c.partial++;
+    c[dayState(a, rs).kind]++;
   }
   return c;
 }
@@ -320,7 +387,13 @@ const isObj = (x: unknown): x is Record<string, unknown> =>
 
 function cleanAnswer(x: unknown): DayAnswer | null {
   if (!isObj(x)) return null;
-  if (x.mode === "all" || x.mode === "none") return { mode: x.mode };
+  if (x.mode === "all" || x.mode === "none") {
+    if (!Array.isArray(x.seen)) return null;
+    const seen = x.seen
+      .map(Number)
+      .filter(n => Number.isInteger(n) && n >= 0 && n < 2 * SPD);
+    return { mode: x.mode, seen };
+  }
   if (x.mode !== "partial" || !isObj(x.cells)) return null;
   const cells: Record<number, Avail> = {};
   for (const [k, v] of Object.entries(x.cells)) {
@@ -334,6 +407,20 @@ function cleanAnswer(x: unknown): DayAnswer | null {
       cells[n] = v as Avail;
   }
   return { mode: "partial", cells };
+}
+
+/** 讀到已存的回答（例如草稿）時檢查：只留選了的日期、看得懂的回答。 */
+export function sanitizeAnswers(
+  raw: unknown,
+  dates: readonly DateStr[]
+): Answers {
+  const out: Answers = {};
+  if (!isObj(raw)) return out;
+  for (const d of dates) {
+    const a = cleanAnswer(raw[d]);
+    if (a) out[d] = a;
+  }
+  return out;
 }
 
 /** 讀到已存的資料時檢查一遍；看不懂或範圍有問題就回傳 null，改用範例資料。 */
@@ -365,12 +452,7 @@ export function sanitizeGathering(raw: unknown): Gathering | null {
       return null;
     if (p.kind !== "organizer" && p.kind !== "member" && p.kind !== "guest")
       return null;
-    const answers: Answers = {};
-    if (isObj(p.answers))
-      for (const d of dates) {
-        const a = cleanAnswer(p.answers[d]);
-        if (a) answers[d] = a;
-      }
+    const answers = sanitizeAnswers(p.answers, dates);
     const usual: Record<string, Avail> = {};
     if (isObj(p.usual))
       for (const [k, v] of Object.entries(p.usual))

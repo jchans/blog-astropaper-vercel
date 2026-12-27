@@ -35,20 +35,27 @@ import {
   withEnd,
 } from "../src/lib/meetup/ics.ts";
 import {
+  answerAll,
   answerCells,
+  answerNone,
   applyToAll,
+  changedDays,
   cycleAvail,
   dayCounts,
+  dayState,
   endLabel,
   eventCriteria,
   eventPeople,
+  normalizeAnswer,
   normalizeRanges,
   partialWithRange,
   prefillFromUsual,
   rangeCells,
   rangeLabel,
+  sanitizeAnswers,
   sanitizeGathering,
   shortDays,
+  startPartial,
   toggleDate,
   unanswered,
   windowStarts,
@@ -342,6 +349,7 @@ test("畫面用的日期清單：範圍有問題就是空的", () => {
 
 // ---------- 第二版流程 ----------
 const R = (a, b) => ({ start: s(a), end: b.startsWith("+") ? SLOTS_PER_DAY + s(b.slice(1)) : s(b) });
+const boss = { id: "boss", name: "boss", kind: "organizer", answers: {}, submitted: false };
 function gathering(over = {}) {
   return {
     title: "t",
@@ -349,7 +357,7 @@ function gathering(over = {}) {
     dates: [SAT],
     windows: { [SAT]: [R("19:00", "+01:00")] },
     organizerId: "boss",
-    players: [{ id: "boss", name: "boss", kind: "organizer", answers: {}, submitted: false }],
+    players: [boss],
     removed: [],
     minPeople: 1,
     required: ["boss"],
@@ -357,6 +365,7 @@ function gathering(over = {}) {
     ...over,
   };
 }
+const member = (id, answers, submitted = true) => ({ id, name: id, kind: "member", answers, submitted });
 
 test("時段：顯示、合併、跨午夜", () => {
   assert.equal(rangeLabel(R("19:00", "+01:00")), "19:00–隔天 01:00");
@@ -373,7 +382,7 @@ test("月曆選日期：取消、過去的不能選、範圍上限", () => {
   assert.deepEqual(toggleDate([SAT], SUN, "2027-01-01"), { dates: [SAT, SUN], problem: null });
   assert.deepEqual(toggleDate([SAT, SUN], SAT, "2027-01-01").dates, [SUN]);
   assert.match(toggleDate([], "2026-12-31", "2027-01-01").problem, /過去/);
-  assert.equal(toggleDate([], "2027-01-01", "2027-01-01").problem, null); // 今天可以選
+  assert.equal(toggleDate([], "2027-01-01", "2027-01-01").problem, null);
   assert.match(toggleDate(["2027-01-01"], "2027-04-01", "2027-01-01").problem, /90 天/);
   assert.equal(toggleDate(["2027-01-01"], "2027-03-31", "2027-01-01").problem, null);
 });
@@ -383,10 +392,10 @@ test("跨午夜的時段：格子放到隔天，開始時間仍算原本那天",
   const c = windowsToCandidates(w);
   assert.deepEqual(c[SUN], [0, 1]);
   assert.equal(c[SAT].length, 10);
-  assert.deepEqual(Object.keys(windowStarts(w, 6)), [SAT]); // 週日不會變成另一個候選日期
+  assert.deepEqual(Object.keys(windowStarts(w, 6)), [SAT]);
   assert.deepEqual(windowStarts(w, 6)[SAT], [38, 39, 40, 41, 42, 43, 44]);
-  // 聚會長度只有 1 小時，最晚的開始時間是隔天 00:00，仍算在週六
-  const r = findTimes(eventPeople(gathering({ length: 2 })), eventCriteria(gathering({ length: 2 })));
+  const g = gathering({ length: 2 });
+  const r = findTimes(eventPeople(g), eventCriteria(g));
   assert.ok(r.matches.every(m => m.date === SAT));
   assert.equal(Math.max(...r.matches.map(m => m.startTo)), SLOTS_PER_DAY);
 });
@@ -400,36 +409,79 @@ test("同一天兩段：開始時間只在各段裡面", () => {
 
 test("回答換成格子：整段可以、整天不行、部分可以、沒回答", () => {
   const rs = [R("23:00", "+01:00")];
-  assert.deepEqual(answerCells({ mode: "all" }, rs), { 46: "yes", 47: "yes", 48: "yes", 49: "yes" });
-  assert.deepEqual(answerCells({ mode: "none" }, rs), { 46: "no", 47: "no", 48: "no", 49: "no" });
+  assert.deepEqual(answerCells(answerAll(rs), rs), { 46: "yes", 47: "yes", 48: "yes", 49: "yes" });
+  assert.deepEqual(answerCells(answerNone(rs), rs), { 46: "no", 47: "no", 48: "no", 49: "no" });
   assert.deepEqual(answerCells(undefined, rs), {});
-  const p = partialWithRange(rs, 47, 49);
-  assert.deepEqual(p, { mode: "partial", cells: { 46: "no", 47: "yes", 48: "yes", 49: "no" } });
-  assert.deepEqual([cycleAvail("yes"), cycleAvail("maybe"), cycleAvail("no"), cycleAvail(undefined)], ["maybe", "no", "yes", "yes"]);
+  assert.deepEqual(partialWithRange(rs, 47, 49), { mode: "partial", cells: { 46: "no", 47: "yes", 48: "yes", 49: "no" } });
+  assert.deepEqual([cycleAvail("no"), cycleAvail("yes"), cycleAvail("maybe"), cycleAvail(undefined)], ["yes", "maybe", "no", "yes"]);
+});
+
+test("部分可以：沒標的格子是不行；一格可以都沒有算還沒填；全部可以等於整段可以", () => {
+  const rs = [R("19:00", "21:00")];
+  const p = startPartial(undefined, rs);
+  assert.deepEqual(p, { mode: "partial", cells: { 38: "no", 39: "no", 40: "no", 41: "no" } });
+  assert.deepEqual(dayState(p, rs), { kind: "unset", changed: false });
+  assert.deepEqual(answerCells(p, rs), {});
+  assert.deepEqual(unanswered({ [SAT]: p }, { dates: [SAT], windows: { [SAT]: rs } }), [SAT]);
+  p.cells[39] = "yes";
+  assert.equal(dayState(p, rs).kind, "partial");
+  assert.deepEqual(answerCells(p, rs), { 38: "no", 39: "yes", 40: "no", 41: "no" });
+  assert.deepEqual(startPartial(answerAll(rs), rs).cells, { 38: "yes", 39: "yes", 40: "yes", 41: "yes" });
+  assert.deepEqual(startPartial(p, rs), p); // 已經是部分就照舊
+  const full = { mode: "partial", cells: { 38: "yes", 39: "yes", 40: "yes", 41: "yes" } };
+  assert.deepEqual(normalizeAnswer(full, rs), answerAll(rs));
+  assert.equal(normalizeAnswer(p, rs), p);
+});
+
+test("主揪改時段：舊的回答不會放大，新加的格子算還沒填", () => {
+  const before = [R("19:00", "23:00")];
+  const a = answerAll(before);
+  const longer = [R("13:00", "23:00")];
+  const eff = answerCells(a, longer);
+  assert.equal(eff[s("13:00")], undefined); // 13:00–19:00 還沒填
+  assert.equal(eff[s("19:00")], "yes");
+  assert.deepEqual(dayState(a, longer), { kind: "partial", changed: true });
+  // 變短：沒有新格子，不用再確認
+  assert.deepEqual(dayState(a, [R("20:00", "22:00")]), { kind: "all", changed: false });
+  // 加一段
+  const two = [...before, R("14:00", "16:00")];
+  assert.equal(dayState(a, two).changed, true);
+  const no = answerNone(before);
+  assert.deepEqual(dayState(no, longer), { kind: "none", changed: true });
+  assert.equal(answerCells(no, longer)[s("14:00")], undefined);
+  // 部分可以也一樣
+  const part = partialWithRange(before, s("19:00"), s("21:00"));
+  assert.deepEqual(dayState(part, longer), { kind: "partial", changed: true });
+  // 取消日期再選回、時段不同
+  const ev = gathering({
+    windows: { [SAT]: longer },
+    players: [boss, member("a", { [SAT]: a })],
+    minPeople: 2,
+    length: 4,
+  });
+  assert.deepEqual(changedDays(ev.players[1].answers, ev), [SAT]);
+  const r = findTimes(eventPeople(ev), eventCriteria(ev));
+  assert.ok(r.matches.every(m => m.startFrom >= s("19:00"))); // 13:00 起不會算 a 可以
+  assert.deepEqual(dayCounts(ev, SAT), { all: 1, partial: 1, none: 0, unset: 0 });
 });
 
 test("名單：主揪的時段都算可以，沒送出的不算已填，移除的不算", () => {
+  const rs = [R("19:00", "+01:00")];
   const ev = gathering({
-    players: [
-      { id: "boss", name: "boss", kind: "organizer", answers: {}, submitted: false },
-      { id: "a", name: "a", kind: "member", answers: { [SAT]: { mode: "all" } }, submitted: true },
-      { id: "b", name: "b", kind: "member", answers: { [SAT]: { mode: "all" } }, submitted: false },
-      { id: "c", name: "c", kind: "guest", answers: { [SAT]: { mode: "all" } }, submitted: true },
-    ],
+    players: [boss, member("a", { [SAT]: answerAll(rs) }), member("b", { [SAT]: answerAll(rs) }, false), { ...member("c", { [SAT]: answerAll(rs) }), kind: "guest" }],
     removed: ["c"],
     minPeople: 2,
   });
   const ppl = eventPeople(ev);
   assert.deepEqual(ppl.map(p => p.id), ["boss", "a", "b"]);
-  assert.equal(ppl[0].overrides[SUN][1], "yes"); // 跨午夜的部分放在週日
+  assert.equal(ppl[0].overrides[SUN][1], "yes");
   assert.deepEqual(ppl[2].overrides, {});
   const r = findTimes(ppl, eventCriteria(ev));
   assert.deepEqual([r.matches[0].yes, r.matches[0].unset], [["boss", "a"], ["b"]]);
   assert.deepEqual(dayCounts(ev, SAT), { all: 2, partial: 0, none: 0, unset: 1 });
-  assert.deepEqual(unanswered({ [SAT]: { mode: "none" } }, [SAT, SUN]), [SUN]);
 });
 
-test("每週帶入：全部可以變整段、全部不行變整天不行、混合變部分、都沒有就不填", () => {
+test("每週帶入：沒說有空的格子先算不行", () => {
   const ev = gathering({
     dates: [SAT, "2027-01-08", "2027-01-09", SUN],
     windows: {
@@ -442,13 +494,13 @@ test("每週帶入：全部可以變整段、全部不行變整天不行、混�
   const usual = {};
   for (let x = s("19:00"); x < SLOTS_PER_DAY; x++) usual[weeklyKey(5, x)] = "yes";
   for (let x = 0; x < 2; x++) usual[weeklyKey(6, x)] = "yes";
-  for (let x = s("19:00"); x < s("21:00"); x++) usual[weeklyKey(4, x)] = "no";
   usual[weeklyKey(5, s("10:00"))] = "maybe";
   const a = prefillFromUsual(usual, ev);
-  assert.deepEqual(a[SAT], { mode: "all" }); // 週六晚上加週日凌晨都可以
-  assert.deepEqual(a["2027-01-08"], { mode: "none" });
-  assert.deepEqual(a["2027-01-09"], { mode: "partial", cells: { [s("10:00")]: "maybe" } });
-  assert.equal(a[SUN], undefined);
+  assert.deepEqual(a[SAT], answerAll(ev.windows[SAT])); // 週六晚上加週日凌晨都可以
+  assert.deepEqual(a["2027-01-08"], answerNone(ev.windows["2027-01-08"])); // 週五平常沒空
+  assert.deepEqual(a["2027-01-09"], { mode: "partial", cells: { [s("10:00")]: "maybe", [s("10:30")]: "no", [s("11:00")]: "no", [s("11:30")]: "no" } });
+  assert.deepEqual(a[SUN], answerNone(ev.windows[SUN]));
+  assert.deepEqual(prefillFromUsual({}, ev), {}); // 沒設平常時間就不帶入
 });
 
 test("讀到壞的已存資料：看不懂或範圍太長就不用", () => {
@@ -460,6 +512,13 @@ test("讀到壞的已存資料：看不懂或範圍太長就不用", () => {
   const odd = sanitizeGathering({ ...good, dates: [...good.dates, "2027-02-30", good.dates[0]], windows: { [good.dates[0]]: [{ start: 99, end: 1 }] } });
   assert.deepEqual(odd.dates, good.dates);
   assert.deepEqual(odd.windows[good.dates[0]], []);
+  // 草稿：舊格式（沒有 seen）、不在日期裡的、看不懂的都丟掉
+  const d0 = good.dates[0];
+  assert.deepEqual(
+    sanitizeAnswers({ [d0]: { mode: "all" }, "2030-01-01": { mode: "none", seen: [1] }, x: 1 }, good.dates),
+    {}
+  );
+  assert.deepEqual(sanitizeAnswers({ [d0]: { mode: "none", seen: [38, "39", -1] } }, good.dates), { [d0]: { mode: "none", seen: [38, 39] } });
 });
 
 test("範例資料算得出建議", () => {

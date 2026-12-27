@@ -31,7 +31,14 @@ import {
   type MeetupEvent,
 } from "./ics.ts";
 import {
+  answerAll,
+  answerNone,
   applyToAll,
+  changedDays,
+  dayState,
+  normalizeAnswer,
+  sanitizeAnswers,
+  startPartial,
   cycleAvail,
   dayCounts,
   endLabel,
@@ -55,7 +62,7 @@ import {
 } from "./flow.ts";
 import { ACTING, demoGathering } from "./demo.ts";
 
-const KEY = "meetup-demo-v5";
+const KEY = "meetup-demo-v6";
 /** 月曆從星期幾開始：0 是週一，6 是週日（跟 dates.ts 的 weekday 一樣）。 */
 const WEEK_START = 0;
 /** 月曆最多可以往後翻幾個月。 */
@@ -78,6 +85,8 @@ interface Ui {
   /** 「部分可以」裡選的那一段：key 是 日期|第幾段。 */
   partial: Record<string, Range>;
   justSubmitted: boolean;
+  /** 換步驟後把畫面捲到步驟列、焦點放到標題。 */
+  focusStep: boolean;
 }
 
 function taipeiToday(): DateStr {
@@ -90,28 +99,52 @@ function taipeiToday(): DateStr {
 }
 const today = taipeiToday();
 
-function load(): { ev: Gathering; as: PlayerKind; step: Step } {
+function load(): {
+  ev: Gathering;
+  as: PlayerKind;
+  step: Step;
+  drafts: Record<string, Answers>;
+  prefilled: Record<string, boolean>;
+} {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
-      const s = JSON.parse(raw) as {
-        ev?: unknown;
-        as?: unknown;
-        step?: unknown;
-      };
+      const s = JSON.parse(raw) as Record<string, unknown>;
       const ev = sanitizeGathering(s.ev);
       if (ev) {
         const as = s.as === "member" || s.as === "guest" ? s.as : "organizer";
         const step = [1, 2, 3, 4].includes(Number(s.step))
           ? (Number(s.step) as Step)
           : 1;
-        return { ev, as, step };
+        // 草稿也要檢查：只留還在名單上的人、看得懂的回答
+        const drafts: Record<string, Answers> = {};
+        const prefilled: Record<string, boolean> = {};
+        const rd =
+          typeof s.drafts === "object" && s.drafts
+            ? (s.drafts as Record<string, unknown>)
+            : {};
+        const rp =
+          typeof s.prefilled === "object" && s.prefilled
+            ? (s.prefilled as Record<string, unknown>)
+            : {};
+        for (const p of ev.players)
+          if (p.id in rd) {
+            drafts[p.id] = sanitizeAnswers(rd[p.id], ev.dates);
+            prefilled[p.id] = rp[p.id] === true;
+          }
+        return { ev, as, step, drafts, prefilled };
       }
     }
   } catch {
     // 讀不到或看不懂就用範例資料
   }
-  return { ev: demoGathering(today), as: "organizer", step: 1 };
+  return {
+    ev: demoGathering(today),
+    as: "organizer",
+    step: 1,
+    drafts: {},
+    prefilled: {},
+  };
 }
 
 const loaded = load();
@@ -122,15 +155,25 @@ const ui: Ui = {
   month: (ev.dates[0] ?? today).slice(0, 7),
   hint: "",
   all: { start: 38, end: 46 },
-  drafts: {},
-  prefilled: {},
+  drafts: loaded.drafts,
+  prefilled: loaded.prefilled,
   partial: {},
   justSubmitted: false,
+  focusStep: false,
 };
 
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ ev, as: ui.as, step: ui.step }));
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({
+        ev,
+        as: ui.as,
+        step: ui.step,
+        drafts: ui.drafts,
+        prefilled: ui.prefilled,
+      })
+    );
   } catch {
     // 瀏覽器不讓存就算了
   }
@@ -220,8 +263,11 @@ function roleBar(): string {
     ["member", "玩家・團員（" + nameOf(ACTING.member) + "）"],
     ["guest", "玩家・非團員（" + nameOf(ACTING.guest) + "）"],
   ];
+  const cur = roles.find(([r]) => r === ui.as)![1];
   return (
-    '<div class="mt-4 rounded border border-dashed border-border p-2 text-xs"><p>樣本用：切換身分看不同的畫面（沒有真的權限保護）</p><div class="mt-1 flex flex-wrap gap-1">' +
+    '<details class="mt-2 text-xs"><summary class="cursor-pointer">樣本用：切換身分（目前是' +
+    esc(cur) +
+    '）</summary><p class="mt-1">切換只是看不同的畫面，沒有真的權限保護。</p><div class="mt-1 flex flex-wrap gap-1">' +
     roles
       .map(
         ([r, l]) =>
@@ -229,7 +275,7 @@ function roleBar(): string {
           r +
           '" aria-pressed="' +
           (ui.as === r) +
-          '" class="rounded border px-2 py-1 ' +
+          '" class="min-h-9 rounded border px-2 py-1 ' +
           (ui.as === r
             ? "border-accent font-semibold text-accent"
             : "border-border") +
@@ -238,7 +284,7 @@ function roleBar(): string {
           "</button>"
       )
       .join("") +
-    "</div></div>"
+    "</div></details>"
   );
 }
 
@@ -253,7 +299,7 @@ const STEPS: [Step, string][] = [
 
 function stepper(): string {
   return (
-    '<ol class="mt-6 grid grid-cols-4 gap-1 text-sm" aria-label="步驟">' +
+    '<ol id="steps" class="mt-3 grid grid-cols-4 gap-1 text-sm" aria-label="步驟">' +
     STEPS.map(([n, l]) => {
       const on = ui.step === n;
       const off = n > 1 && ev.dates.length === 0;
@@ -406,7 +452,7 @@ function step1(): string {
   let h =
     '<h2 class="' +
     h2 +
-    '">1. 選日期</h2><p class="mt-1 text-sm">點想約的日期，可以選好幾天；再點一次取消。</p>' +
+    '" id="step-title" tabindex="-1">1. 選日期</h2><p class="mt-1 text-sm">點想約的日期，可以選好幾天；再點一次取消。</p>' +
     calendar();
   h +=
     '<p class="mt-4 text-sm font-semibold">已選 ' + ev.dates.length + " 天</p>";
@@ -479,7 +525,7 @@ function step2(): string {
   let h =
     '<h2 class="' +
     h2 +
-    '">2. 選時段</h2><p class="mt-1 text-sm">你選的時段就是候選時間，也算你自己可以，不用再填一次。</p>';
+    '" id="step-title" tabindex="-1">2. 選時段</h2><p class="mt-1 text-sm">你選的時段就是候選時間，也算你自己可以，不用再填一次。</p>';
   h +=
     '<div class="mt-3 grid gap-3 text-sm sm:grid-cols-2"><label class="grid gap-1">聚會名稱<input type="text" data-ev="title" value="' +
     esc(ev.title) +
@@ -545,7 +591,7 @@ function step3(): string {
   let h =
     '<h2 class="' +
     h2 +
-    '">3. 給連結</h2><p class="mt-1 text-sm">把連結傳給要來的人，他們打開就能填。</p>';
+    '" id="step-title" tabindex="-1">3. 給連結</h2><p class="mt-1 text-sm">把連結傳給要來的人，他們打開就能填。</p>';
   h +=
     '<div class="mt-3 flex gap-2"><input id="share-url" type="text" readonly value="' +
     esc(url) +
@@ -708,7 +754,7 @@ function step4(): string {
   let h =
     '<h2 class="' +
     h2 +
-    '">4. 看結果</h2><p class="mt-1 text-sm">每天幾個人可以：</p>' +
+    '" id="step-title" tabindex="-1">4. 看結果</h2><p class="mt-1 text-sm">每天幾個人可以：</p>' +
     summaryTable();
   h +=
     '<div class="mt-4 grid gap-3 text-sm sm:grid-cols-2"><label class="grid gap-1">至少幾人能到<input type="number" min="1" max="' +
@@ -943,10 +989,20 @@ function playerView(): string {
   for (const d of ev.dates) h += dayCard(d, draft[d]);
   h += "</div>";
   if (p.kind === "member") h += usualBox(p);
-  const left = unanswered(draft, ev.dates).length;
+  const left = unanswered(draft, ev).length;
+  const changed = changedDays(draft, ev).length;
   h +=
     '<div class="sticky bottom-0 z-10 -mx-4 mt-6 flex items-center gap-2 border-t border-border bg-background/95 px-4 py-2 backdrop-blur"><p class="flex-1 text-sm font-semibold" aria-live="polite">' +
-    esc(ui.hint || (left ? "還有 " + left + " 天沒填" : "都填好了")) +
+    esc(
+      ui.hint ||
+        [
+          left ? "還有 " + left + " 天沒填" : "",
+          changed ? changed + " 天時段有改，請再確認" : "",
+        ]
+          .filter(Boolean)
+          .join("；") ||
+        "都填好了"
+    ) +
     '</p><button type="button" data-act="submit" class="' +
     seg(true) +
     '">' +
@@ -1023,6 +1079,7 @@ function cellsToText(cells: number[]): string {
 function dayCard(d: DateStr, a: DayAnswer | undefined): string {
   const rs = normalizeRanges(ev.windows[d] ?? []);
   const mode = a?.mode;
+  const state = dayState(a, rs);
   const choice = (v: string, label: string) =>
     '<button type="button" data-act="answer" data-v="' +
     v +
@@ -1037,7 +1094,9 @@ function dayCard(d: DateStr, a: DayAnswer | undefined): string {
     "</button>";
   let h =
     '<div role="group" class="rounded border-2 ' +
-    (mode ? "border-border" : "border-dashed border-foreground/40") +
+    (state.kind !== "unset"
+      ? "border-border"
+      : "border-dashed border-foreground/40") +
     ' p-3" aria-label="' +
     shortDate(d) +
     '"><p class="font-semibold">' +
@@ -1045,7 +1104,12 @@ function dayCard(d: DateStr, a: DayAnswer | undefined): string {
     ' <span class="text-sm font-normal">' +
     rs.map(rangeLabel).join("、") +
     "</span>" +
-    (mode ? "" : ' <span class="text-xs font-normal">（還沒填）</span>') +
+    (state.kind !== "unset"
+      ? ""
+      : ' <span class="text-xs font-normal">（還沒填）</span>') +
+    (state.changed
+      ? '<span class="mt-1 block text-sm font-semibold text-accent">主揪改過這天的時段，請再確認（新加的時段算還沒填）。</span>'
+      : "") +
     '</p><div class="mt-2 grid grid-cols-3 gap-1" role="group" aria-label="' +
     shortDate(d) +
     ' 能不能來">' +
@@ -1170,6 +1234,15 @@ function render() {
   } else h += playerView();
   root.innerHTML = h;
   refreshPick();
+  if (ui.focusStep) {
+    ui.focusStep = false;
+    root.querySelector("#steps")?.scrollIntoView({ block: "start" });
+    root
+      .querySelector<HTMLElement>("#step-title")
+      ?.focus({ preventScroll: true });
+    save();
+    return;
+  }
   if (key)
     for (const el of root.querySelectorAll<HTMLElement>(FOCUSABLE))
       if (focusKey(el) === key) {
@@ -1231,6 +1304,7 @@ root.addEventListener("click", e => {
       break;
     case "step":
       ui.step = Number(v) as Step;
+      ui.focusStep = true;
       for (const day of ev.dates)
         setRanges(day, normalizeRanges(ev.windows[day] ?? []));
       break;
@@ -1281,27 +1355,16 @@ root.addEventListener("click", e => {
       break;
     case "all-yes": {
       const draft = ui.drafts[meId()];
-      for (const day of ev.dates) draft[day] = { mode: "all" };
+      for (const day of ev.dates) draft[day] = answerAll(ev.windows[day] ?? []);
       ui.hint = "全部填成整段可以了，可以送出。";
       break;
     }
     case "answer": {
       const draft = ui.drafts[meId()];
       const cur = draft[d];
-      if (v === "partial") {
-        if (cur?.mode !== "partial") {
-          const rs = ev.windows[d] ?? [];
-          const fill: Avail | undefined =
-            cur?.mode === "all"
-              ? "yes"
-              : cur?.mode === "none"
-                ? "no"
-                : undefined;
-          const cells: Record<number, Avail> = {};
-          if (fill) for (const s of rangeCells(rs)) cells[s] = fill;
-          draft[d] = { mode: "partial", cells };
-        }
-      } else draft[d] = { mode: v as "all" | "none" };
+      const rs = ev.windows[d] ?? [];
+      if (v === "partial") draft[d] = startPartial(cur, rs);
+      else draft[d] = v === "all" ? answerAll(rs) : answerNone(rs);
       break;
     }
     case "partial-range": {
@@ -1339,10 +1402,14 @@ root.addEventListener("click", e => {
     }
     case "submit": {
       const p = me();
-      p.answers = clone(ui.drafts[p.id]);
+      const answers: Answers = {};
+      for (const [day, a] of Object.entries(ui.drafts[p.id]))
+        answers[day] = normalizeAnswer(a, ev.windows[day] ?? []);
+      ui.drafts[p.id] = clone(answers);
+      p.answers = answers;
       p.submitted = true;
       ui.prefilled[p.id] = false;
-      const left = unanswered(p.answers, ev.dates).length;
+      const left = unanswered(p.answers, ev).length;
       ui.hint = left
         ? "已送出（" + left + " 天算還沒填），之後可以回來改。"
         : "已送出，之後可以回來改。";
@@ -1473,6 +1540,9 @@ root.addEventListener("keydown", e => {
   if (!(e.key in delta)) return;
   e.preventDefault();
   const target = fromDays(toDays(el.dataset.v!) + delta[e.key]);
+  // 跟換月按鈕一樣的界線：不能到今天以前，也不能超過往後 12 個月
+  const maxMonth = shiftMonth(today.slice(0, 7), MAX_MONTHS_AHEAD);
+  if (target < today || target.slice(0, 7) > maxMonth) return;
   if (target.slice(0, 7) !== ui.month) {
     ui.month = target.slice(0, 7);
     render();
@@ -1495,7 +1565,8 @@ document.getElementById("meetup-reset")?.addEventListener("click", () => {
 });
 
 // 網址參數（截圖、看各種狀態用）：?as=organizer|member|guest、?step=1–4、?month=YYYY-MM、
-// ?pick=1 直接選第一個建議、?draft=sample 玩家先填好一部分、?submitted=1 玩家已送出
+// ?pick=1 直接選第一個建議、?draft=sample 玩家先填好一部分、?submitted=1 玩家已送出、
+// ?changed=1 玩家送出後主揪把第一天的時段拉長
 const params = new URLSearchParams(location.search);
 const pa = params.get("as");
 if (pa === "organizer" || pa === "member" || pa === "guest") ui.as = pa;
@@ -1512,19 +1583,32 @@ if (
   ensureDraft(p);
   const [d0, d1] = ev.dates;
   const r1 = normalizeRanges(ev.windows[d1] ?? []);
+  const part = startPartial(undefined, r1);
+  if (part.mode === "partial" && r1[0])
+    for (let s = r1[0].start; s < r1[0].start + 4; s++) part.cells[s] = "yes";
   ui.drafts[p.id] = {
     ...ui.drafts[p.id],
-    [d0]: { mode: "all" },
-    [d1]: partialWithRange(r1, r1[0]?.start ?? 0, (r1[0]?.start ?? 0) + 4),
+    [d0]: answerAll(ev.windows[d0] ?? []),
+    [d1]: part,
   };
 }
 if (params.get("submitted") === "1" && ui.as !== "organizer") {
   const p = me();
   ensureDraft(p);
-  for (const d of ev.dates) ui.drafts[p.id][d] ??= { mode: "all" };
+  for (const d of ev.dates)
+    ui.drafts[p.id][d] ??= answerAll(ev.windows[d] ?? []);
   p.answers = clone(ui.drafts[p.id]);
   p.submitted = true;
   ui.justSubmitted = true;
+}
+if (params.get("changed") === "1" && ev.dates[0]) {
+  const d = ev.dates[0];
+  const rs = ev.windows[d] ?? [];
+  if (rs[0])
+    ev.windows[d] = [
+      { start: Math.max(0, rs[0].start - 4), end: rs[0].end },
+      ...rs.slice(1),
+    ];
 }
 render();
 if (params.get("pick") === "1" && !ev.pick && lastResults[0]) {
