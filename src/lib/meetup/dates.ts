@@ -107,3 +107,8 @@ export function rangeProblem(
     return "日期範圍最多 " + max + " 天，現在是 " + n + " 天，請縮短。";
   return null;
 }
+
+/** 畫面用的日期清單：範圍有問題（rangeProblem）就回傳空的，不會產生幾十萬天。 */
+export function safeDatesBetween(from: string, to: string): DateStr[] {
+  return rangeProblem(from, to) ? [] : datesBetween(from, to);
+}

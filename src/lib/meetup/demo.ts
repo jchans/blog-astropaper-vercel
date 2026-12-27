@@ -22,8 +22,8 @@ export interface Pick {
   uid: string;
   /** 改期一次加一。 */
   sequence: number;
-  /** 建議是一段範圍時，最晚可以幾點開始。 */
-  suggestedTo?: string;
+  /** 選的建議是一段範圍時記下來（日期、最早和最晚的開始時間），顯示說明用。 */
+  suggested?: { date: DateStr; from: string; to: string };
 }
 
 export interface Meetup {
@@ -189,4 +189,49 @@ export function oneoffDemo(today: DateStr): Meetup {
     candidates,
     pick: null,
   };
+}
+
+/** 「復原上一步」只記填時間的資料：那個人的每週和例外；一次性聚會再加候選格子和它決定的日期範圍。 */
+export interface FillSnapshot {
+  personId: string;
+  weekly: string;
+  overrides: string;
+  candidates?: string;
+  from?: DateStr;
+  to?: DateStr;
+}
+
+export function fillSnapshot(m: Meetup, personId: string): FillSnapshot {
+  const p = m.people.find(x => x.id === personId);
+  const s: FillSnapshot = {
+    personId,
+    weekly: JSON.stringify(p?.weekly ?? {}),
+    overrides: JSON.stringify(p?.overrides ?? {}),
+  };
+  if (m.scenario === "oneoff") {
+    s.candidates = JSON.stringify(m.candidates ?? {});
+    s.from = m.from;
+    s.to = m.to;
+  }
+  return s;
+}
+
+/** 把填時間的資料還原，條件、選定時間、成員名單都不動。回傳新的 Meetup，不改原本的。 */
+export function restoreFill(m: Meetup, s: FillSnapshot): Meetup {
+  const people = m.people.map(p =>
+    p.id === s.personId
+      ? {
+          ...p,
+          weekly: JSON.parse(s.weekly),
+          overrides: JSON.parse(s.overrides),
+        }
+      : p
+  );
+  const next: Meetup = { ...m, people };
+  if (m.scenario === "oneoff" && s.candidates !== undefined) {
+    next.candidates = JSON.parse(s.candidates);
+    if (s.from) next.from = s.from;
+    if (s.to) next.to = s.to;
+  }
+  return next;
 }

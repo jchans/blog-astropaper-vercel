@@ -8,6 +8,7 @@ import {
   fromDays,
   isDate,
   rangeProblem,
+  safeDatesBetween,
   weekday,
 } from "../src/lib/meetup/dates.ts";
 import {
@@ -33,6 +34,12 @@ import {
   withDate,
   withEnd,
 } from "../src/lib/meetup/ics.ts";
+import {
+  fillSnapshot,
+  groupDemo,
+  oneoffDemo,
+  restoreFill,
+} from "../src/lib/meetup/demo.ts";
 
 const s = t => (t === "24:00" ? SLOTS_PER_DAY : slotOf(t));
 /** 做一個人。weekly: [[星期, "19:00", "23:00", 值]]；days: [[日期, "19:00", "23:00", 值]] */
@@ -309,4 +316,44 @@ test("UID 固定格式、不含聚會時間", () => {
   assert.match(u, /^meetup-[0-9a-z]+-[0-9a-z]{6}@blog-astropaper-vercel\.vercel\.app$/);
   assert.equal(u, makeUid(Date.UTC(2026, 11, 28), 0.5));
   assert.notEqual(u, makeUid(Date.UTC(2026, 11, 28), 0.25));
+});
+
+test("畫面用的日期清單：範圍有問題就是空的", () => {
+  assert.equal(safeDatesBetween("0002-01-01", "2027-01-01").length, 0);
+  assert.equal(safeDatesBetween("2027-01-10", "2027-01-01").length, 0);
+  assert.equal(safeDatesBetween("2027-01-01", "2027-03-31").length, 90);
+});
+
+test("復原只還原填時間的資料，條件、選定、成員不動", () => {
+  const m = groupDemo("2026-12-28");
+  const snap = fillSnapshot(m, "bear");
+  const bear = m.people.find(p => p.id === "bear");
+  bear.weekly["5-30"] = "no";
+  bear.overrides["2027-01-05"] = { 40: "yes" };
+  m.people.find(p => p.id === "cat").weekly["0-40"] = "yes"; // 別人的不受影響
+  m.minPeople = 2;
+  m.removed.push("fox");
+  m.pick = { date: "2027-01-02", start: "15:00", end: "19:00", title: "x", uid: "u", sequence: 0 };
+  const r = restoreFill(m, snap);
+  const rb = r.people.find(p => p.id === "bear");
+  assert.equal(rb.weekly["5-30"], "yes");
+  assert.equal(rb.overrides["2027-01-05"], undefined);
+  assert.equal(r.people.find(p => p.id === "cat").weekly["0-40"], "yes");
+  assert.deepEqual([r.minPeople, r.removed, r.pick?.uid], [2, ["fox"], "u"]);
+});
+
+test("一次性聚會的復原也還原候選格子和日期範圍，固定的團不動範圍", () => {
+  const m = oneoffDemo("2026-12-28");
+  const snap = fillSnapshot(m, "cucumber");
+  const before = [m.from, m.to, JSON.stringify(m.candidates)];
+  m.candidates["2027-02-01"] = [20, 21];
+  m.to = "2027-02-01";
+  m.required = [];
+  const r = restoreFill(m, snap);
+  assert.deepEqual([r.from, r.to, JSON.stringify(r.candidates)], before);
+  assert.deepEqual(r.required, []);
+  const g = groupDemo("2026-12-28");
+  const gs = fillSnapshot(g, "rabbit");
+  g.to = "2027-01-20";
+  assert.equal(restoreFill(g, gs).to, "2027-01-20");
 });

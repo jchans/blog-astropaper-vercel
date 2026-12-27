@@ -2,7 +2,7 @@
 import {
   WEEKDAY_NAMES,
   addDays,
-  datesBetween,
+  safeDatesBetween,
   rangeProblem,
   shortDate,
   type DateStr,
@@ -32,9 +32,12 @@ import {
 } from "./ics.ts";
 import {
   ACTING,
+  fillSnapshot,
+  restoreFill,
+  type FillSnapshot,
+  type Meetup,
   groupDemo,
   oneoffDemo,
-  type Meetup,
   type Role,
   type Scenario,
 } from "./demo.ts";
@@ -141,9 +144,9 @@ const ui: Ui = {
 };
 
 /** 復原上一步：只記一步。 */
-let undo: { scenario: Scenario; snapshot: string } | null = null;
+let undo: { scenario: Scenario; snapshot: FillSnapshot } | null = null;
 function remember() {
-  undo = { scenario: ui.scenario, snapshot: JSON.stringify(m()) };
+  undo = { scenario: ui.scenario, snapshot: fillSnapshot(m(), meId()) };
 }
 
 // 網址參數：截圖和分享畫面用，例如 ?s=oneoff&as=guest&pick=1
@@ -216,7 +219,7 @@ function dayChoices(): { v: string; label: string }[] {
       .map(d => ({ v: d, label: shortDate(d) }));
   const from = ui.tab === "candidates" ? addDays(taipeiToday(), 1) : mt.from;
   const to = ui.tab === "candidates" ? addDays(from, 20) : mt.to;
-  return datesBetween(from, to).map(d => ({ v: d, label: shortDate(d) }));
+  return safeDatesBetween(from, to).map(d => ({ v: d, label: shortDate(d) }));
 }
 
 function allowedBrushes(): { v: Brush; label: string }[] {
@@ -451,11 +454,21 @@ function fillSection(): string {
   h += '<p class="mt-3 text-sm leading-relaxed">' + tabHelp() + "</p>";
 
   const days = dayChoices();
-  if (!days.length)
+  if (!days.length) {
+    const problem =
+      ui.tab === "dates" && ui.scenario === "group"
+        ? rangeProblem(m().from, m().to)
+        : null;
+    const msg = problem
+      ? "這次聚會的日期範圍有問題，主揪要先改好：" + problem
+      : "主揪還沒挑候選時間。";
     return (
       h +
-      '<p class="mt-3 rounded border border-dashed p-3 text-sm">主揪還沒挑候選時間。</p>'
+      '<p class="mt-3 rounded border border-dashed p-3 text-sm">' +
+      esc(msg) +
+      "</p>"
     );
+  }
   h +=
     '<div class="mt-3 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap" role="group" aria-label="選一天">' +
     days
@@ -1008,12 +1021,13 @@ function pickText(): string {
     (t?.overnight ? "隔天 " : "") +
     p.end +
     "</p>";
-  if (p.suggestedTo && ui.as === "organizer")
+  // 改了日期就不再是那個建議，不顯示
+  if (p.suggested && p.suggested.date === p.date && ui.as === "organizer")
     h +=
       '<p class="mt-1 text-sm">建議是 ' +
-      slotTime(slotOf(p.start)) +
+      p.suggested.from +
       " 到 " +
-      p.suggestedTo +
+      p.suggested.to +
       " 之間開始都可以，先帶入最早的，可以再改。</p>";
   if (t?.overnight)
     h +=
@@ -1055,10 +1069,13 @@ function choose(o: Option) {
   const mt = m();
   const start = slotTime(o.startFrom);
   const end = slotTime(o.startFrom + o.length);
-  const suggestedTo = o.startTo > o.startFrom ? slotTime(o.startTo) : undefined;
+  const suggested =
+    o.startTo > o.startFrom
+      ? { date: o.date, from: start, to: slotTime(o.startTo) }
+      : undefined;
   if (mt.pick) {
     const next = withEnd(moveStart(withDate(mt.pick, o.date), start), end);
-    mt.pick = { ...next, suggestedTo };
+    mt.pick = { ...next, suggested };
   } else {
     mt.pick = {
       date: o.date,
@@ -1067,7 +1084,7 @@ function choose(o: Option) {
       title: mt.title,
       uid: makeUid(Date.now(), Math.random()),
       sequence: 0,
-      suggestedTo,
+      suggested,
     };
   }
 }
@@ -1177,7 +1194,7 @@ root.addEventListener("click", e => {
         break;
       case "undo":
         if (undo && undo.scenario === ui.scenario) {
-          data[ui.scenario] = JSON.parse(undo.snapshot) as Meetup;
+          data[ui.scenario] = restoreFill(m(), undo.snapshot);
           undo = null;
           ui.anchor = null;
           ui.hint = "已經復原上一步。";
