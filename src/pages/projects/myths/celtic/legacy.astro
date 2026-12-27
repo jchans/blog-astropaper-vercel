@@ -1,0 +1,121 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { celtic } from "@/data/guides/myths/celtic";
+import { S } from "@/data/guides/myths/celtic/sources";
+
+const sec = {
+  samhain: [S.wSamhain, S.wHalloween],
+  revival: [S.dwbGuest, S.gregory],
+  iolo: [S.dwbIolo, S.eisteddfod, S.ioloProject, S.wIolo],
+  tree: [S.wWhiteGoddess, S.wOgham],
+  druid: [S.yale, S.caesar6],
+};
+---
+
+<GuideLayout guide={celtic} page="legacy" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    今天很多被叫做「凱爾特」的東西，是 18
+    世紀以後才出現的。這頁把有根據的、有爭議的、和現代發明的分開來說。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="samhain"
+      title="薩溫節和萬聖節"
+      summary="有關係，但流行的說法證據薄弱"
+      open
+      sources={sec.samhain}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          <strong>比較確定的：</strong
+          >萬聖節（Halloween）的名字來自蘇格蘭低地對「All Hallows'
+          Eve」（諸聖節前夕）的說法，是基督教的節日。11
+          月初在愛爾蘭確實是重要的節期，叫薩溫節（Samhain）。維基百科引 Hutton
+          的話說，11 月初「似乎無疑」是一個重要的異教節日。
+        </li>
+        <li>
+          <strong>有爭議的：</strong
+          >常聽到的「薩溫節是凱爾特人的新年」「它是亡者的節日，後來被基督教改成諸聖節」，維基百科引歷史學家
+          Ronald Hutton 的研究說，這些主要是 19 世紀學者（John Rhys、James
+          Frazer）推論出來的，中世紀的紀錄沒有證據顯示 11 月 1
+          日是全凱爾特的大節日。
+        </li>
+        <li>
+          萬聖節是不是直接從薩溫節演變來的，學者的看法不同：有人認為諸聖節是把薩溫節基督教化，也有人認為萬聖節是獨立起源的基督教節日。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="revival"
+      title="19 世紀的翻譯和改寫"
+      summary="讓這些故事被更多人讀到"
+      sources={sec.revival}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          Charlotte Guest 1838–1849
+          年出版的《馬比諾吉昂》英譯，讓威爾斯的故事第一次被英語讀者大量讀到。威爾斯人物辭典說，這些故事從此「有了自己的生命」。
+        </li>
+        <li>
+          愛爾蘭這邊，Lady Gregory 1904 年出版《Gods and Fighting
+          Men》，用英文把達南神族和芬恩的故事重新寫成連貫的故事。這類改寫很好讀，但會把不同時代、不同版本的故事接在一起，不等於中世紀的原文。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="iolo"
+      title="Iolo Morganwg 和詩人大會"
+      summary="18 世紀的發明"
+      sources={sec.iolo}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          Iolo Morganwg（本名 Edward
+          Williams，1747–1826）是威爾斯的詩人和古物學者。威爾斯人物辭典說，他在出版的古代詩歌集裡夾了很多自己的偽作（或「發明」）。
+        </li>
+        <li>
+          他創立了吟遊詩人大會（Gorsedd）。威爾斯國家藝文節的官網說，Gorsedd
+          不是在威爾斯、而是 1792 年 6 月在倫敦的 Primrose Hill 創立的，1819
+          年才第一次跟藝文節連在一起。威爾斯大學的研究計畫直接稱它是 Iolo
+          的「發明」。今天的藝文節仍然有 Gorsedd 的儀式。
+        </li>
+        <li>
+          維基百科說，他的偽作發展出一套神祕哲學，自稱是古代德魯伊的直接傳承，對現代的德魯伊信仰影響很大。20
+          世紀的學者 G. J. Williams 證實，他歸在中世紀詩人 Dafydd ap Gwilym
+          名下的詩是偽作。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="tree"
+      title="「凱爾特樹曆」和樹木星座"
+      summary="20 世紀的創作"
+      sources={sec.tree}
+    >
+      <p>
+        坊間流傳的「凱爾特樹木星座」，來源是詩人 Robert Graves 1948 年的書《The
+        White Goddess》。維基百科說 Graves
+        的「樹曆」跟任何歷史上的凱爾特曆法都沒有關係；新時代和新異教對歐甘字母（愛爾蘭的古文字）的樹木解讀，也大多來自
+        Graves 已經被否定的理論。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="druid"
+      title="現代德魯伊"
+      summary="古代的德魯伊幾乎沒有留下可靠的資料"
+      sources={sec.druid}
+    >
+      <p>
+        凱撒說德魯伊不把教義寫下來。歷史學家 Ronald Hutton 的書《Blood and
+        Mistletoe》，耶魯大學出版社的簡介說：古代不列顛的德魯伊在西元 1
+        世紀被羅馬人鎮壓，幾乎沒有留下可靠的證據，所以後來每一代英國人都可以自由地重新想像、重新詮釋、重新發明德魯伊。今天的德魯伊團體和其他新異教，是近代的宗教運動，不是古代傳統一路傳下來的。
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>

@@ -1,0 +1,108 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { celtic } from "@/data/guides/myths/celtic";
+import { S, zw } from "@/data/guides/myths/celtic/sources";
+
+/** [原文, 這裡的寫法, 中文維基條目（沒有就是空字串）] */
+const ireland: [string, string, string][] = [
+  ["Tuatha Dé Danann", "達南神族", "達南神族"],
+  ["Fomoire", "弗摩爾人", "弗摩爾"],
+  ["Balor", "Balor（巴羅爾）", "巴羅爾"],
+  ["Lugh", "Lugh（魯格）", "魯格"],
+  ["Nuada", "Nuada（努亞達）", "努亞達"],
+  ["the Dagda", "達格達（暫譯）", ""],
+  ["Morrígan", "摩莉甘", "摩莉甘"],
+  ["Brigid", "布麗姬", "布麗姬"],
+  ["Manannán mac Lir", "瑪納南", "瑪納南"],
+  ["Cú Chulainn", "庫胡林", "庫胡林"],
+  ["Fionn mac Cumhaill", "芬恩（暫譯）", ""],
+  ["Oisín", "歐辛", "歐辛"],
+  ["Tír na nÓg", "青春之地", "青春之地 (愛爾蘭神話)"],
+  ["Deirdre", "迪爾德麗（暫譯）", ""],
+  ["Oidheadh Chloinne Lir", "李爾的孩子", "李爾的孩子們"],
+  ["Lebor Gabála Érenn", "《入侵之書》（暫譯）", ""],
+  ["Táin Bó Cúailnge", "《奪牛長征記》（暫譯）", ""],
+  ["Acallam na Senórach", "《耆老對話錄》（暫譯）", ""],
+  ["Samhain", "薩溫節", "夏末節"],
+];
+const wales: [string, string, string][] = [
+  ["Mabinogion", "《馬比諾吉昂》", "馬比諾吉昂"],
+  ["Pedair Cainc y Mabinogi", "四個分支", ""],
+  ["Annwn", "Annwn（異界）", ""],
+  ["Bendigeidfran", "Bendigeidfran（Bran）", ""],
+  ["Branwen", "Branwen", "林瑞之女布蘭雯（故事的條目）"],
+  ["Arianrhod", "Arianrhod（阿麗安蘿德）", "阿麗安蘿德"],
+  ["Taliesin", "Taliesin（塔利埃辛）", "塔利埃辛"],
+  ["Llyfr Taliesin", "《塔利埃辛之書》", "塔利埃辛之書"],
+  ["Trioedd Ynys Prydein", "威爾斯三題詩", ""],
+  ["Iolo Morganwg", "Iolo Morganwg", "伊奧洛·摩根"],
+];
+const cont: [string, string, string][] = [
+  ["Commentarii de Bello Gallico", "《高盧戰記》", "高盧戰記"],
+  ["Cernunnos", "Cernunnos（科爾努諾斯）", "科爾努諾斯"],
+  ["Epona", "Epona（艾波娜）", "艾波娜"],
+  ["Taranis", "Taranis（塔拉尼斯）", "塔拉尼斯"],
+  ["Teutates", "Teutates（泰烏塔特斯）", "泰烏塔特斯"],
+  ["Druid", "德魯伊", "德魯伊 (信仰)"],
+];
+const all = [...ireland, ...wales, ...cont];
+const src = [
+  ...all
+    .filter(r => r[2])
+    .map(r =>
+      zw(
+        r[2] === "歐辛"
+          ? "莪相"
+          : r[2].replace(/（.*）/, "").replace(/ /g, "_"),
+        r[2] === "歐辛" ? "歐辛" : undefined
+      )
+    ),
+  S.wIrish,
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={celtic} page="names" sources={src}>
+  <p class="mt-6 leading-relaxed">
+    凱爾特神話的中文譯名還沒有統一，很多人物在中文維基百科沒有條目，同一個故事在不同條目裡也有好幾種譯法（例如《奪牛長征記》在別的條目裡也寫作「庫利牛爭奪記」「太牛長征記」）。這個網站的做法：
+  </p>
+  <ul class="mt-2 list-disc pl-5 leading-relaxed">
+    <li>中文維基百科有條目的，照它的寫法。</li>
+    <li>沒有條目的，用這裡的暫譯，第一次出現時附原文。</li>
+    <li>威爾斯的人名很少有中文寫法，大多直接寫原文。</li>
+    <li>中文維基的「達格達」是拉脫維亞的城鎮，不是這位神。</li>
+  </ul>
+
+  {
+    [
+      ["愛爾蘭", ireland],
+      ["威爾斯", wales],
+      ["歐陸", cont],
+    ].map(([title, rows]) => (
+      <>
+        <h2 class="mt-8 text-xl font-semibold">{title as string}</h2>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr>
+                <th class={th}>原文</th>
+                <th class={th}>這裡的寫法</th>
+                <th class={th}>中文維基條目</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(rows as [string, string, string][]).map(([a, b, c]) => (
+                <tr>
+                  <th class={td + " font-semibold"}>{a}</th>
+                  <td class={td}>{b}</td>
+                  <td class={td}>{c || "沒有"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))
+  }
+</GuideLayout>

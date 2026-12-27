@@ -1,0 +1,88 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { celtic } from "@/data/guides/myths/celtic";
+import { pageHref } from "@/data/guides/types";
+import { photos } from "@/data/guides/myths/celtic/images";
+import { S } from "@/data/guides/myths/celtic/sources";
+
+const sources = [
+  S.wCelticLang,
+  S.caesar1,
+  S.caesar6,
+  S.lnh,
+  S.wLeinster,
+  S.wIrish,
+  S.wLge,
+  S.natmus,
+];
+const facts: [string, string][] = [
+  [
+    "「凱爾特」是語言的分類",
+    "凱爾特語是印歐語系的一支，愛爾蘭語、威爾斯語、布列塔尼語都屬於它。1707 年 Edward Lhuyd 第一個用「Celtic」稱呼這一群語言。",
+  ],
+  [
+    "沒有一套統一的神話",
+    "講凱爾特語的人散在歐洲各地，從來不是一個國家。留下的資料分成愛爾蘭、威爾斯、歐陸三塊，年代前後相差一千多年，彼此很難接起來。",
+  ],
+  [
+    "寫下來的是基督徒",
+    "愛爾蘭和威爾斯的故事都是基督教傳入幾百年後，在 11–14 世紀的抄本裡才看得到，抄寫者多半是修士。哪些是古老的信仰、哪些是後來的加工，學者還在爭論。",
+  ],
+  [
+    "歐陸是外人寫的",
+    "高盧人沒有留下講自己神話的文字。我們知道的多半來自羅馬人凱撒、盧坎的記載，再加上銘文和出土文物。",
+  ],
+];
+const card =
+  "block rounded-xl border border-border p-4 hover:border-accent hover:text-accent";
+---
+
+<GuideLayout guide={celtic} page="" sources={sources}>
+  <div class="mt-6 grid gap-6 md:grid-cols-[1fr_16rem] md:items-start">
+    <div class="leading-relaxed">
+      <p>
+        「凱爾特神話」通常指愛爾蘭和威爾斯中世紀抄本裡的故事：會法術的達南神族、少年英雄庫胡林、吃了智慧鮭魚的芬恩、威爾斯《馬比諾吉昂》裡用花造出來的女子。有時也包括羅馬時代高盧（今天的法國一帶）的神。
+      </p>
+      <p class="mt-2">
+        但這些材料來自不同的地方和時代，並不是同一套神話。凱撒在《高盧戰記》開頭說，高盧人「用他們自己的語言稱為凱爾特人」；今天說的「凱爾特」，主要是語言學上的分類。這裡把愛爾蘭、威爾斯、歐陸分開介紹，各自說明資料是誰、在什麼時候寫下來的。
+      </p>
+      <p class="mt-2">
+        跟其他神話比，最大的差別是<strong>沒有完整的創世故事留下來</strong
+        >。愛爾蘭的《入侵之書》從挪亞的後代來到愛爾蘭講起，是中世紀學者把本地傳說接上聖經寫成的「歷史」。
+      </p>
+    </div>
+    <Photo photo={photos.gundestrup} base="/projects/myths/celtic/img/" eager />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">先知道這幾件事</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      facts.map(([k, v]) => (
+        <li class="rounded-xl border border-border p-4">
+          <p class="font-semibold text-accent">{k}</p>
+          <p class="mt-1 text-sm leading-relaxed">{v}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="mt-8 text-xl font-semibold">各頁</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      celtic.pages
+        .filter(p => p.slug)
+        .map(p => (
+          <li>
+            <a class={card} href={pageHref(celtic, p.slug)}>
+              <span class="font-semibold">{p.title}</span>
+              <span class="mt-0.5 block text-sm opacity-90">{p.summary}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+  <p class="mt-6 text-sm leading-relaxed opacity-90">
+    名字附愛爾蘭語或威爾斯語原文。中文維基百科有條目的用它的寫法，沒有的是這裡的暫譯，對照見「譯名」。有些地方只找到英文維基百科當出處，文中會寫「維基百科說」。
+  </p>
+</GuideLayout>

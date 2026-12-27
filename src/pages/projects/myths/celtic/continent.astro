@@ -1,0 +1,146 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/myths/celtic/images";
+import { celtic } from "@/data/guides/myths/celtic";
+import { S } from "@/data/guides/myths/celtic/sources";
+
+const sec = {
+  caesar: [S.caesar1, S.caesar6, S.wLugus],
+  lucan: [S.lucan],
+  inscriptions: [S.wPillar, S.wLugus, S.wEpona],
+  gundestrup: [S.natmus, S.wGundestrup],
+};
+---
+
+<GuideLayout
+  guide={celtic}
+  page="continent"
+  sources={Object.values(sec).flat()}
+>
+  <p class="mt-6 leading-relaxed">
+    羅馬時代的高盧（大約是今天的法國、比利時一帶）和其他歐陸地區，講凱爾特語的人沒有留下講自己神話的文字。能看到的有三種：羅馬作家的記載、刻在石頭上的神名，和出土的文物。前兩種都是外人或羅馬化之後的眼光，而且只有神名、沒有故事。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="caesar"
+      title="凱撒《高盧戰記》"
+      summary="征服者寫的，用羅馬神名來稱呼"
+      open
+      sources={sec.caesar}
+    >
+      <p>
+        凱撒在西元前 1
+        世紀征服高盧，第六卷有一段介紹高盧人的宗教。他是敵人和征服者，寫的時候也有政治目的，不能當成中立的紀錄。
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「They worship as their divinity, Mercury in particular」<br /><span
+          class="text-sm">他們最崇拜的神是墨丘利（Mercury）。（6.17）</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「Next to him they worship Apollo, and Mars, and Jupiter, and Minerva」<br
+        /><span class="text-sm">其次是阿波羅、馬爾斯、朱比特和密涅瓦。</span>
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「Nor do they regard it lawful to commit these to writing」<br /><span
+          class="text-sm"
+          >他們（德魯伊）認為把這些詩句寫下來是不合法的。（6.14）</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「that souls do not become extinct, but pass after death from one body
+        to another」<br /><span class="text-sm"
+          >靈魂不會消滅，死後會從一個身體轉到另一個身體。</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「All the Gauls assert that they are descended from the god Dis」<br
+        /><span class="text-sm"
+          >高盧人都說自己是冥神狄斯（Dis）的後代。（6.18）</span
+        >
+      </p>
+      <ul class="mt-2 list-disc pl-5 text-sm">
+        <li>
+          凱撒用的全是羅馬神的名字，沒有寫高盧人自己怎麼稱呼。這些是他認為「相當於」的神，不是高盧的神名。
+        </li>
+        <li>
+          有人推測他說的墨丘利就是 Lugus（跟愛爾蘭的 Lugh
+          對應），但維基百科說這個推論有人反對，沒有成為共識。
+        </li>
+        <li>凱撒還說德魯伊的制度據說是從不列顛傳來的。</li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="lucan"
+      title="盧坎《內戰記》"
+      summary="三個神名和德魯伊"
+      sources={sec.lucan}
+    >
+      <p>
+        西元 1
+        世紀的羅馬詩人盧坎在詩裡提到三個高盧神：Teutates、Esus、Taranis，說要用人血來安撫他們。這是詩，而且是羅馬人寫「野蠻人」的筆調。
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「Savage Teutates, Hesus' horrid shrines, / And Taranis' altars cruel」<br
+        /><span class="text-sm"
+          >殘暴的 Teutates、Hesus 可怕的神殿、Taranis 殘酷的祭壇。（卷一，Ridley
+          譯）</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「the shades of men / Seek not the dismal homes of Erebus」<br /><span
+          class="text-sm"
+          >人的亡魂不會去陰暗的冥府。（盧坎轉述德魯伊的教義）</span
+        >
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="inscriptions"
+      title="銘文"
+      summary="只有名字，沒有故事"
+      sources={sec.inscriptions}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          <strong>船夫之柱</strong>：1710 年在巴黎聖母院下方挖到的石柱，刻著
+          Cernunnos、Esus、Tarvos
+          Trigaranus（有三隻鶴的公牛）等神名，旁邊也有朱比特等羅馬神。現在在巴黎的克呂尼博物館。
+        </li>
+        <li>
+          <strong>Lugus</strong>：維基百科說，只有西班牙 Peñalba de Villastar
+          的一處銘文被普遍認為是單數的 Lugus，其他多是複數的
+          Lugoves。Lugus、愛爾蘭的 Lugh、威爾斯的 Lleu
+          是不是同一個神，有人支持也有人質疑。
+        </li>
+        <li>
+          <strong>Epona</strong
+          >：馬的女神，有兩百多件奉獻銘文和雕像。她是羅馬騎兵的守護神，信仰跟著騎兵傳遍帝國。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="gundestrup"
+      title="Gundestrup 銀鍋"
+      summary="在丹麥出土，算不算凱爾特還有爭議"
+      sources={sec.gundestrup}
+    >
+      <Photo photo={photos.gundestrup} base="/projects/myths/celtic/img/" />
+      <ul class="mt-3 list-disc pl-5">
+        <li>
+          丹麥國家博物館說，1891 年在 Himmerland 的 Rævemosen
+          沼澤挖泥炭時發現。紋飾顯示它來自南方或東南方的遠地，確切在哪裡製作「仍是未定的問題」；上面有大象、獅子和幾位不知名的神，風格是外來的。
+        </li>
+        <li>
+          維基百科說，年代一般估計在西元前 200 年到西元 300
+          年之間；銀器工藝像色雷斯（今天的保加利亞一帶）的傳統，人物圖像卻跟凱爾特有關。所以它常被拿來講凱爾特的神，但它本身不屬於凱爾特地區，也沒有文字。
+        </li>
+      </ul>
+    </GuideSection>
+  </div>
+</GuideLayout>

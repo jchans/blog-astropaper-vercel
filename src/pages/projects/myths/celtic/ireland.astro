@@ -1,0 +1,329 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/myths/celtic/images";
+import { celtic } from "@/data/guides/myths/celtic";
+import { S } from "@/data/guides/myths/celtic/sources";
+
+const sec = {
+  cycles: [S.poppe, S.wIrish],
+  lge: [S.wLge],
+  gods: [S.wTdd, S.cmt, S.wMor, S.wBrigid],
+  mt: [S.cmt, S.wCmt],
+  tain: [S.wTain, S.wCu, S.wLeinster],
+  finn: [S.finn],
+  oisin: [S.gregory, S.wOisin],
+  lir: [S.lir, S.wLir],
+  deirdre: [S.deirdre],
+};
+const cycles: [string, string, string][] = [
+  [
+    "神話故事群",
+    "達南神族、弗摩爾等超自然的族群",
+    "第二次 Mag Tuired 戰役、李爾的孩子",
+  ],
+  [
+    "阿爾斯特故事群",
+    "阿爾斯特王 Conchobar 和他的戰士，主角是庫胡林",
+    "《奪牛長征記》、迪爾德麗",
+  ],
+  ["芬尼亞故事群", "芬恩和他的戰士團 Fianna", "芬恩和智慧鮭魚、歐辛去青春之地"],
+  ["國王故事群", "傳說和歷史上的愛爾蘭國王", "（這裡沒有介紹）"],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={celtic} page="ireland" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    愛爾蘭留下的中世紀故事最多。下面先說現代學者怎麼分類、《入侵之書》怎麼把神話寫成歷史，再介紹主要的神和六個故事。每個故事都寫出最早在哪裡看得到，因為有些看起來很古老的故事，其實是很晚才出現的。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="cycles"
+      title="四個故事群"
+      summary="現代學者的分法"
+      open
+      sources={sec.cycles}
+    >
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr
+              ><th class={th}>故事群</th><th class={th}>講誰</th><th class={th}
+                >這裡介紹的</th
+              ></tr
+            >
+          </thead>
+          <tbody>
+            {
+              cycles.map(([a, b, c]) => (
+                <tr>
+                  <th class={td + " font-semibold whitespace-nowrap"}>{a}</th>
+                  <td class={td}>{b}</td>
+                  <td class={td}>{c}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <ul class="mt-3 list-disc pl-5">
+        <li>
+          這是 19、20 世紀學者的分法。劍橋大學的 Erich Poppe
+          說，他知道最早用「故事群」（cycle）分類愛爾蘭故事的是法國學者 d'Arbois
+          de Jubainville，1883 年分成三群；Douglas Hyde 1899
+          年也用了三群的說法。
+        </li>
+        <li>
+          第四個「國王故事群」，維基百科說是 Myles Dillon 1946 年取的名字。
+        </li>
+        <li>
+          中世紀的愛爾蘭人不是這樣分的。當時的故事清單照故事的類型排，例如「戰役」「毀滅」「求婚」「航行」（Poppe
+          引 O'Curry 的整理）。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="lge"
+      title="《入侵之書》"
+      summary="把神話寫成歷史"
+      sources={sec.lge}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          《Lebor Gabála Érenn》，直譯是「奪取愛爾蘭之書」。維基百科說 11
+          世紀末有一位不知名的學者把各種詩歌編成一部，講六批人先後占領愛爾蘭：Cessair、Partholón、Nemed、Fir
+          Bolg、達南神族（Tuatha Dé
+          Danann），最後是米列希安人，也就是蓋爾人（愛爾蘭人）的祖先。
+        </li>
+        <li>
+          第一批人的首領 Cessair 是挪亞的孫女，在大洪水前 40
+          天來到愛爾蘭。洪水來時只有 Fintan
+          一個人活下來，他變成鮭魚、老鷹和鷹隼，活了幾千年，後來把愛爾蘭的歷史講給人聽。
+        </li>
+        <li>
+          維基百科說，這部書屬於「偽歷史」的傳統，大部分以中世紀基督教的偽歷史為範本，目的是讓愛爾蘭也有一段像羅馬、以色列那樣、又跟基督教教義相容的歷史。所以它不是保存古代神話的原貌，而是中世紀學者重新編排的結果。
+        </li>
+        <li>
+          照這本書的說法，達南神族被米列希安人打敗後，退到地下的土丘（sídhe）裡。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="gods"
+      title="達南神族和主要的神"
+      summary="被寫成會法術的古老族群"
+      sources={sec.gods}
+    >
+      <p>
+        達南神族最早的寫法 Túath
+        Dé，意思是「神的部族」。維基百科說，有很強的證據顯示其中許多原本是異教的神，但中世紀的基督教作者把他們寫成墮落的天使、會法術的人，有時也寫成神。
+      </p>
+      <ul class="mt-2 list-disc pl-5">
+        <li>
+          <strong>Nuada（努亞達）</strong>：達南神族的王。在第一次 Mag Tuired
+          戰役斷了手，醫神 Dian Cécht 為他裝上銀手。
+          <p class="mt-2 border-l-4 border-accent pl-3">
+            「Dian-cecht put on him a hand of silver with the motion of every
+            hand therein.」<br /><span class="text-sm"
+              >醫神為他裝上一隻銀手，跟真的手一樣能動。（Stokes 譯）</span
+            >
+          </p>
+        </li>
+        <li>
+          <strong>Lugh（魯格）</strong
+          >：在第二次戰役前來到塔拉，自稱精通所有技藝，名號是 Samildánach。
+          <p class="mt-2 border-l-4 border-accent pl-3">
+            「he alone possesses, so that he is the man of each and every art」<br
+            /><span class="text-sm"
+              >他一個人就擁有全部技藝，是精通每一種技藝的人。（Stokes 譯）</span
+            >
+          </p>
+        </li>
+        <li>
+          <strong>the Dagda（達格達）</strong
+          >：像父親一樣的首領。維基百科說他有一根一頭能殺人、一頭能救活人的杖，一口永遠吃不完的大鍋，和一把豎琴。在
+          Stokes 的譯本裡，Lugh 派他去刺探弗摩爾人。
+        </li>
+        <li>
+          <strong>Morrígan（摩莉甘）</strong
+          >：跟戰爭和命運有關的女神，名字常解作「大女王」或「幽靈女王」。在《奪牛長征記》裡，她變成鰻魚、狼和母牛阻撓庫胡林（維基百科）。
+        </li>
+        <li>
+          <strong>Brigid（布麗姬）</strong>：10 世紀左右的《Cormac
+          詞彙書》說她是詩人崇拜的女神。「女神後來變成聖人布里吉德」是 19、20
+          世紀之交流行的說法，維基百科說後來的學者多半存疑。
+        </li>
+        <li>
+          <strong>Manannán mac Lir（瑪納南）</strong
+          >：海神，在《布蘭的航行》（Immram Brain）裡出現。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="mag-tuired"
+      title="第二次 Mag Tuired 戰役"
+      summary="達南神族打敗弗摩爾人"
+      sources={sec.mt}
+    >
+      <p>
+        達南神族和弗摩爾人（Fomoire）的決戰。弗摩爾人的首領 Balor
+        有一隻邪眼，Lugh 用投石把它打穿。
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「An evil eye had Balor.」<br /><span class="text-sm"
+          >Balor 有一隻邪眼。</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「Lugh cast a sling-stone at him, which carried the eye through his
+        head.」<br /><span class="text-sm"
+          >Lugh 朝他擲出投石，石頭帶著那隻眼睛穿過他的頭。</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「Thereafter the battle became a rout, and the Fomorians were beaten to
+        the sea.」<br /><span class="text-sm"
+          >之後戰局潰散，弗摩爾人被趕回海裡。</span
+        >
+      </p>
+      <p class="mt-2 text-sm">
+        最早的文本：只有一份 16 世紀的抄本（大英圖書館 Harley
+        5280）。維基百科說一般認為它是 12 世紀用 9 世紀的材料編成的。引文出自
+        Whitley Stokes 1891 年的英譯。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="tain"
+      title="《奪牛長征記》和庫胡林"
+      summary="阿爾斯特故事群的中心"
+      sources={sec.tain}
+    >
+      <Photo photo={photos.cuchulainn} base="/projects/myths/celtic/img/" />
+      <ul class="mt-3 list-disc pl-5">
+        <li>
+          《Táin Bó Cúailnge》講康諾特的女王 Medb
+          為了搶一頭公牛出兵阿爾斯特，阿爾斯特的戰士都中了詛咒無法作戰，只有少年庫胡林一個人在淺灘一對一擋住敵軍。
+        </li>
+        <li>
+          庫胡林本名 Setanta。小時候殺了鐵匠 Culann
+          的看門犬，答應在找到新的狗之前替他看門，所以得到「Culann 的狗」（Cú
+          Chulainn）這個名字。這段童年故事在《倫斯特之書》的版本裡用倒敘講出來。
+        </li>
+        <li>維基百科說，他最後戰死時把自己綁在一根石柱上，好站著死去。</li>
+        <li>
+          版本：維基百科說有三個版本。第一版本分散在《褐牛之書》和《勒坎黃書》兩份抄本，依語言判斷，部分可以追溯到
+          8
+          世紀；第二版本在《倫斯特之書》，文字華麗得多。兩個版本的情節細節不盡相同，這裡的簡介不分版本，只寫共同的大綱。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="finn"
+      title="芬恩和智慧鮭魚"
+      summary="燙到拇指，得到智慧"
+      sources={sec.finn}
+    >
+      <p>
+        少年 Demne 跟著詩人 Finnéces 學習。Finnéces 在 Boyne
+        河邊等一條鮭魚，據說吃了它就沒有不知道的事。他抓到後叫 Demne
+        去煮，卻不准他吃。
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「No, but I burned my thumb, and put it into my mouth afterwards.」<br
+        /><span class="text-sm"
+          >「沒有吃，只是燙到拇指，之後把拇指放進嘴裡。」</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「Finn is thy name, my lad, and to thee was the salmon given to be
+        eaten, and verily thou art the Finn.」<br /><span class="text-sm"
+          >「孩子，你的名字是芬恩。鮭魚是給你吃的，你就是那位芬恩。」</span
+        >
+      </p>
+      <p class="mt-2 text-sm">
+        最早的文本：《芬恩少年事蹟》（Macgnímartha Find），牛津 Bodleian 圖書館
+        Laud 610 抄本。引文出自 Kuno Meyer 的英譯。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="oisin"
+      title="歐辛去青春之地"
+      summary="回來時三百年已經過去"
+      sources={sec.oisin}
+    >
+      <p>
+        芬恩的兒子歐辛（Oisín）跟著異界的女子 Niamh 騎馬渡海，到了青春之地（Tír
+        na
+        nÓg）。他想念家鄉回去看看，被警告不能下馬；他回到愛爾蘭時，同伴早就死了，一碰到地面就變成老人。
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「if you once get down from the horse, you will be an old man, blind and
+        withered,」<br /><span class="text-sm"
+          >只要你一下馬，就會變成又瞎又乾癟的老人。（Gregory 譯）</span
+        >
+      </p>
+      <ul class="mt-2 list-disc pl-5 text-sm">
+        <li>
+          最有名的版本是 18 世紀的詩人 Mícheál Coimín
+          寫的長詩，維基百科引用的書目年份是 1750 年。上面的引文出自 Lady
+          Gregory 1904 年的英文改寫。
+        </li>
+        <li>
+          更早的作品已經有「歐辛活到聖派翠克的時代」的說法：在《耆老對話錄》（Acallam
+          na Senórach）裡，歐辛和 Caílte
+          向聖派翠克講芬恩戰士團的故事（維基百科）。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="lir"
+      title="李爾的孩子"
+      summary="變成天鵝九百年，結局是受洗"
+      sources={sec.lir}
+    >
+      <p>
+        李爾的四個孩子被繼母 Aoife
+        變成白天鵝，在三個地方各度過三百年。最後聽到基督教聖人的鐘聲，魔法解除，他們受洗後老死，靈魂上了天堂。
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「the Children of Lir were baptized」<br /><span class="text-sm"
+          >李爾的孩子們受洗了。（O'Curry 譯）</span
+        >
+      </p>
+      <p class="mt-2 text-sm">
+        這是很晚才看得到的故事。CELT 說現存抄本都很晚，底本是 17
+        世紀的抄本，其他是 18、19 世紀的；不過 1526 年 Kildare
+        伯爵的藏書目錄已經有這個書名。所以不要把它當成「古老的神話」。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="deirdre"
+      title="迪爾德麗"
+      summary="預言帶來災禍的女子"
+      sources={sec.deirdre}
+    >
+      <p>
+        迪爾德麗（Deirdre）出生前就有預言說她會帶來災禍。阿爾斯特王 Conchobar
+        把她養大要娶她，她卻跟年輕的戰士 Noísiu 私奔。Noísiu
+        和兄弟後來被騙回國殺死，迪爾德麗最後撞石而死。
+      </p>
+      <p class="mt-2 text-sm">
+        最早的文本：《烏斯涅之子的流亡》（Longes mac nUislenn），最早的抄本是 12
+        世紀的《倫斯特之書》，《勒坎黃書》也有。後來還有比較晚的版本，情節不完全一樣。這段沒有引原文，因為
+        CELT 上的英譯不是公有領域。
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>

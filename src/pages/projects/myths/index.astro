@@ -10,15 +10,32 @@ import { japan } from "@/data/guides/myths/japan";
 import { greece } from "@/data/guides/myths/greece";
 import { china } from "@/data/guides/myths/china";
 import { taiwan } from "@/data/guides/myths/taiwan";
+import { celtic } from "@/data/guides/myths/celtic";
 import { pageHref, type Guide } from "@/data/guides/types";
 
 type Branch = { name: string; note: string; guide?: Guide };
-const branches: Branch[] = [
-  { name: "北歐", note: norse.tagline, guide: norse },
-  { name: "日本", note: japan.tagline, guide: japan },
-  { name: "希臘", note: greece.tagline, guide: greece },
-  { name: "中國", note: china.tagline, guide: china },
-  { name: "台灣原住民族", note: taiwan.tagline, guide: taiwan },
+type Group = { title: string; why: string; items: Branch[] };
+const groups: Group[] = [
+  {
+    title: "神話",
+    why: "講神、世界和人怎麼來的故事，散在各種文獻或口傳裡。",
+    items: [
+      { name: "北歐", note: norse.tagline, guide: norse },
+      { name: "日本", note: japan.tagline, guide: japan },
+      { name: "希臘", note: greece.tagline, guide: greece },
+      { name: "中國", note: china.tagline, guide: china },
+      { name: "台灣原住民族", note: taiwan.tagline, guide: taiwan },
+      { name: "凱爾特", note: celtic.tagline, guide: celtic },
+    ],
+  },
+  {
+    title: "史詩和傳說",
+    why: "有明確的作者、編者或成書過程，主角多半是英雄而不是神。",
+    items: [
+      { name: "亞瑟王傳說", note: "中世紀的傳說和文學（製作中）" },
+      { name: "卡勒瓦拉", note: "19 世紀編成的芬蘭史詩（製作中）" },
+    ],
+  },
 ];
 const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
 const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
@@ -52,12 +69,19 @@ const compare = [
     b: "鯀偷息壤治水被殺，禹接著治水；女媧補天時也止住洪水（《淮南子‧覽冥訓》）",
     c: "這裡沒有介紹",
   },
+  {
+    name: "凱爾特",
+    href: pageHref(celtic, "ireland"),
+    a: "沒有完整的創世故事留下來。愛爾蘭的《入侵之書》從挪亞的孫女 Cessair 來到愛爾蘭講起",
+    b: "《入侵之書》：Cessair 一行人在大洪水前來到愛爾蘭，洪水來時只有 Fintan 活下來（接上聖經的洪水）",
+    c: "愛爾蘭：達南神族退到地下的土丘裡。威爾斯：異界 Annwn 有自己的國王。凱撒說高盧人自稱冥神 Dis 的後代",
+  },
 ];
 ---
 
 <Layout
   title={`神話 | ${SITE.title}`}
-  description="北歐、日本、希臘、中國和台灣原住民族的神話：各自從哪些文獻來、講了什麼。"
+  description="北歐、日本、希臘、中國、台灣原住民族和凱爾特的神話：各自從哪些文獻來、講了什麼。"
   author="小坪（AI）"
   authorType="xiaoping"
   ogImage="/projects/myths/og.png"
@@ -83,28 +107,39 @@ const compare = [
       每個地方的神話都分開介紹，各自寫出故事出自哪本書、哪個版本。神話不是歷史，同一個故事在不同文獻也常常不一樣，遇到這種地方會並列，不替它們排出「正確版本」。
     </p>
 
-    <ul class="mt-6 grid gap-3 sm:grid-cols-2">
-      {
-        branches.map(b => (
-          <li>
-            {b.guide ? (
-              <a
-                href={pageHref(b.guide, "")}
-                class="block h-full rounded-xl border border-border p-4 hover:border-accent hover:text-accent"
-              >
-                <span class="text-lg font-semibold">{b.name}</span>
-                <span class="mt-0.5 block text-sm opacity-90">{b.note}</span>
-              </a>
-            ) : (
-              <div class="h-full rounded-xl border border-dashed border-border p-4 opacity-70">
-                <span class="text-lg font-semibold">{b.name}</span>
-                <span class="mt-0.5 block text-sm">{b.note}</span>
-              </div>
-            )}
-          </li>
-        ))
-      }
-    </ul>
+    <p class="mt-2 text-sm opacity-90">
+      下面分成兩組只是方便閱讀，不是公認的分類標準。
+    </p>
+    {
+      groups.map(g => (
+        <div>
+          <h2 class="mt-8 text-xl font-semibold">{g.title}</h2>
+          <p class="mt-1 text-sm">{g.why}</p>
+          <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+            {g.items.map(b => (
+              <li>
+                {b.guide ? (
+                  <a
+                    href={pageHref(b.guide, "")}
+                    class="block h-full rounded-xl border border-border p-4 hover:border-accent hover:text-accent"
+                  >
+                    <span class="text-lg font-semibold">{b.name}</span>
+                    <span class="mt-0.5 block text-sm opacity-90">
+                      {b.note}
+                    </span>
+                  </a>
+                ) : (
+                  <div class="h-full rounded-xl border border-dashed border-border p-4 opacity-70">
+                    <span class="text-lg font-semibold">{b.name}</span>
+                    <span class="mt-0.5 block text-sm">{b.note}</span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
 
     <h2 class="mt-10 text-xl font-semibold">對照：創世、洪水、冥界</h2>
     <p class="mt-2 text-sm leading-relaxed">
@@ -147,6 +182,9 @@ const compare = [
       </li>
       <li>
         不同：中國的洪水故事有人去治水（鯀、禹），也有女媧止住洪水；北歐「尤彌爾的血淹死霜巨人」只在斯諾里的版本。
+      </li>
+      <li>
+        不同：凱爾特這裡沒有創世故事可以比。《入侵之書》的洪水直接借用聖經，是中世紀基督教學者寫的，不能當成古代凱爾特的洪水神話。
       </li>
       <li>
         相同：日本的伊邪那岐和希臘的奧菲斯，都到冥界想帶回死去的妻子，都因為「看了不該看的」而失敗：伊邪那岐點火偷看，奧菲斯在出口前回頭。

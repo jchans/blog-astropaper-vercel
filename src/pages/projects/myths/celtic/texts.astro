@@ -1,0 +1,152 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/myths/celtic/images";
+import { celtic } from "@/data/guides/myths/celtic";
+import { S } from "@/data/guides/myths/celtic/sources";
+
+/** [抄本, 年代, 誰抄、在哪裡, 收了什麼, 現藏] */
+const irish: [string, string, string, string, string][] = [
+  [
+    "《褐牛之書》Lebor na hUidre",
+    "1106 年以前，有後人增補",
+    "三位主要抄寫者，其中 Máel Muire 1106 年在 Clonmacnoise 修道院被殺",
+    "最早的《奪牛長征記》（不完整）",
+    "都柏林，皇家愛爾蘭學院",
+  ],
+  [
+    "《倫斯特之書》Book of Leinster",
+    "12 世紀，約 1160 年",
+    "主要是 Terryglass 修道院長 Áed Ua Crimthainn（維基百科說「可能」）",
+    "《入侵之書》、最完整的《奪牛長征記》、迪爾德麗",
+    "都柏林三一學院",
+  ],
+  [
+    "《勒坎黃書》Yellow Book of Lecan",
+    "1391–1401 年",
+    "Mac Fhirbhisigh 家族的學者等",
+    "大部分阿爾斯特故事群",
+    "都柏林三一學院",
+  ],
+  [
+    "Harley 5280",
+    "16 世紀",
+    "—",
+    "第二次 Mag Tuired 戰役（唯一的抄本）",
+    "倫敦，大英圖書館",
+  ],
+  ["Laud 610", "—", "—", "芬恩少年事蹟", "牛津，Bodleian 圖書館"],
+  [
+    "李爾的孩子的底本",
+    "17 世紀",
+    "Charles O'Conor 抄",
+    "李爾的孩子",
+    "蘇格蘭國家圖書館",
+  ],
+];
+const welsh: [string, string, string, string, string][] = [
+  [
+    "《里德赫白書》Llyfr Gwyn Rhydderch",
+    "約 1350 年",
+    "—",
+    "四個分支等散文故事",
+    "威爾斯國家圖書館",
+  ],
+  [
+    "《赫傑斯特紅書》Llyfr Coch Hergest",
+    "約 1400 年（各家說法在 1382–1410 年之間）",
+    "三位抄寫者，替 Swansea 附近的 Hopcyn ap Tomas 製作",
+    "《馬比諾吉昂》全部故事、不列顛諸王史等",
+    "牛津大學耶穌學院（寄存在 Bodleian 圖書館）",
+  ],
+  [
+    "《塔利埃辛之書》Llyfr Taliesin",
+    "14 世紀",
+    "—",
+    "以 Taliesin 為名的詩",
+    "威爾斯國家圖書館",
+  ],
+  ["Peniarth 16", "13 世紀後半", "—", "最早的三題詩", "威爾斯國家圖書館"],
+];
+const sources = [
+  S.lnh,
+  S.wLnh,
+  S.wLeinster,
+  S.wYbl,
+  S.wIrish,
+  S.wCmt,
+  S.finn,
+  S.lir,
+  S.wWhite,
+  S.jesus,
+  S.wTaliesinBook,
+  S.wTriads,
+  S.wTain,
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+const heads = ["抄本", "年代", "誰抄的", "收了什麼", "現藏"];
+---
+
+<GuideLayout guide={celtic} page="texts" sources={sources}>
+  <div class="mt-6 grid gap-6 md:grid-cols-[1fr_12rem] md:items-start">
+    <div class="leading-relaxed">
+      <p>
+        愛爾蘭和威爾斯的故事，都是靠中世紀的抄本才留下來的。這頁列出這個網站提到的抄本。
+      </p>
+      <ul class="mt-2 list-disc pl-5">
+        <li>
+          <strong>抄寫的人是基督徒。</strong
+          >愛爾蘭最重要的兩部抄本出自修道院：《褐牛之書》的抄寫者在 Clonmacnoise
+          修道院，《倫斯特之書》的主要抄寫者是修道院長。維基百科說，這些修士可能一方面想記下本土的文化，一方面又敵視異教信仰。
+        </li>
+        <li>
+          <strong>抄本的年代不等於故事的年代。</strong
+          >學者會從語言判斷某段文字比抄本更早，例如《奪牛長征記》有些部分被認為可以追溯到
+          8 世紀。但這是推論，而且「比抄本早」也不等於「比基督教早」。
+        </li>
+        <li>
+          <strong>有些故事很晚才出現。</strong>李爾的孩子現存最早的抄本是 17
+          世紀的；歐辛去青春之地最有名的版本是 18 世紀的詩。
+        </li>
+      </ul>
+    </div>
+    <Photo photo={photos.leinster} base="/projects/myths/celtic/img/" eager />
+  </div>
+
+  {
+    [
+      ["愛爾蘭", irish],
+      ["威爾斯", welsh],
+    ].map(([title, rows]) => (
+      <>
+        <h2 class="mt-8 text-xl font-semibold">{title as string}</h2>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr>
+                {heads.map(h => (
+                  <th class={th}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {(rows as string[][]).map(r => (
+                <tr>
+                  <th class={td + " font-semibold"}>{r[0]}</th>
+                  {r.slice(1).map(c => (
+                    <td class={td}>{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))
+  }
+  <p class="mt-4 text-sm leading-relaxed opacity-90">
+    「—」是沒有查到。年代來自
+    CELT、牛津大學耶穌學院和英文維基百科；同一部抄本各處說法不一時，寫出範圍。
+  </p>
+</GuideLayout>
