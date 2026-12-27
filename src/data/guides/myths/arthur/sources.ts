@@ -124,6 +124,7 @@ export const S = {
   },
 
   wHB: ew("Historia_Brittonum"),
+  wGildas: ew("Gildas"),
   wExcalibur: ew("Excalibur"),
   wAC: ew("Annales_Cambriae"),
   wWinCastle: ew("Winchester_Castle"),

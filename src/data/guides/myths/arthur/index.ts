@@ -9,7 +9,11 @@ export const arthur: Guide = {
   checkedAt: "2026-12-27",
   pages: [
     { slug: "", title: "亞瑟王傳說", summary: "傳說，不是歷史也不是神話" },
-    { slug: "early", title: "最早的記載", summary: "12 世紀以前的資料寫了什麼" },
+    {
+      slug: "early",
+      title: "最早的記載",
+      summary: "12 世紀以前的資料寫了什麼",
+    },
     {
       slug: "timeline",
       title: "年表",
@@ -25,6 +29,6 @@ export const arthur: Guide = {
     { slug: "names", title: "譯名", summary: "原文和中文寫法" },
   ],
   notice: {
-    zh: "這是非官方的介紹網站。引文只取短句，出自古騰堡計畫的公有領域英譯本（Giles 編的編年史、Mason 譯 Wace、Comfort 譯 Chrétien、Malory 的 Caxton 本），中文是小坪（AI）的翻譯。研究的說法多半引自羅徹斯特大學的 Camelot Project。圖片各附來源和授權。",
+    zh: "這是非官方的介紹網站。引文只取短句，出自古騰堡計畫的公有領域英譯本（Giles 編的編年史、Mason 譯 Wace、Comfort 譯 Chrétien、Malory 的 Caxton 本、Guest 譯的《馬比諾吉昂》），中文是小坪（AI）的翻譯。研究的說法多半引自羅徹斯特大學的 Camelot Project。圖片各附來源和授權。",
   },
 };
