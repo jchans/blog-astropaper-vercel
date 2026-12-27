@@ -1,0 +1,166 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { norse } from "@/data/guides/myths/norse";
+import { S, ew, zw } from "@/data/guides/myths/norse/sources";
+
+const sec = {
+  days: [ew("Names_of_the_days_of_the_week")],
+  revival: [ew("Viking_revival"), ew("Thomas_Gray")],
+  wagner: [ew("Der_Ring_des_Nibelungen"), S.utWagner],
+  tolkien: [ew("V%C3%B6lusp%C3%A1", "Völuspá")],
+  misuse: [S.adlOthala, S.adlHammer, S.adlValknot],
+  asatru: [ew("%C3%81satr%C3%BAarf%C3%A9lagi%C3%B0", "Ásatrúarfélagið")],
+  marvel: [
+    ew("Thor_(Marvel_Comics)"),
+    ew("Loki_(Marvel_Comics)"),
+    S.gizLoki,
+    zw("洛基"),
+  ],
+  games: [ew("God_of_War_(2018_video_game)")],
+};
+---
+
+<GuideLayout guide={norse} page="legacy" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    北歐神話在 18、19
+    世紀被重新發現，之後影響了文學、音樂，也被政治挪用。前四段是歷史上的影響，最後兩段是現代的改編，和原典不一樣的地方會寫出來。
+  </p>
+
+  <h2 class="mt-6 text-xl font-semibold">歷史上的影響</h2>
+  <div class="mt-2">
+    <GuideSection
+      id="days"
+      title="英文的星期名稱"
+      summary="週二到週五"
+      open
+      sources={sec.days}
+    >
+      <ul class="list-disc pl-5">
+        <li>Tuesday：古英語「Tiw 的日子」，Tiw 就是北歐的提爾。</li>
+        <li>Wednesday：日耳曼神 Woden 的日子，也就是北歐的奧丁。</li>
+        <li>Thursday：古英語 Þunresdæg，Þunor 是「雷」，對應北歐的索爾。</li>
+        <li>
+          Friday：一般認為來自盎格魯撒克遜女神
+          Frīg（對應北歐的芙麗嘉），是拉丁文「維納斯的日子」的翻譯。也有人認為和芙蕾雅有關，這次沒有找到可靠的原文，不寫。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="revival"
+      title="浪漫主義的重新發現"
+      summary="18、19 世紀的維京復興"
+      sources={sec.revival}
+    >
+      <p>
+        18 世紀末到 19
+        世紀，歐洲興起「維京復興」，對北歐的古代帶著浪漫主義的英雄想像。英國詩人
+        Thomas Gray 1761 年寫了取材北歐詩歌的〈The Fatal Sisters〉；丹麥詩人
+        Oehlenschläger 1802 年的詩〈Guldhornene〉歌頌神話的過去。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="wagner"
+      title="華格納《尼伯龍根的指環》"
+      summary="1876 年拜魯特首演全套"
+      sources={sec.wagner}
+    >
+      <p>
+        四部歌劇的《指環》在 1876 年 8 月 13–17
+        日於拜魯特節慶劇院第一次完整演出。它主要取材自英雄傳說《Völsunga
+        saga》和德文史詩《尼伯龍根之歌》，再借用《埃達》的神話；《萊茵的黃金》很多材料來自《埃達》。劇中的神用德文的名字，例如奧丁叫
+        Wotan。
+      </p>
+      <p class="text-sm">
+        所以《指環》不等於北歐神話：它把英雄傳說和神話編在一起，是華格納自己的作品。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="tolkien"
+      title="托爾金"
+      summary="《哈比人》的矮人名字"
+      sources={sec.tolkien}
+    >
+      <p>
+        托爾金 1937
+        年的《哈比人》，矮人和巫師甘道夫的名字取自《Völuspá》裡的「矮人名錄」（Dvergatal）。英文維基引的是
+        John D. Rateliff 2007 年的《The History of The Hobbit》。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="misuse"
+      title="被挪用的符號"
+      summary="納粹和白人至上團體"
+      sources={sec.misuse}
+    >
+      <p>
+        美國反誹謗聯盟（ADL）的仇恨符號資料庫說：納粹在 20 世紀用盧恩字母 othala
+        建構「雅利安」的神話過去，二戰時也用作兩個武裝親衛隊師的師徽；戰後歐洲、北美的白人至上主義者也開始用它。索爾之錘和
+        Valknot 也被新納粹挪用。
+      </p>
+      <p>
+        ADL
+        同時強調，這些符號本身不是種族主義的，索爾之錘仍是現代北歐信仰的重要符號，「多數
+        Ásatrú 信徒不是種族主義者」，要看使用的脈絡。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="asatru"
+      title="現代的北歐信仰"
+      summary="冰島的 Ásatrúarfélagið"
+      sources={sec.asatru}
+    >
+      <p>
+        冰島的 Ásatrúarfélagið 在 1972 年「夏季的第一天」成立，1973 年 5
+        月獲冰島政府承認為宗教團體，可以主持有法律效力的儀式。農夫兼詩人
+        Sveinbjörn Beinteinsson 從 1972 年領導到 1993 年過世。有些資料寫 1973
+        年成立，這裡照英文維基分開寫成立和承認的年份。
+      </p>
+    </GuideSection>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">現代的改編</h2>
+  <p class="mt-1 text-sm opacity-90">
+    改編是新的創作，下面只寫基本事實和最常被誤會的地方。
+  </p>
+  <div class="mt-2">
+    <GuideSection
+      id="marvel"
+      title="漫威的索爾和洛基"
+      summary="洛基在原典不是索爾的兄弟"
+      sources={sec.marvel}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          漫威的雷神索爾第一次出現在 1962 年的《Journey into Mystery》#83，Stan
+          Lee、Larry Lieber 和 Jack Kirby 創作。
+        </li>
+        <li>
+          漫威的洛基是索爾的養兄弟，是奧丁殺了霜巨人王 Laufey 之後收養的孩子。
+        </li>
+        <li>
+          原典裡，洛基的母親叫
+          Laufey（不是父親），他和奧丁結拜過，但不是索爾的兄弟。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="games"
+      title="電玩 God of War"
+      summary="2018 年改到北歐神話"
+      sources={sec.games}
+    >
+      <p>
+        Santa Monica Studio 開發的《God of War》2018 年 4 月 20 日在 PlayStation
+        4 發售，舞台從希臘神話換成北歐神話；續作《God of War Ragnarök》2022
+        年推出。
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>

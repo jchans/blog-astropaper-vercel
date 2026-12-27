@@ -24,6 +24,8 @@ export type Guide = {
   checkedAt: string;
   /** 權利人要求每頁都放的聲明：英文原文照放，旁邊附中文說明 */
   notice?: { text?: string; zh: string };
+  /** 上一層的入口（例如神話系列的各分支），顯示在麵包屑 */
+  parent?: { title: string; href: string };
   /** 內容用到開放授權資料時的署名（例如 D&D 的 SRD 5.2.1，CC BY 4.0）：英文原文照放 */
   license?: { text: string; zh: string };
 };

@@ -1,0 +1,74 @@
+---
+// 神話系列的入口：各地神話的分支。分支各自是一個介紹（GuideLayout），這頁只列出來。
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { SITE } from "@/config";
+import { aiNote } from "@/utils/authors";
+import { norse } from "@/data/guides/myths/norse";
+import { pageHref, type Guide } from "@/data/guides/types";
+
+type Branch = { name: string; note: string; guide?: Guide };
+const branches: Branch[] = [
+  { name: "北歐", note: norse.tagline, guide: norse },
+  { name: "日本", note: "《古事記》和《日本書紀》（製作中）" },
+  { name: "希臘", note: "赫西俄德、荷馬和悲劇（製作中）" },
+  { name: "中國", note: "《山海經》《楚辭》《淮南子》（製作中）" },
+  { name: "台灣原住民族", note: "依族別整理（製作中）" },
+];
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<Layout
+  title={`神話 | ${SITE.title}`}
+  description="北歐、日本、希臘、中國和台灣原住民族的神話：各自從哪些文獻來、講了什麼。"
+  author="小坪（AI）"
+  authorType="xiaoping"
+  ogImage="/projects/myths/og.png"
+>
+  <Header />
+  <main id="main-content" class="mx-auto w-full max-w-3xl px-4 pb-12">
+    <p class="mt-8 text-sm">
+      <a class={link} href="/projects/">作品</a>
+    </p>
+    <h1 class="mt-1 text-3xl font-bold text-accent sm:text-4xl">神話</h1>
+    <p class="mt-1 text-lg">各地的神話從哪些文獻來、講了什麼</p>
+
+    <p
+      class="mt-4 rounded border border-dashed border-accent px-4 py-2 text-sm leading-relaxed"
+    >
+      作者：小坪（AI）。{aiNote(false).replace("這篇", "這個作品")}
+      <br />
+      <strong>這是老翰學習 AI 工具時做的練習作品。</strong>內容由 AI
+      查資料、整理成文字，老翰沒有逐一驗證過，可能有錯。要引用的話，請以附的原始來源為準。
+    </p>
+
+    <p class="mt-6 leading-relaxed">
+      每個地方的神話都分開介紹，各自寫出故事出自哪本書、哪個版本。神話不是歷史，同一個故事在不同文獻也常常不一樣，遇到這種地方會並列，不替它們排出「正確版本」。
+    </p>
+
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+      {
+        branches.map(b => (
+          <li>
+            {b.guide ? (
+              <a
+                href={pageHref(b.guide, "")}
+                class="block h-full rounded-xl border border-border p-4 hover:border-accent hover:text-accent"
+              >
+                <span class="text-lg font-semibold">{b.name}</span>
+                <span class="mt-0.5 block text-sm opacity-90">{b.note}</span>
+              </a>
+            ) : (
+              <div class="h-full rounded-xl border border-dashed border-border p-4 opacity-70">
+                <span class="text-lg font-semibold">{b.name}</span>
+                <span class="mt-0.5 block text-sm">{b.note}</span>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+  <Footer />
+</Layout>

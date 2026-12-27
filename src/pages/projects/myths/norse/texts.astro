@@ -1,0 +1,227 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { norse } from "@/data/guides/myths/norse";
+import { S, T, ew } from "@/data/guides/myths/norse/sources";
+
+const sec = {
+  poetic: [
+    S.arnGks,
+    S.arnNew,
+    S.snlRegius,
+    S.snlEldre,
+    ew("Codex_Regius"),
+    ew("Poetic_Edda"),
+    ew("AM_748_I_4to"),
+    ew("V%C3%B6lusp%C3%A1", "Völuspá"),
+  ],
+  prose: [
+    S.snlEdda,
+    S.snlSnorre,
+    S.arnMyth,
+    ew("Prose_Edda"),
+    ew("Snorri_Sturluson"),
+  ],
+  mss: [S.uvicUps, S.arn2367, S.kuWorm, S.uuTraj, ew("Prose_Edda")],
+  other: [
+    ew("Gesta_Danorum"),
+    T.saxo,
+    ew("Skaldic_poetry"),
+    ew("Altuna_Runestone"),
+    ew("Ledberg_stone"),
+    ew("Gosforth_Cross"),
+    S.snlMyt,
+  ],
+  christian: [
+    ew("Christianization_of_Iceland"),
+    ew("Old_Norse_religion"),
+    S.snlMyt,
+    ew("Prose_Edda"),
+    ew("Gylfaginning"),
+  ],
+};
+const mss: [string, string, string, string][] = [
+  [
+    "Codex Upsaliensis（DG 11 4to）",
+    "約 1325 年（也有「14 世紀前 25 年」的寫法）",
+    "瑞典烏普薩拉",
+    "最古老的抄本，稱這本書為 Edda、作者是斯諾里。",
+  ],
+  [
+    "Codex Regius（GKS 2367 4to）",
+    "14 世紀上半葉",
+    "冰島（1985 年 2 月從丹麥歸還）",
+    "內容最完整。和《詩體埃達》那本 Codex Regius 是不同的書。",
+  ],
+  [
+    "Codex Wormianus（AM 242 fol.）",
+    "約 1350 年",
+    "待查（哥本哈根大學的研究所有介紹頁）",
+    "四個部分都有，也是詩《Rígsþula》唯一的抄本。",
+  ],
+  [
+    "Codex Trajectinus",
+    "約 1595 年，紙本",
+    "荷蘭烏得勒支大學",
+    "抄自一份已經失傳的 13 世紀抄本，1643 年捐給烏得勒支。",
+  ],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={norse} page="texts" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    北歐神話幾乎都是靠中世紀冰島的書留下來的。讀這些故事時，記得它們是在冰島改信基督教兩百多年之後，由基督徒寫下來的。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="poetic"
+      title="《詩體埃達》"
+      summary="一本 13 世紀的羊皮紙抄本"
+      open
+      sources={sec.poetic}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          主要的抄本是 Codex Regius（編號 GKS 2365 4to，冰島文叫 Konungsbók
+          eddukvæða，「國王之書」），羊皮紙，一般認為約 1270
+          年寫成，抄寫的人不知道是誰。現存 45 葉。
+        </li>
+        <li>
+          它在 1643 年以前的來歷完全不清楚。那一年，冰島 Skálholt 的主教
+          Brynjólfur Sveinsson 在書上寫下自己名字的縮寫和年份；當時已經少了 8
+          葉，這段缺頁裡的詩沒有留下來。
+        </li>
+        <li>
+          1662 年主教把書送給丹麥國王 Frederick III，所以叫「國王之書」。1971 年
+          4 月 21 日回到冰島。
+        </li>
+        <li>
+          書裡的詩分兩大類：神話詩和英雄詩。第一首是《Völuspá》（女先知的預言）。主教以為作者是
+          Sæmundr，把它叫「Sæmundr 的埃達」，後來因為沒有根據，改稱《老埃達》。
+        </li>
+        <li>
+          每首詩是什麼時候寫的，不確定、也有爭議。挪威大百科說，從語言看都不早於約
+          700 年。《Völuspá》可能是 10
+          世紀的詩，也有學者認為裡面有基督教的影響。另外有一份 14 世紀初的抄本
+          AM 748 I a 4to，《Baldrs draumar》只保存在這份裡。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="prose"
+      title="《散文埃達》"
+      summary="斯諾里寫給詩人的教科書"
+      sources={sec.prose}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          作者是冰島人斯諾里．斯蒂德呂松（Snorri Sturluson，約
+          1179–1241），當過冰島議會的法律宣講人，1241
+          年在家中被殺。挪威大百科說，是挪威國王 Hákon 下的命令。
+        </li>
+        <li>
+          約 1220
+          年寫成，是一本教人寫吟唱詩的教科書。分四部分：序言、Gylfaginning（諸神的故事）、Skáldskaparmál（教人怎麼用代稱，例如把黃金叫「希芙的頭髮」）、Háttatal（詩的格律）。
+        </li>
+        <li>
+          Gylfaginning 用瑞典國王 Gylfi
+          聽三個人物講述的方式來寫。挪威大百科說，這樣斯諾里就不必把內容當成歷史事實，也不會被指為異端。序言則把北歐的神寫成特洛伊來的凡人。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="mss"
+      title="《散文埃達》的四個抄本"
+      summary="都在斯諾里死後很久才抄成"
+      sources={sec.mss}
+    >
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr>
+              <th class={th}>抄本</th>
+              <th class={th}>年代</th>
+              <th class={th}>現在在</th>
+              <th class={th}>說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              mss.map(([a, b, c, d]) => (
+                <tr>
+                  <td class={td}>{a}</td>
+                  <td class={td}>{b}</td>
+                  <td class={td}>{c}</td>
+                  <td class={td}>{d}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm">
+        學者 Anthony Faulkes
+        說，四個抄本都在斯諾里死後半個世紀以上才寫成，沒有一份完全保留他寫的原樣（英文維基引述）。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="other"
+      title="其他來源"
+      summary="Saxo、吟唱詩、盧恩石和考古"
+      sources={sec.other}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          <strong>Saxo Grammaticus《丹麥人事蹟》</strong>（Gesta
+          Danorum）：拉丁文，16 卷，一般認為 1208 年以後才完成。前 9
+          卷講神話和傳說中的丹麥國王，把北歐的神寫成「被當成神的魔法師」。巴德爾的故事和《散文埃達》差很多（見「故事」）。
+        </li>
+        <li>
+          <strong>吟唱詩</strong>（skaldic poetry）：800–1200
+          年間已知的吟唱詩人有三百多位。這些詩大量用代稱，要懂神話才看得懂；有些描寫盾牌或大廳牆上的神話圖像，例如
+          9 世紀 Bragi Boddason 的《Ragnarsdrápa》。
+        </li>
+        <li>
+          <strong>石刻</strong>：瑞典的 Altuna 石（11
+          世紀）刻了索爾釣巨蛇，腳踩穿船底；Ledberg
+          石一般認為刻的是奧丁被芬里爾吞下；英格蘭的 Gosforth 十字架（約 920–950
+          年）立在教堂墓園，同時刻了被綁的洛基和耶穌受難。
+        </li>
+        <li>
+          <strong>考古</strong
+          >：異教墓葬裡出土的索爾之錘墜飾等。英文維基提到，考古看到的宗教習俗，在時代、地區、階級上的差異比文獻寫的大得多。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="christian"
+      title="寫在基督教化之後"
+      summary="斯諾里整理了多少、自己補了多少"
+      sources={sec.christian}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          冰島在 1000 年（有史家認為是 999
+          年）由議會決議成為基督教國家，私下的異教祭祀還允許。很多神話在 12、13
+          世紀的冰島才寫下來。
+        </li>
+        <li>
+          文字資料都是基督徒記下的。口傳的時候改了什麼、寫下來的時候改了什麼，已經無從得知。挪威大百科也說，這些神話看得出其他宗教的影響，特別是基督教，而且很多知識已經永遠失傳。
+        </li>
+        <li>
+          斯諾里是只整理別人的材料，還是自己寫了不少，不清楚。創世的一些細節（例如母牛
+          Auðumbla）他沒有說出處，有學者認為可能是他自己創作的；也有些只見於他的故事，來自中世紀的基督教文化（英文維基引
+          Heather O'Donoghue 2008 年的書）。
+        </li>
+        <li>Gylfaginning 的最後一段，有些學者認為是別人後來加的。</li>
+      </ul>
+    </GuideSection>
+  </div>
+</GuideLayout>

@@ -46,6 +46,16 @@ const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
     <p class="mt-8 text-sm">
       <a class={link} href="/projects/">作品</a>
       {
+        guide.parent && (
+          <>
+            <span class="opacity-60"> ／ </span>
+            <a class={link} href={guide.parent.href}>
+              {guide.parent.title}
+            </a>
+          </>
+        )
+      }
+      {
         !isTop && (
           <>
             <span class="opacity-60"> ／ </span>

@@ -1,0 +1,333 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { norse } from "@/data/guides/myths/norse";
+import { photos } from "@/data/guides/myths/norse/images";
+import { T, ew } from "@/data/guides/myths/norse/sources";
+import type { Source } from "@/data/guides/types";
+
+type God = {
+  zh: string;
+  orig: string;
+  group: "亞薩神族" | "華納神族" | "巨人血統";
+  role: string;
+  family: string;
+  note?: string;
+  src: Source[];
+};
+const gods: God[] = [
+  {
+    zh: "奧丁",
+    orig: "Óðinn",
+    group: "亞薩神族",
+    role: "戰爭和死亡之神，斯諾里稱他「萬物之父」。",
+    family:
+      "父 Borr、母 Bestla（巨人的女兒）。妻芙麗嘉；兒子有巴德爾、索爾（母親是大地女神 Jörð）等。",
+    src: [ew("Odin"), T.gylf],
+  },
+  {
+    zh: "芙麗嘉",
+    orig: "Frigg",
+    group: "亞薩神族",
+    role: "和婚姻、預言、母親有關，住在 Fensalir。",
+    family: "奧丁的妻子，巴德爾的母親。",
+    note: "學者在討論她和芙蕾雅是不是源自同一位女神。",
+    src: [ew("Frigg"), T.gylf],
+  },
+  {
+    zh: "索爾",
+    orig: "Þórr",
+    group: "亞薩神族",
+    role: "雷、風暴、力量和保護，也和農人有關。武器是錘子妙爾尼爾（Mjölnir）。",
+    family:
+      "父奧丁、母 Jörð。妻希芙；子女有 Þrúðr（母親希芙）、Magni（母親是女巨人 Járnsaxa）、Móði；Ullr 是繼子。",
+    src: [ew("Thor"), T.gylf],
+  },
+  {
+    zh: "希芙",
+    orig: "Sif",
+    group: "亞薩神族",
+    role: "以金髮出名。洛基剪掉她頭髮的故事見「故事」。",
+    family: "索爾的妻子，Ullr 的母親。",
+    src: [ew("Sif"), T.gylf],
+  },
+  {
+    zh: "巴德爾",
+    orig: "Baldr",
+    group: "亞薩神族",
+    role: "奧丁的次子，被霍德爾用槲寄生射死。諸神黃昏之後回來。",
+    family: "父奧丁、母芙麗嘉。妻 Nanna，子 Forseti。",
+    src: [ew("Baldr"), T.gylf],
+  },
+  {
+    zh: "霍德爾",
+    orig: "Höðr",
+    group: "亞薩神族",
+    role: "盲眼的神，射死了巴德爾，後來被 Váli 殺死。",
+    family: "奧丁的兒子。",
+    note: "丹麥的 Saxo 寫的版本裡，他是凡人英雄 Hotherus，眼睛也沒有瞎。",
+    src: [ew("H%C3%B6%C3%B0r", "Höðr"), T.gylf],
+  },
+  {
+    zh: "提爾",
+    orig: "Týr",
+    group: "亞薩神族",
+    role: "斯諾里說他最勇敢，掌管戰鬥的勝利。綁芬里爾時失去了手。",
+    family:
+      "父親說法不一：Skáldskaparmál 說是奧丁，《Hymiskviða》說是巨人 Hymir。",
+    src: [ew("T%C3%BDr", "Týr"), T.gylf, T.hym],
+  },
+  {
+    zh: "海姆達爾",
+    orig: "Heimdallr",
+    group: "亞薩神族",
+    role: "諸神的守望者，有號角 Gjallarhorn，住在 Himinbjörg。諸神黃昏時和洛基互相殺死。",
+    family: "由九位姊妹所生。",
+    src: [ew("Heimdallr"), T.gylf, T.grm],
+  },
+  {
+    zh: "布拉基",
+    orig: "Bragi",
+    group: "亞薩神族",
+    role: "照斯諾里的說法是詩歌之神，以智慧著稱。",
+    family: "妻伊登。Skáldskaparmál 說他也是奧丁的兒子。",
+    note: "很多學者認為這位神來自 9 世紀的吟唱詩人 Bragi Boddason。",
+    src: [ew("Bragi"), T.gylf],
+  },
+  {
+    zh: "伊登",
+    orig: "Iðunn",
+    group: "亞薩神族",
+    role: "保管讓諸神保持年輕的蘋果。",
+    family: "布拉基的妻子。",
+    src: [ew("I%C3%B0unn", "Iðunn"), T.gylf],
+  },
+  {
+    zh: "尼約德",
+    orig: "Njörðr",
+    group: "華納神族",
+    role: "和海、航行、捕魚、風和財富有關，住在 Nóatún。兩族講和時被送到亞薩神族當人質。",
+    family: "子女弗雷、芙蕾雅。妻子是女巨人 Skaði。",
+    note: "《Ynglinga saga》說他在華納神族時娶了自己的妹妹（沒寫名字），《Lokasenna》第 36 節也有類似的話。",
+    src: [ew("Nj%C3%B6r%C3%B0r", "Njörðr"), T.gylf, T.vaf, T.lok],
+  },
+  {
+    zh: "弗雷",
+    orig: "Freyr",
+    group: "華納神族",
+    role: "王權、和平、豐饒、好天氣和好收成。諸神黃昏時被史爾特爾殺死。",
+    family:
+      "尼約德的兒子，芙蕾雅是尼約德的女兒。愛上女巨人 Gerðr（《Skírnismál》）。",
+    src: [ew("Freyr"), T.gylf],
+  },
+  {
+    zh: "芙蕾雅",
+    orig: "Freyja",
+    group: "華納神族",
+    role: "名字的意思是「女主人」。住在 Fólkvangr，分得一半的戰死者（《Grímnismál》第 14 節）。",
+    family: "尼約德的女兒，和弗雷同父。丈夫 Óðr 常常不在，女兒 Hnoss。",
+    note: "《Ynglinga saga》說是她把巫術 seiðr 教給亞薩神族。",
+    src: [ew("Freyja"), T.grm, T.yng],
+  },
+  {
+    zh: "洛基",
+    orig: "Loki",
+    group: "巨人血統",
+    role: "會變形、愛惹事，幫過諸神也害過諸神。斯諾里說巴德爾是他設計害死的，他因此被綁起來。學者對他的來源和角色爭論很多。",
+    family:
+      "父巨人 Fárbauti，母 Laufey（或 Nál）。妻 Sigyn，子 Narfi（或 Nari）和 Váli。和女巨人 Angrboða 生芬里爾、耶夢加得和赫爾；變成母馬生下八腳馬斯雷普尼爾。",
+    note: "他和奧丁從前結拜過（《Lokasenna》第 9 節），不是索爾的兄弟。",
+    src: [ew("Loki"), T.gylf, T.lok, T.hdl],
+  },
+  {
+    zh: "赫爾",
+    orig: "Hel",
+    group: "巨人血統",
+    role: "被奧丁丟到尼福爾海姆，管理死於疾病和年老的人。她的名字和她管的冥界同名。",
+    family: "洛基和 Angrboða 的女兒。",
+    note: "外貌「一半黑一半膚色」，有的譯本寫藍。",
+    src: [ew("Hel_(mythological_being)", "Hel"), T.gylf],
+  },
+  {
+    zh: "芬里爾",
+    orig: "Fenrir",
+    group: "巨人血統",
+    role: "巨狼。被諸神用細繩 Gleipnir 綁住，預言會在諸神黃昏吞下奧丁，再被奧丁的兒子維達（Víðarr）殺死。",
+    family: "洛基和 Angrboða 的孩子。",
+    src: [ew("Fenrir"), T.gylf],
+  },
+  {
+    zh: "耶夢加得",
+    orig: "Jörmungandr",
+    group: "巨人血統",
+    role: "世界巨蛇，被丟進圍繞米德加爾特的大海。諸神黃昏時和索爾同歸於盡。",
+    family: "洛基和 Angrboða 的孩子。",
+    src: [ew("J%C3%B6rmungandr", "Jörmungandr"), T.gylf],
+  },
+];
+
+const families: {
+  title: string;
+  parents: string;
+  kids: string[];
+  note?: string;
+}[] = [
+  {
+    title: "奧丁這一家",
+    parents: "Borr ＋ Bestla（巨人的女兒）",
+    kids: ["奧丁", "Vili", "Vé"],
+  },
+  { title: "", parents: "奧丁 ＋ 芙麗嘉", kids: ["巴德爾"] },
+  { title: "", parents: "奧丁 ＋ Jörð（大地）", kids: ["索爾"] },
+  {
+    title: "",
+    parents: "索爾 ＋ 希芙",
+    kids: ["Þrúðr"],
+    note: "希芙另有兒子 Ullr，是索爾的繼子",
+  },
+  {
+    title: "尼約德這一家",
+    parents: "尼約德",
+    kids: ["弗雷", "芙蕾雅"],
+    note: "母親沒有寫名字；妻子 Skaði 是女巨人",
+  },
+  { title: "洛基這一家", parents: "Fárbauti（巨人）＋ Laufey", kids: ["洛基"] },
+  {
+    title: "",
+    parents: "洛基 ＋ Angrboða（女巨人）",
+    kids: ["芬里爾", "耶夢加得", "赫爾"],
+  },
+  { title: "", parents: "洛基 ＋ Sigyn", kids: ["Narfi（或 Nari）", "Váli"] },
+];
+const groups = ["亞薩神族", "華納神族", "巨人血統"] as const;
+const sec = {
+  kin: [
+    ew("%C3%86sir", "Æsir"),
+    ew("Vanir"),
+    ew("J%C3%B6tunn", "Jötunn"),
+    T.vsp,
+    T.yng,
+    T.gylf,
+  ],
+};
+---
+
+<GuideLayout
+  guide={norse}
+  page="gods"
+  sources={[...sec.kin, ...gods.flatMap(g => g.src)]}
+>
+  <p class="mt-6 leading-relaxed">
+    北歐神話的神分成兩個神族，另外還有巨人。三者的界線其實不清楚：奧丁、索爾、洛基都有巨人血統，神和巨人也常通婚。家族關係在不同文獻有出入，下面遇到的地方都寫出來。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="kin"
+      title="兩個神族和巨人"
+      summary="亞薩神族、華納神族、約頓巨人"
+      open
+      sources={sec.kin}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          <strong>亞薩神族（Æsir）</strong
+          >：奧丁、索爾這一族。這個詞也可以泛指所有的神，確切範圍有爭議。
+        </li>
+        <li>
+          <strong>華納神族（Vanir）</strong
+          >：和豐饒、智慧、預知未來有關。所有來源都說尼約德和他的子女弗雷、芙蕾雅屬於華納神族。學者
+          Rudolf Simek
+          認為「華納神族」原本只是神的另一個稱呼，獨立的神族是後人的想像；也有學者反對。
+        </li>
+        <li>
+          <strong>兩族的戰爭</strong>：《Völuspá》第 21–24
+          節說了「世上第一場戰爭」，但寫得很模糊。《Ynglinga
+          saga》說兩族打到不分勝負，交換人質講和：華納神族送來尼約德和弗雷，亞薩神族送去
+          Hœnir 和 Mímir。
+        </li>
+        <li>
+          <strong>巨人（jötnar，單數 jötunn）</strong
+          >：常和神對立，力量和神差不多。英文習慣譯成
+          giant，但有學者指出他們不一定特別高大。
+        </li>
+      </ul>
+    </GuideSection>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">家族圖</h2>
+  <p class="mt-1 text-sm opacity-90">
+    照斯諾里的 Gylfaginning
+    畫，只畫主要的幾家。其他文獻有出入的地方（例如提爾的父親）寫在下面各神的卡片裡。
+  </p>
+  <ol class="mt-3 space-y-3">
+    {
+      families.map(f => (
+        <li>
+          {f.title && <p class="mb-1 font-semibold text-accent">{f.title}</p>}
+          <div class="flex flex-col items-start">
+            <span class="rounded-lg border-2 border-accent px-3 py-1 text-sm">
+              {f.parents}
+            </span>
+            <span
+              aria-hidden="true"
+              class="ml-6 h-3 border-l-2 border-accent"
+            />
+            <span class="sr-only">的孩子：</span>
+            <ul class="ml-3 flex flex-wrap gap-2 border-t-2 border-accent pt-2 pl-3">
+              {f.kids.map(k => (
+                <li class="rounded-lg border border-border bg-muted/40 px-3 py-1 text-sm">
+                  {k}
+                </li>
+              ))}
+            </ul>
+            {f.note && <p class="mt-1 text-xs opacity-90">※ {f.note}</p>}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    groups.map(g => (
+      <div class="mt-8">
+        <h2 class="text-xl font-semibold">{g}</h2>
+        {g === "巨人血統" && (
+          <p class="mt-1 text-sm opacity-90">
+            洛基和他的三個孩子。洛基住在神的世界，但父親是巨人。
+          </p>
+        )}
+        <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+          {gods
+            .filter(x => x.group === g)
+            .map(x => (
+              <li class="rounded-xl border border-border p-4 text-sm leading-relaxed">
+                <p>
+                  <span class="text-base font-semibold text-accent">
+                    {x.zh}
+                  </span>
+                  <span class="ml-2 opacity-80" lang="non">
+                    {x.orig}
+                  </span>
+                </p>
+                <p class="mt-1">{x.role}</p>
+                <p class="mt-1">
+                  <span class="font-semibold">家族：</span>
+                  {x.family}
+                </p>
+                {x.note && <p class="mt-1 opacity-90">※ {x.note}</p>}
+              </li>
+            ))}
+        </ul>
+        {g === "巨人血統" && (
+          <Photo
+            photo={photos.fenrir}
+            base="/projects/myths/norse/img/"
+            class="mt-4 max-w-sm"
+          />
+        )}
+      </div>
+    ))
+  }
+</GuideLayout>

@@ -1,0 +1,115 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { norse } from "@/data/guides/myths/norse";
+import { S, zw } from "@/data/guides/myths/norse/sources";
+
+/** [這裡用的寫法, 原文, 其他中文寫法, 中文維基條目] */
+const names: [string, string, string, string][] = [
+  ["奧丁", "Óðinn／Odin", "歐丁、奧汀、沃坦、沃登", "奧丁"],
+  ["芙麗嘉", "Frigg", "弗麗嘉", "弗麗嘉"],
+  ["索爾", "Þórr／Thor", "—", "索爾"],
+  ["洛基", "Loki", "洛奇", "洛基"],
+  ["芙蕾雅", "Freyja", "芙蕾亞；中國大陸常作弗雷亞、弗蕾婭", "芙蕾雅"],
+  ["巴德爾", "Baldr／Baldur", "—", "巴德爾"],
+  ["海姆達爾", "Heimdallr", "—", "海姆達爾"],
+  ["提爾", "Týr", "—", "提爾"],
+  ["希芙", "Sif", "—", "希芙"],
+  ["霍德爾", "Höðr", "—", "霍德爾"],
+  ["布拉基", "Bragi", "—", "布拉基"],
+  ["伊登", "Iðunn", "—", "伊登"],
+  ["尼約德", "Njörðr", "—", "尼約德"],
+  ["弗雷", "Freyr", "—", "弗雷"],
+  ["赫爾", "Hel", "—", "赫爾_(北歐神話)"],
+  ["芬里爾", "Fenrir", "—", "芬里爾"],
+  ["耶夢加得", "Jörmungandr", "—", "耶夢加得"],
+  ["斯雷普尼爾", "Sleipnir", "—", "斯雷普尼爾"],
+  ["維達", "Víðarr", "—", "維達"],
+  ["尤彌爾", "Ymir", "—", "尤彌爾"],
+  ["史爾特爾", "Surtr", "—", "史爾特爾"],
+  ["伊格德拉希爾（世界樹）", "Yggdrasill", "尤克特拉希爾", "伊格德拉希爾"],
+  ["阿斯嘉特", "Ásgarðr", "阿斯嘉、阿斯加德、阿薩神域", "阿斯嘉特"],
+  ["米德加爾特", "Miðgarðr", "—", "北歐神話"],
+  ["約頓海姆", "Jötunheimr", "—", "約頓海姆"],
+  ["金倫加", "Ginnungagap", "—", "金倫加"],
+  ["英靈殿", "Valhöll／Valhalla", "瓦爾哈拉", "英靈殿"],
+  ["諸神黃昏", "Ragnarök", "—", "諸神黃昏"],
+  ["亞薩神族", "Æsir", "—", "亞薩神族"],
+  ["華納神族", "Vanir", "—", "華納神族"],
+  ["《詩體埃達》", "Poetic Edda", "—", "詩體埃達"],
+  ["《散文埃達》", "Prose Edda", "—", "散文埃達"],
+];
+const books: [string, string, string][] = [
+  [
+    "尼爾．蓋曼《北歐眾神》",
+    "木馬文化，2017，沈曉鈺譯。小說家的重述，不是原典翻譯。",
+    "citeGaiman",
+  ],
+  [
+    "卡洛琳．拉靈頓《冰與火之北歐神話》",
+    "日出出版，2020，管昕玥譯。作者是牛津大學的學者。",
+    "andLarrington",
+  ],
+  [
+    "保羅．賀爾曼《北歐神話學》",
+    "商周出版，2018，張詩敏、許嫚紅譯。",
+    "booksHerrmann",
+  ],
+  [
+    "《埃達》（詩體埃達）",
+    "石琴娥、斯文譯，譯林出版社，2000，中國大陸的簡體字版。",
+    "doubanEdda",
+  ],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+const src = [...new Set(names.map(n => n[3]))].map(t => zw(t));
+const bookSrc = books.map(b => S[b[2] as keyof typeof S]);
+---
+
+<GuideLayout guide={norse} page="names" sources={[...src, ...bookSrc]}>
+  <p class="mt-6 leading-relaxed">
+    北歐神話的中文譯名沒有統一的標準，同一位神常有好幾種寫法，台灣和中國大陸的書也常不一樣。這個網站照中文維基百科台灣正體的條目名稱寫；沒有查到中文寫法的名字，就直接寫原文。
+  </p>
+
+  <div class="mt-4 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th class={th}>這裡的寫法</th>
+          <th class={th}>原文</th>
+          <th class={th}>其他寫法</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          names.map(([a, b, c]) => (
+            <tr>
+              <td class={td}>{a}</td>
+              <td class={td} lang="non">
+                {b}
+              </td>
+              <td class={td}>{c}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-sm opacity-90">
+    「其他寫法」只列中文維基條目裡寫到的；寫「—」的不代表沒有其他譯法。
+  </p>
+
+  <h2 class="mt-8 text-xl font-semibold">中文書</h2>
+  <ul class="mt-3 space-y-2 text-sm leading-relaxed">
+    {
+      books.map(([t, d]) => (
+        <li class="rounded-xl border border-border p-3">
+          <span class="font-semibold">{t}</span>：{d}
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-2 text-sm opacity-90">
+    這次沒有找到台灣出版的繁體中文《埃達》全譯本。
+  </p>
+</GuideLayout>

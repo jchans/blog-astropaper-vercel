@@ -1,0 +1,295 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { norse } from "@/data/guides/myths/norse";
+import { photos } from "@/data/guides/myths/norse/images";
+import { T, ew } from "@/data/guides/myths/norse/sources";
+import type { Photo as P, Source } from "@/data/guides/types";
+
+type Story = {
+  id: string;
+  title: string;
+  where: string;
+  /** 只有斯諾里寫過的程度 */
+  snorri?: "全部" | "部分";
+  body: string[];
+  diff?: string[];
+  quote?: [string, string];
+  photo?: P;
+  src: Source[];
+};
+const stories: Story[] = [
+  {
+    id: "creation",
+    title: "用尤彌爾造世界",
+    where:
+      "《Völuspá》3–4、《Vafþrúðnismál》20–21、《Grímnismál》40–41；Gylfaginning IV–VIII",
+    snorri: "部分",
+    body: [
+      "太初只有一道空隙。最早的巨人尤彌爾出現後，奧丁和兩個兄弟殺了他，用他的肉做大地、血做海、骨頭做山、頭骨做天，眉毛圍成人類住的米德加爾特。",
+    ],
+    diff: [
+      "三首詩都有「用尤彌爾的身體造世界」，但都很短。冰與火相遇、母牛 Auðumbla、尤彌爾的血淹死霜巨人，都只在斯諾里的版本。詳細見「創世和世界」。",
+    ],
+    quote: ["Out of Ymir's flesh was fashioned the earth", "《Grímnismál》40"],
+    src: [T.vsp, T.grm, T.vaf, T.gylf],
+  },
+  {
+    id: "humans",
+    title: "第一對人類",
+    where: "《Völuspá》17–18；Gylfaginning IX",
+    body: [
+      "三位神在海邊找到兩棵樹，把它們變成第一對人類 Askr 和 Embla，給了他們氣息、心智和血色。",
+    ],
+    diff: [
+      "《Völuspá》說三位神是奧丁、Hœnir 和 Lóðurr；斯諾里說是奧丁和兩個兄弟 Vili、Vé。",
+    ],
+    src: [T.vsp, T.gylf],
+  },
+  {
+    id: "odin",
+    title: "奧丁求智慧",
+    where:
+      "《Hávamál》139–142（通行編號 138–141）；《Völuspá》28–29；Gylfaginning XV",
+    body: [
+      "《Hávamál》裡，奧丁自己說他在「風吹的樹」上吊了九夜，被矛刺傷，「把自己獻給自己」，不吃不喝；最後他往下看，喊叫著拾起了盧恩文字。",
+      "另一個故事：《Völuspá》的女先知說，她知道奧丁的眼睛藏在 Mímir 的泉水裡。斯諾里講得更清楚：奧丁想喝一口泉水，得先把一隻眼睛押在那裡。",
+    ],
+    diff: [
+      "這兩個故事常被說成同一件事，原典是分開的。吊在樹上只有《Hávamál》寫過，斯諾里沒講；「為了喝泉水押上眼睛」的因果只有斯諾里寫出來。",
+    ],
+    quote: [
+      "I ween that I hung on the windy tree, / Hung there for nights full nine",
+      "《Hávamál》139",
+    ],
+    src: [T.hav, T.vsp, T.gylf],
+  },
+  {
+    id: "mead",
+    title: "詩之蜜酒",
+    where: "Skáldskaparmál（Brodeur 版第 I 章）；《Hávamál》13–14、104–110",
+    snorri: "部分",
+    body: [
+      "兩族講和時往一個大桶裡吐口水，諸神用它造出最有智慧的人 Kvasir。兩個矮人殺了 Kvasir，用他的血加蜂蜜釀成喝了就會作詩的蜜酒，後來落到巨人 Suttungr 手裡，由女兒 Gunnlöð 看守。",
+      "奧丁化名潛入，用鑽子鑽穿山壁、變成蛇鑽進去，陪 Gunnlöð 三夜換到三口，把酒喝光，再變成老鷹飛回去，把蜜酒吐進諸神準備好的桶子。",
+    ],
+    diff: [
+      "《Hávamál》是奧丁自己的回憶，只講他在 Suttungr 那裡拿到蜜酒，Gunnlöð 幫了他，他卻辜負了她；沒有 Kvasir 和矮人。Kvasir、矮人、老鷹逃走都只在斯諾里。《Ynglinga saga》裡的 Kvasir 則是華納神族派來的人質。",
+    ],
+    src: [T.skm, T.hav, T.yng],
+  },
+  {
+    id: "war",
+    title: "兩個神族的戰爭",
+    where: "《Völuspá》21–24；《Ynglinga saga》4；Gylfaginning XXIII",
+    body: [
+      "《Völuspá》說「世上第一場戰爭」從諸神用矛刺、用火燒一個叫 Gullveig 的女子開始，她被燒了三次、又活了三次。奧丁向敵軍擲出長矛，華納神族攻破了諸神的城牆。最後兩族講和、交換人質。",
+    ],
+    diff: [
+      "詩寫得很隱晦，沒說 Gullveig 是華納神族的人，也沒講戰爭怎麼結束。《Ynglinga saga》把諸神寫成人間的國王，結局是交換人質、Mímir 被砍頭。斯諾里在 Gylfaginning 只順帶提到人質。「Gullveig 就是芙蕾雅」是學者的推測。",
+    ],
+    quote: ["The war I remember, the first in the world", "《Völuspá》21"],
+    src: [T.vsp, T.yng, T.gylf],
+  },
+  {
+    id: "wall",
+    title: "建城牆的巨人和八腳馬",
+    where: "Gylfaginning XLII；《Hyndluljóð》42",
+    snorri: "全部",
+    body: [
+      "一個工匠說要替諸神蓋一座城牆，報酬是芙蕾雅、太陽和月亮。諸神答應，但要他一個冬天內完成、不能找人幫忙；洛基主張讓他用自己的馬。那匹馬力氣驚人，眼看快完工，諸神逼洛基想辦法。",
+      "洛基變成母馬把那匹馬引走，工匠沒能完工、露出巨人的身分，被索爾打死。後來洛基生下一匹八隻腳的灰馬，就是奧丁的坐騎斯雷普尼爾。",
+    ],
+    diff: [
+      "完整的故事只在斯諾里。詩裡只有《Hyndluljóð》一句話說洛基生了斯雷普尼爾。斯諾里自己也寫，諸神這次沒有遵守誓言。",
+    ],
+    src: [T.gylf, T.hdl],
+  },
+  {
+    id: "treasures",
+    title: "矮人打造的寶物",
+    where: "Skáldskaparmál（Brodeur 版第 XXXV 章）；《Grímnismál》43",
+    snorri: "全部",
+    body: [
+      "洛基惡作劇剪光了希芙的頭髮，索爾要打斷他的骨頭，他只好請矮人做一頂會長的金髮，矮人還做了船 Skíðblaðnir 和長矛 Gungnir。",
+      "洛基又拿自己的頭跟另一對矮人兄弟打賭，賭他們做不出更好的。他們做出金豬、金環 Draupnir 和錘子妙爾尼爾；洛基變成蒼蠅搗亂，所以錘柄有點短。諸神判定錘子最好，洛基說「頭給你，脖子不行」，最後被縫住了嘴。",
+    ],
+    diff: [
+      "整個故事只在斯諾里。他講這個故事，是為了解釋詩人為什麼把黃金叫做「希芙的頭髮」。",
+    ],
+    quote: [
+      "Loki said that he might have the head, but not the neck",
+      "Skáldskaparmál",
+    ],
+    src: [T.skm, T.grm],
+  },
+  {
+    id: "fenrir",
+    title: "綁住芬里爾",
+    where: "Gylfaginning XXXIV；《Lokasenna》38–39",
+    snorri: "部分",
+    body: [
+      "諸神養大狼芬里爾，因為預言說牠會帶來災禍，就先後用兩條鐵鏈試牠，都被掙斷。矮人用六樣不存在的東西（貓的腳步聲、女人的鬍子、山的根等）做出細得像絲帶的 Gleipnir。",
+      "芬里爾起疑，要一位神把手放進牠嘴裡當保證，只有提爾願意。繩子越掙越緊，諸神都笑了，只有提爾沒笑，他失去了右手。",
+    ],
+    diff: [
+      "詩裡只有片段：《Lokasenna》證實提爾的手被芬里爾咬掉。三條鎖鏈、Gleipnir 的材料、拿手當保證，都只在斯諾里。",
+    ],
+    quote: [
+      "Then all laughed except Týr: he lost his hand.",
+      "Gylfaginning XXXIV",
+    ],
+    photo: photos.fenrir,
+    src: [T.gylf, T.lok],
+  },
+  {
+    id: "fishing",
+    title: "索爾釣世界巨蛇",
+    where: "《Hymiskviða》19–25；Gylfaginning XLVIII",
+    body: [
+      "索爾和巨人 Hymir 出海釣魚，用一顆牛頭當餌。世界巨蛇耶夢加得咬住了餌，索爾用力拉到雙腳踩穿船底，把巨蛇拉到船邊。",
+    ],
+    diff: [
+      "《Hymiskviða》：索爾用錘子打巨蛇的頭，巨蛇沉回海裡，沒有人割斷釣線。這首詩裡提爾是巨人 Hymir 的兒子。",
+      "斯諾里：嚇壞的 Hymir 割斷了釣線。斯諾里還說「有人說索爾打掉了蛇頭，但我認為牠還活著」。",
+      "11 世紀瑞典的 Altuna 盧恩石也刻了這一幕（見圖）。",
+    ],
+    photo: photos.altuna,
+    src: [T.hym, T.gylf, ew("Altuna_Runestone")],
+  },
+  {
+    id: "utgard",
+    title: "索爾到 Útgarða-Loki 那裡",
+    where: "Gylfaginning XLIV–XLVII；《Lokasenna》60、62",
+    snorri: "全部",
+    body: [
+      "索爾和洛基往東走，在森林裡睡進一個「大廳」，其實是巨人的手套。到了巨人國王 Útgarða-Loki 的城堡，他們比賽都輸了：洛基比吃輸給 Logi，索爾喝不乾一隻角杯、抬不起一隻貓、摔角輸給老婦人 Elli。",
+      "離開時國王說出真相：Logi 是野火，角杯通到大海，貓是世界巨蛇，Elli 是「年老」。索爾回頭要報仇，城堡已經不見了。",
+    ],
+    diff: [
+      "完整的故事只在斯諾里。《Lokasenna》裡洛基嘲笑索爾躲在手套的拇指裡，可見這故事在斯諾里之前就有人講，但詩裡沒有比賽。Útgarða-Loki 和諸神那邊的洛基是不同的角色。",
+    ],
+    src: [T.gylf, T.lok],
+  },
+  {
+    id: "thrym",
+    title: "索爾扮新娘取回錘子",
+    where: "《Þrymskviða》",
+    body: [
+      "巨人王 Þrymr 偷了索爾的錘子，要芙蕾雅嫁給他才肯還。芙蕾雅大怒拒絕。海姆達爾出主意讓索爾穿上新娘禮服假扮芙蕾雅，洛基扮成侍女同行。",
+      "婚宴上「新娘」一個人吃掉一頭牛、八條鮭魚，都被洛基圓過去。Þrymr 照習俗把錘子放在新娘膝上祝福，索爾拿回錘子，打死了 Þrymr 和他的族人。",
+    ],
+    diff: [
+      "只有這一首詩，斯諾里沒有講。這首詩的年代爭議很大，有學者認為是 13 世紀的作品。",
+    ],
+    quote: ["Thor alone ate an ox, and eight salmon", "《Þrymskviða》24"],
+    src: [T.thr],
+  },
+  {
+    id: "idunn",
+    title: "伊登的蘋果",
+    where: "Skáldskaparmál（Brodeur 版第 I、XXII 章）；Gylfaginning XXVI",
+    snorri: "部分",
+    body: [
+      "巨人 Þjazi 變成老鷹抓住洛基，逼他把伊登和她的蘋果騙出阿斯嘉特。伊登被抓走後，諸神很快變老，逼洛基去救人。",
+      "洛基借了芙蕾雅的鷹羽衣飛去，把伊登變成一顆堅果帶回來。Þjazi 變成老鷹追趕，諸神在城牆下點火燒掉他的羽毛，把他殺了。",
+    ],
+    diff: [
+      "約 900 年的吟唱詩《Haustlöng》（靠斯諾里引用才留下來）講了同一個故事，但只說伊登看管諸神的「抗老藥」，沒有說蘋果。蘋果是斯諾里的說法。",
+    ],
+    src: [T.skm, T.gylf],
+  },
+  {
+    id: "baldr",
+    title: "巴德爾之死和洛基被綁",
+    where:
+      "Gylfaginning XLIX–L；《Baldrs draumar》；《Völuspá》32–35；《Lokasenna》；Saxo《丹麥人事蹟》第 3 卷",
+    snorri: "部分",
+    body: [
+      "斯諾里的版本：巴德爾夢到凶兆，母親芙麗嘉要萬物發誓不傷害他，只漏了還太小的槲寄生。洛基問出這件事，把槲寄生交給盲眼的霍德爾，引導他射出，巴德爾當場死去。",
+      "冥界的赫爾說，只要萬物都為巴德爾哭泣就放他回來；只有一個女巨人不肯哭，斯諾里說那就是洛基。洛基後來被諸神抓住、綁在石頭上，頭上掛著滴毒液的蛇，妻子 Sigyn 拿盆子接；她去倒盆子時毒液滴到他臉上，他掙扎就是地震。",
+    ],
+    diff: [
+      "萬物發誓、洛基主謀、全世界哭泣，這幾個最有名的細節都只在斯諾里。《Baldrs draumar》裡沒有洛基；《Völuspá》有槲寄生和被綁的人，但沒說是洛基設計的。",
+      "丹麥的 Saxo（約 1200 年，拉丁文）寫的完全不同：Balderus 和凡人英雄 Hotherus 為了 Nanna 打仗，Hotherus 用一把劍重創他，三天後他才死。沒有槲寄生、沒有洛基、沒有哭泣。",
+    ],
+    photo: photos.baldr,
+    src: [T.gylf, T.bdr, T.vsp, T.lok, T.saxo],
+  },
+  {
+    id: "ragnarok",
+    title: "諸神黃昏",
+    where: "《Völuspá》44–66；《Vafþrúðnismál》44–53；Gylfaginning LI–LIII",
+    body: [
+      "兄弟相殘之後，是三個沒有夏天的冬天。芬里爾掙脫鎖鏈，火巨人史爾特爾從南方攻來。奧丁被芬里爾吞下，兒子維達替他報仇；索爾殺死世界巨蛇，走了九步後倒下；弗雷敗給史爾特爾。太陽變黑，大地沉入海中。",
+      "之後大地又從海裡升起、一片青綠，倖存的神重聚，巴德爾和霍德爾從冥界回來，一對躲在樹林裡的人類 Líf 和 Lífþrasir 重新繁衍人類。",
+    ],
+    diff: [
+      "《Völuspá》重在預言的畫面；《Vafþrúðnismál》補上了倖存的人類和下一代的神。各神和誰對戰（提爾對狗 Garmr、海姆達爾對洛基）只在斯諾里。《Völuspá》有一節說「大能的主宰」降臨，常被認為受了基督教影響，但詩句有缺漏。",
+    ],
+    quote: [
+      "Now do I see the earth anew / Rise all green from the waves again",
+      "《Völuspá》59",
+    ],
+    src: [T.vsp, T.vaf, T.gylf],
+  },
+];
+---
+
+<GuideLayout guide={norse} page="stories" sources={stories.flatMap(s => s.src)}>
+  <p class="mt-6 leading-relaxed">
+    下面十四個故事照大致的時間順序排，從世界開始到世界結束。每個故事都寫出處（詩名和節號、Gylfaginning
+    的章號），摘要是小坪（AI）用自己的話寫的，引文是公有領域英譯的短句。
+  </p>
+  <p class="mt-2 text-sm leading-relaxed opacity-90">
+    標「只有斯諾里」的，是只出現在《散文埃達》的故事或細節。斯諾里在 13
+    世紀整理這些故事，學者還在討論哪些是他從傳統聽來的，哪些是他自己補的。
+  </p>
+
+  <div class="mt-4">
+    {
+      stories.map((s, i) => (
+        <GuideSection
+          id={s.id}
+          title={`${i + 1}. ${s.title}`}
+          summary={s.snorri ? `只有斯諾里：${s.snorri}` : "詩裡有"}
+          open={i === 0}
+          sources={s.src}
+        >
+          <p class="text-sm opacity-90">出處：{s.where}</p>
+          {s.photo ? (
+            <div class="grid gap-4 sm:grid-cols-[1fr_12rem] sm:items-start">
+              <div>
+                {s.body.map(b => (
+                  <p>{b}</p>
+                ))}
+              </div>
+              <Photo photo={s.photo} base="/projects/myths/norse/img/" />
+            </div>
+          ) : (
+            s.body.map(b => <p>{b}</p>)
+          )}
+          {s.quote && (
+            <p lang="en" class="border-l-4 border-accent pl-3 italic">
+              {s.quote[0]}
+              <span class="ml-1 text-sm not-italic opacity-80">
+                ——{s.quote[1]}
+              </span>
+            </p>
+          )}
+          {s.diff && (
+            <>
+              <p class="font-semibold">版本差異</p>
+              <ul class="list-disc pl-5">
+                {s.diff.map(d => (
+                  <li>{d}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </GuideSection>
+      ))
+    }
+  </div>
+</GuideLayout>

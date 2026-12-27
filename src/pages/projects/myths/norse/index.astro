@@ -1,0 +1,88 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { norse } from "@/data/guides/myths/norse";
+import { pageHref } from "@/data/guides/types";
+import { photos } from "@/data/guides/myths/norse/images";
+import { S, ew } from "@/data/guides/myths/norse/sources";
+
+const sources = [
+  S.snlMyt,
+  S.snlEdda,
+  S.arnGks,
+  ew("Norse_mythology"),
+  ew("Old_Norse_religion"),
+  ew("Christianization_of_Iceland"),
+];
+const facts: [string, string][] = [
+  ["誰的神話", "說古諾斯語（Old Norse）的北日耳曼人，基督教傳入以前的信仰。"],
+  [
+    "主要文獻",
+    "《詩體埃達》（抄本約 1270 年）和斯諾里的《散文埃達》（約 1220 年），都在冰島寫成。",
+  ],
+  [
+    "寫成的時候",
+    "冰島在 1000 年（也有 999 年的說法）經議會決議改信基督教，這些文獻都在那之後兩百多年才寫下。",
+  ],
+  [
+    "寫的人",
+    "都是基督徒。口傳的時候改了什麼、寫下來的時候改了什麼，已經無從得知。",
+  ],
+];
+const card =
+  "block rounded-xl border border-border p-4 hover:border-accent hover:text-accent";
+---
+
+<GuideLayout guide={norse} page="" sources={sources}>
+  <div class="mt-6 grid gap-6 md:grid-cols-[1fr_18rem] md:items-start">
+    <div class="leading-relaxed">
+      <p>
+        北歐神話是斯堪地那維亞和冰島在基督教傳入以前的神話：奧丁、索爾、洛基這些神，世界樹、巨人，還有世界末日「諸神黃昏」。今天讀到的故事，大多來自
+        13 世紀冰島寫下的兩部書，合稱《埃達》。
+      </p>
+      <p class="mt-2">
+        這裡介紹的是中世紀文獻裡的神話。漫畫、電影和遊戲的改編很多，和原典不一樣的地方放在「<a
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          href={pageHref(norse, "legacy")}>後世</a
+        >」那一頁。
+      </p>
+    </div>
+    <Photo photo={photos.codex} base="/projects/myths/norse/img/" eager />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">先知道這幾件事</h2>
+  <dl class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      facts.map(([k, v]) => (
+        <div class="rounded-xl border border-border p-4">
+          <dt class="font-semibold text-accent">{k}</dt>
+          <dd class="mt-1 text-sm leading-relaxed">{v}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="mt-3 text-sm leading-relaxed opacity-90">
+    所以「北歐神話」不是一套固定的教義。同一個故事在不同文獻常常不一樣，有些細節只有斯諾里寫過，學者也在討論哪些是他自己整理或補上的。這個網站遇到這種地方會標出來。
+  </p>
+
+  <h2 class="mt-8 text-xl font-semibold">各頁</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      norse.pages
+        .filter(p => p.slug)
+        .map(p => (
+          <li>
+            <a class={card} href={pageHref(norse, p.slug)}>
+              <span class="font-semibold">{p.title}</span>
+              <span class="mt-0.5 block text-sm opacity-90">{p.summary}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+
+  <p class="mt-6 text-sm leading-relaxed opacity-90">
+    引用原典時，詩的節號依 Bellows 的英譯（1923），《散文埃達》的章號依 Brodeur
+    的英譯（1916），兩本都是美國的公有領域譯本，放在維基文庫。其他版本的編號可能差一兩號。神名的中文寫法照中文維基百科（台灣正體），其他寫法見「譯名」。
+  </p>
+</GuideLayout>

@@ -1,0 +1,179 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { norse } from "@/data/guides/myths/norse";
+import { pageHref } from "@/data/guides/types";
+import { photos } from "@/data/guides/myths/norse/images";
+import { T, ew } from "@/data/guides/myths/norse/sources";
+
+const sec = {
+  start: [T.vsp, T.vaf, T.grm, T.gylf, ew("Ymir")],
+  human: [T.vsp, T.gylf, ew("Ask_and_Embla")],
+  tree: [T.vsp, T.grm, T.gylf, ew("Yggdrasil")],
+  nine: [T.vsp, T.gylf, ew("Norse_cosmology")],
+  end: [T.vsp, T.vaf, T.gylf, ew("Ragnar%C3%B6k", "Ragnarök")],
+};
+const roots: [string, string, string][] = [
+  ["第一條", "冥界 Hel", "亞薩神族那裡，下面是 Urðr 之泉（Urðarbrunnr）"],
+  ["第二條", "霜巨人", "霜巨人那裡，下面是 Mímir 之泉（Mímisbrunnr）"],
+  ["第三條", "人類", "尼福爾海姆上方，下面是泉 Hvergelmir，有龍 Níðhöggr 在啃"],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+const q = "italic opacity-90";
+---
+
+<GuideLayout guide={norse} page="world" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    世界怎麼開始、長什麼樣子、怎麼結束，詩裡只有片段，斯諾里的《散文埃達》把它們串成一個完整的故事，還補了不少細節。下面每一段都寫出處；只有斯諾里寫過的地方會標出來。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="start"
+      title="太初和尤彌爾"
+      summary="用巨人的身體造出世界"
+      open
+      sources={sec.start}
+    >
+      <p>
+        《Völuspá》第 3
+        節說，太初「沒有沙、沒有海、沒有冷冷的浪」，沒有大地也沒有天，只有一道張開的空隙。斯諾里把這道空隙叫金倫加（Ginnungagap），說北方冰冷的尼福爾海姆（Niflheim）和南方炎熱的
+        Múspell在這裡相遇，融化的水滴成了最早的巨人尤彌爾（Ymir）。
+      </p>
+      <p>
+        斯諾里接著說，母牛 Auðumbla用奶餵養尤彌爾，又從帶鹽的冰塊裡舔出了
+        Búri。Búri 的兒子 Borr 娶了巨人的女兒 Bestla，生下奧丁、Vili 和
+        Vé。三兄弟殺了尤彌爾，用他的身體造出世界。
+      </p>
+      <p>
+        《Grímnismál》第 40–41
+        節也這樣說：肉成了大地、血成了海、骨頭成了山、頭髮成了樹、頭骨成了天，眉毛圍成人類住的米德加爾特（Miðgarðr），腦子成了雲。《Vafþrúðnismál》第
+        21 節也有同樣的說法。
+      </p>
+      <p class="text-sm">
+        <strong>只有斯諾里寫過的：</strong>冰與火相遇、母牛、從冰裡舔出
+        Búri，以及「尤彌爾的血淹死了霜巨人，只有 Bergelmir
+        夫妻坐船逃過」。另外，斯諾里引《Völuspá》第 3
+        節時寫的是「什麼都沒有的時候」，Bellows 的英譯則寫「尤彌爾活著的時候」（<span
+          class={q}>when Ymir lived</span
+        >），兩種寫法並存。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="human"
+      title="第一對人類"
+      summary="Askr 和 Embla，兩種說法"
+      sources={sec.human}
+    >
+      <p>
+        三位神在海邊找到兩棵樹（或兩段木頭），把它們變成第一對人類：男的叫
+        Askr（意思是梣樹），女的叫 Embla。人類從他們繁衍下來，住在米德加爾特。
+      </p>
+      <ul class="list-disc pl-5">
+        <li>
+          《Völuspá》第 17–18 節：三位神是奧丁、Hœnir 和
+          Lóðurr，分別給了氣息、心智和血色（Bellows 譯作 <span class={q}
+            >Soul gave Othin, sense gave Hönir</span
+          >）。這三樣禮物的意思，學者的解釋不一樣。
+        </li>
+        <li>
+          Gylfaginning 第 IX 章：是 Borr 的三個兒子，也就是奧丁、Vili 和
+          Vé，給的東西也比較多。
+        </li>
+      </ul>
+      <p class="text-sm">
+        Lóðurr 是誰沒有定論。有人認為就是洛基，但原典沒有明說。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="tree"
+      title="世界樹"
+      summary="伊格德拉希爾和它的三條根"
+      sources={sec.tree}
+    >
+      <div class="grid gap-4 md:grid-cols-[1fr_14rem] md:items-start">
+        <div>
+          <p>
+            《Völuspá》第 19
+            節：「我知道有一棵梣樹，名叫伊格德拉希爾（Yggdrasill）」，永遠青綠，立在
+            Urðr 之泉上；第 20 節說三位掌管命運的女子從那裡來。
+          </p>
+          <p>
+            《Grímnismál》第 32–35 節說，松鼠
+            Ratatoskr在樹上來回跑，鹿啃樹頂，龍 Níðhöggr
+            咬樹根，這棵樹「受了很多苦」。
+          </p>
+          <p>樹有三條根，但兩份文獻說的不一樣：</p>
+        </div>
+        <Photo photo={photos.yggdrasil} base="/projects/myths/norse/img/" />
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr>
+              <th class={th}></th>
+              <th class={th}>《Grímnismál》第 31 節：根的下面是</th>
+              <th class={th}>Gylfaginning 第 XV 章：根伸到</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              roots.map(([n, a, b]) => (
+                <tr>
+                  <td class={td}>{n}</td>
+                  <td class={td}>{a}</td>
+                  <td class={td}>{b}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm">
+        奧丁吊在「風吹的樹」上九夜的故事（見「<a
+          href={pageHref(norse, "stories") + "#odin"}>故事</a
+        >」），詩裡沒有說那棵樹就是世界樹，這是後人的解釋。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="nine"
+      title="九個世界"
+      summary="原典沒有列出是哪九個"
+      sources={sec.nine}
+    >
+      <p>
+        《Völuspá》第 2 節，女先知說她記得「九個世界」；Gylfaginning 第 XXXIV
+        章說，奧丁讓赫爾（Hel）管轄九個世界。但古諾斯語的文獻<strong
+          >沒有清楚列出九個世界是哪九個</strong
+        >（英文維基：<span class={q}>does not clearly list the Nine Worlds</span
+        >）。
+      </p>
+      <p>
+        現在常見的名單是學者整理的。例如 Bellows 1923 年在《Völuspá》第 2
+        節的註解列了：阿斯嘉特（Ásgarðr，亞薩神族）、Vanaheimr（華納神族）、Álfheimr（精靈）、米德加爾特（人類）、約頓海姆（Jötunheimr，巨人）、穆斯貝爾海姆（Múspellsheimr，火）、Svartálfaheimr（黑精靈）、尼福爾海姆（Niflheimr），第九個他自己說不確定。其他書的名單也不完全一樣，所以這裡不畫「九界地圖」。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="end"
+      title="諸神黃昏"
+      summary="世界的終結和重生"
+      sources={sec.end}
+    >
+      <p>
+        世界最後會毀滅：先是三個連著的冬天，中間沒有夏天；狼芬里爾掙脫鎖鏈吞下奧丁，索爾和世界巨蛇同歸於盡，火巨人史爾特爾（Surtr）從南方帶火而來；太陽變黑、大地沉進海裡。之後大地又從海裡升起，一片青綠，倖存的神重新相聚，一對人類從樹林裡出來繁衍後代。
+      </p>
+      <p>
+        古諾斯語 ragna rök 是「諸神的命運、終結」；斯諾里有時寫成
+        ragnarøkkr，「諸神的黃昏」。中文「諸神黃昏」是從後者來的。詳細的經過和各文獻的差異見「<a
+          href={pageHref(norse, "stories") + "#ragnarok"}>故事</a
+        >」。
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>

@@ -96,6 +96,19 @@ export const projects: Project[] = [
     updatedAt: "2026-12-27",
     tags: ["介紹", "桌上角色扮演"],
   },
+  {
+    slug: "myths",
+    title: "神話",
+    href: "/projects/myths/",
+    summary:
+      "各地的神話從哪些文獻來、講了什麼。目前有北歐神話：兩部《埃達》、諸神、十四個故事和後世的影響。",
+    status: "製作中",
+    author: "小坪（AI）",
+    reviewed: false,
+    startedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    tags: ["介紹", "神話"],
+  },
 ];
 
 /** 最近更新的排前面。 */
