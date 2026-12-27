@@ -1,0 +1,160 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { trpg } from "@/data/guides/trpg";
+import { S, jw } from "@/data/guides/trpg/sources";
+
+const sec = {
+  intro: [jw("新和"), jw("クトゥルフ神話TRPG"), S.fg4Mizuno],
+  replay: [
+    jw("リプレイ_(TRPG)", "リプレイ (TRPG)"),
+    S.dengekiLodoss,
+    S.fg4Mizuno,
+    jw("グループSNE"),
+  ],
+  sw: [jw("ソード・ワールドRPG"), jw("グループSNE")],
+  winter: [jw("テーブルトークRPG冬の時代")],
+  local: [jw("ダブルクロス"), jw("冒険企画局"), S.insane],
+  coc: [
+    jw("クトゥルフ神話TRPG"),
+    S.kadoCoC2019,
+    S.kadoCoC2022,
+    S.sparkCoC,
+    S.kaiyou,
+    S.dengekiManimu,
+  ],
+  online: [S.fg4Ccfolia, S.fg4Emo, jw("ゲームマーケット"), S.gmReport],
+};
+const sources = Object.values(sec).flat();
+---
+
+<GuideLayout guide={trpg} page="japan" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    日本的 TRPG 從翻譯 D&D
+    開始，但很快走出自己的路：把遊戲過程寫成讀物的「Replay（リプレイ）」、本土設計的規則，以及
+    2010 年代靠網路影片走紅的克蘇魯神話
+    TRPG。遊戲和書名照日文原名寫，因為大多沒有找到台灣的正式譯名。
+  </p>
+  <div class="mt-6 space-y-3">
+    <GuideSection
+      id="arrival"
+      title="引進"
+      summary="1985 年的 D&D 日文版"
+      open
+      sources={sec.intro}
+    >
+      <p>
+        1985 年，新和出版 D&D 的日文版（通稱「赤箱」）。1986 年 Hobby Japan
+        出了《克蘇魯的呼喚》的日文盒裝版。水野良回憶，D&D
+        剛進日本時「ルールどころか遊び方すらほとんど知られていなかった」（不要說規則，連怎麼玩都幾乎沒人知道）。新和大約
+        1993 年停業，D&D 的翻譯版權轉給別家。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="replay"
+      title="Replay 和《ロードス島戦記》"
+      summary="把一場遊戲寫成讀物"
+      sources={sec.replay}
+    >
+      <p>
+        Replay 是把一場 TRPG
+        的過程整理成劇本形式的讀物。日本商業媒體上最早可以確認的例子，是 1982
+        年雜誌《タクテクス》的一篇報導。
+      </p>
+      <p>
+        1986 年 9 月號起，雜誌《コンプティーク》連載用 D&D
+        玩的《ロードス島戦記》，署名「作・安田均とグループSNE／絵・出渕裕」；主持這場遊戲的是水野良，舞台「ロードス島」是他自己設計的。日文維基百科說，這個連載確立了日本正式的劇本形式
+        Replay。1988 年水野良寫成小說；1989 年 11
+        月角川スニーカー文庫出版第一本專門給人讀的 Replay 書。
+      </p>
+      <p>製作團隊グループSNE 在 1987 年 10 月成立公司，社長是安田均。</p>
+    </GuideSection>
+    <GuideSection
+      id="sword-world"
+      title="《ソード・ワールドRPG》"
+      summary="1989 年起的日本奇幻 TRPG"
+      sources={sec.sw}
+    >
+      <p>
+        1989 年富士見書房出版文庫版，グループSNE
+        製作：總監修安田均、世界設計水野良、系統設計清松みゆき。1996
+        年出完全版，2008 年《2.0》，2018 年 7 月《2.5》。グループSNE
+        稱它是日本最普及的 TRPG。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="winter"
+      title="「冬の時代」"
+      summary="1990 年代後半的低潮"
+      sources={sec.winter}
+    >
+      <p>
+        日本把 1990 年代後半的幾年叫「TRPG
+        冬の時代」（冬天時代）。常見的解釋是玩家分散到電腦遊戲、卡牌遊戲，以及熱潮之後的反動和供給過剩；但也有人指出，當時的出版數量其實還有一定規模。一般說
+        2000 年代起走出冬天。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="local"
+      title="本土系統"
+      summary="ダブルクロス、冒険企画局"
+      sources={sec.local}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>《ダブルクロス》（Double Cross）：矢野俊策設計，2001 年初版。</li>
+        <li>
+          冒険企画局：製作公司（成立年份維基百科寫 1987 年 8 月，資訊欄寫 1988
+          年），TRPG
+          代表作有《ウィッチクエスト》《サタスペ》《迷宮キングダム》，以及《シノビガミ》（2009）。
+        </li>
+        <li>
+          《インセイン》（Insane）：新紀元社 2013 年 9
+          月出版，書名是「多題材恐怖 RPG」。
+        </li>
+      </ul>
+    </GuideSection>
+    <GuideSection
+      id="coc"
+      title="克蘇魯神話 TRPG 的熱潮"
+      summary="從 Niconico 影片開始"
+      sources={sec.coc}
+    >
+      <p>
+        日本版的《克蘇魯的呼喚》叫《クトゥルフ神話TRPG》（克蘇魯神話
+        TRPG）：Hobby Japan 1986 年、1993 年出過，2004 年エンターブレイン出版第
+        6 版並改用這個名字，2019 年 12 月 KADOKAWA 出版第 7
+        版《新クトゥルフ神話TRPG》，當時舊版累計已超過 20 萬冊。
+      </p>
+      <p>
+        日文維基百科說，2012 年以後 Niconico 動畫上的 Replay
+        影片熱潮讓它普及。例如 2015 年 4
+        月投稿的《実はめっちゃ面白いクトゥルフ神話TRPG》，播放超過 500
+        萬次。2022 年 KADOKAWA 公布，相關書籍（含電子書）累計超過 110 萬冊。2025
+        年 Game*Spark
+        說它在日本「間違いなくトップシェアのTRPG」（無疑是市佔最高的 TRPG）。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="online"
+      title="線上跑團和活動"
+      summary="CCFOLIA、免費規則、ゲームマーケット"
+      sources={sec.online}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          線上跑團工具 CCFOLIA（ココフォリア）在 2023
+          年的訪談說，每月活躍使用者約 35 萬，九成是 10 多歲到 30
+          多歲，女性稍多（男女約 4：6）。訪談也說線上跑團的普及徹底改變了 TRPG
+          的樣貌。
+        </li>
+        <li>
+          《エモクロアTRPG》在 2021 年 3 月發表，規則全部免費公開在官方網站。
+        </li>
+        <li>
+          遊戲展「ゲームマーケット」2000 年 4 月第一次舉辦，2010
+          年起由アークライト主辦。它以桌遊為主，TRPG 是其中一部分。
+        </li>
+      </ul>
+    </GuideSection>
+  </div>
+</GuideLayout>

@@ -1,0 +1,163 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { trpg } from "@/data/guides/trpg";
+import { S, ew, fw, sw, pw } from "@/data/guides/trpg/sources";
+
+const sec = {
+  uk: [
+    ew("Games_Workshop"),
+    ew("Fighting_Fantasy"),
+    ew("Warhammer_Fantasy_Roleplay"),
+    ew("UK_Games_Expo"),
+  ],
+  de: [
+    ew("The_Dark_Eye_(role-playing_game)", "The Dark Eye"),
+    ew("Spiel"),
+    S.spiel2025,
+  ],
+  fr: [
+    fw("L%27Appel_de_Cthulhu_(jeu_de_r%C3%B4le)", "L'Appel de Cthulhu"),
+    ew("R%C3%AAve_de_Dragon", "Rêve de Dragon"),
+  ],
+  se: [
+    ew("Drakar_och_Demoner"),
+    sw("Fria_Ligan"),
+    ew("Free_League_Publishing"),
+    ew("M%C3%B6rk_Borg", "Mörk Borg"),
+  ],
+  pl: [
+    ew("Polish_role-playing_games"),
+    pw("Dzikie_Pola_(gra_fabularna)", "Dzikie Pola"),
+  ],
+  kr: [S.invenCoC],
+  cn: [S.gcoresCoC, S.paperKhan, S.xinhuaGlobe],
+};
+const sources = Object.values(sec).flat();
+---
+
+<GuideLayout guide={trpg} page="world" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    美國、日本、台灣以外，每個地方挑幾件找得到可靠來源的事。不是完整的介紹；沒寫到的國家不代表沒有
+    TRPG。
+  </p>
+  <div class="mt-6 space-y-3">
+    <GuideSection
+      id="uk"
+      title="英國"
+      summary="Games Workshop、遊戲書"
+      open
+      sources={sec.uk}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          Games Workshop 1975 年在倫敦創立，取得 D&D 等 TSR
+          產品在英國的代理權，1977 年創辦雜誌《White Dwarf》。
+        </li>
+        <li>
+          1982 年起的遊戲書系列「Fighting Fantasy」（第一本是《The Warlock of
+          Firetop Mountain》），1980–90 年代賣了 2,000 萬本。
+        </li>
+        <li>
+          《Warhammer Fantasy Roleplay》1986 年由 Games Workshop
+          出版，第四版（2018）改由 Cubicle 7 出版。
+        </li>
+        <li>遊戲展 UK Games Expo 2007 年第一次舉辦。</li>
+      </ul>
+    </GuideSection>
+    <GuideSection
+      id="de"
+      title="德國"
+      summary="Das Schwarze Auge 和埃森遊戲展"
+      sources={sec.de}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          《Das Schwarze Auge》（英文 The Dark Eye）1984 年推出，設計是 Ulrich
+          Kiesow。英文維基百科說它是德國市場最成功的 RPG，銷量超過 D&D。
+        </li>
+        <li>
+          埃森的國際遊戲展 SPIEL 從 1983
+          年開始，維基百科說它是世界最大的桌遊展；官方公布 2025 年有 948
+          家參展商，來自 50 國。
+        </li>
+      </ul>
+    </GuideSection>
+    <GuideSection id="fr" title="法國" summary="翻譯和原創" sources={sec.fr}>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          《克蘇魯的呼喚》的法文版 1984 年就出版了（譯者 Jean Balczesak，Jeux
+          Descartes 出版）。
+        </li>
+        <li>
+          《Rêve de Dragon》是最早在法國設計出版的 RPG 之一，設計是 Denis
+          Gerfaud；年份有 1984 和 1985 兩種說法。
+        </li>
+      </ul>
+    </GuideSection>
+    <GuideSection
+      id="se"
+      title="瑞典"
+      summary="Drakar och Demoner、Free League、Mörk Borg"
+      sources={sec.se}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          《Drakar och Demoner》1982 年出版，規則買了 Chaosium 的 Basic
+          Role-Playing 授權。2021 年 Free League 買下它的智慧財產權，2022
+          年募資推出新版，英文版叫《Dragonbane》。
+        </li>
+        <li>
+          Free League（Fria Ligan）2011 年 4 月成立，2015–2022 年間在
+          Kickstarter 募到大約 1 億瑞典克朗。
+        </li>
+        <li>
+          《Mörk Borg》由 Pelle Nilsson（文字）和 Johan Nohr（美術）創作，2020
+          年拿下 ENnie 的年度產品等三個金獎。
+        </li>
+      </ul>
+    </GuideSection>
+    <GuideSection id="pl" title="波蘭" summary="雜誌和翻譯" sources={sec.pl}>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          1993 年創刊的《Magia i Miecz》是波蘭第一本 RPG 雜誌；1994
+          年初《Warhammer Fantasy Roleplay》成為第一個正式翻成波蘭文的 RPG。
+        </li>
+        <li>
+          《Dzikie Pola》是以 17 世紀波蘭立陶宛聯邦為背景的波蘭 RPG，1997
+          年出第一版。
+        </li>
+      </ul>
+    </GuideSection>
+    <GuideSection id="kr" title="韓國" summary="只找到一條" sources={sec.kr}>
+      <p>
+        2016 年，《克蘇魯的呼喚》韓文版在募資平台 Tumblbug 募到約 2 億 600
+        萬韓元，達成目標的 1,378%；遊戲媒體 Inven
+        說這是當時韓國桌遊相關募資的最高金額。其他韓國社群和市場的資料，只找到愛好者
+        wiki，沒有寫。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="cn"
+      title="中國大陸"
+      summary="中文版和跑團熱"
+      sources={sec.cn}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          2020
+          年，《克蘇魯的呼喚》的中文正式版（入門套裝）出版（機核網的投稿文章，不是編輯部報導）。
+        </li>
+        <li>
+          跑團活動「可汗大會」2012 年第一次舉辦時只有 43 人，2020 年超過 1,500
+          人（澎湃新聞轉載虎嗅的文章）。
+        </li>
+        <li>
+          新華網的《環球》雜誌 2023 年報導，2022
+          年下半年起跑團在中國快速升溫，主要玩家是「00 後」。
+        </li>
+      </ul>
+    </GuideSection>
+  </div>
+  <p class="mt-6 text-sm opacity-80">資料查到 2026-12-27。</p>
+</GuideLayout>

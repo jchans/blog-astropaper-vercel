@@ -1,0 +1,254 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { trpg } from "@/data/guides/trpg";
+import { photos } from "@/data/guides/trpg/images";
+import { S, ew, jw } from "@/data/guides/trpg/sources";
+
+type Item = [string, string];
+const eras: {
+  id: string;
+  title: string;
+  summary: string;
+  items: Item[];
+  sources: { label: string; url: string }[];
+}[] = [
+  {
+    id: "wargames",
+    title: "兵棋",
+    summary: "1812–1971：在桌上推演打仗",
+    items: [
+      [
+        "1812",
+        "普魯士的 Reisswitz 向國王展示一座木製的兵棋桌，這是普魯士兵棋（Kriegsspiel）的原型。1824 年他的兒子寫成兵棋手冊。",
+      ],
+      [
+        "1913",
+        "英國小說家 H. G. Wells 出版《Little Wars》，一套玩具兵的規則。",
+      ],
+      [
+        "1969",
+        "David Wesely 主持以虛構小鎮為背景的拿破崙時代兵棋《Braunstein》。英文維基百科有的頁面稱它是第一個桌上角色扮演遊戲，有的只說它很有影響。",
+      ],
+      [
+        "1971",
+        "Gary Gygax 和 Jeff Perren 的中世紀兵棋《Chainmail》出版，附錄加入了精靈、半獸人和龍。",
+      ],
+    ],
+    sources: [
+      ew("Kriegsspiel"),
+      ew("Little_Wars"),
+      ew("Braunstein_(game)"),
+      ew("Tabletop_role-playing_game"),
+      ew("Chainmail_(game)"),
+      S.bnf,
+    ],
+  },
+  {
+    id: "birth",
+    title: "誕生",
+    summary: "1974–1979：D&D 和第一批跟上的遊戲",
+    items: [
+      [
+        "1974",
+        "Gygax 和 Dave Arneson 設計的《龍與地下城》由 TSR 出版，通常被視為第一款市售的角色扮演遊戲。法國國家圖書館說它是歷史兵棋的後代。",
+      ],
+      ["1977", "科幻遊戲《Traveller》出版。"],
+      ["1978", "Chaosium 出版《RuneQuest》，用百分骰判定。"],
+    ],
+    sources: [
+      ew("Dungeons_%26_Dragons", "Dungeons & Dragons"),
+      S.bnf,
+      ew("Tabletop_role-playing_game"),
+      ew("Traveller_(role-playing_game)"),
+      ew("RuneQuest"),
+    ],
+  },
+  {
+    id: "80s90s",
+    title: "百花齊放",
+    summary: "1980–1990 年代：恐怖、科幻、通用系統和日本的 Replay",
+    items: [
+      [
+        "1981",
+        "《克蘇魯的呼喚》（Call of Cthulhu）出版；同年還有超級英雄遊戲《Champions》。",
+      ],
+      ["1985", "日本的新和出版 D&D 日文版。"],
+      [
+        "1986",
+        "通用系統《GURPS》出版。日本雜誌《コンプティーク》開始連載《ロードス島戦記》的 Replay（把一場遊戲寫成劇本形式的讀物）。",
+      ],
+      [
+        "1988–1989",
+        "《Cyberpunk》《Shadowrun》出版；日本的《ソード・ワールドRPG》1989 年出文庫版。",
+      ],
+      [
+        "1991",
+        "White Wolf 出版《Vampire: The Masquerade》，開啟「World of Darkness」系列。",
+      ],
+      ["1997", "Wizards of the Coast 收購 TSR。"],
+      [
+        "1990 年代後半",
+        "日本稱這幾年是「TRPG 冬の時代」，常見的解釋是玩家流向電玩和卡牌遊戲；也有人指出出版數量其實沒那麼少。",
+      ],
+    ],
+    sources: [
+      ew("Call_of_Cthulhu_(role-playing_game)"),
+      ew("Champions_(role-playing_game)"),
+      jw("新和"),
+      ew("GURPS"),
+      S.dengekiLodoss,
+      ew("Cyberpunk_(role-playing_game)"),
+      ew("Shadowrun"),
+      jw("ソード・ワールドRPG"),
+      ew("Vampire:_The_Masquerade"),
+      ew("World_of_Darkness"),
+      ew("Wizards_of_the_Coast"),
+      jw("テーブルトークRPG冬の時代"),
+    ],
+  },
+  {
+    id: "open",
+    title: "開放授權和獨立遊戲",
+    summary: "2000 年代：OGL、The Forge、Pathfinder",
+    items: [
+      [
+        "2000",
+        "D&D 第三版推出 d20 System，大部分規則用 Open Game License（OGL）開放。其他出版社也用它出了遊戲，例如 2002 年的超級英雄遊戲《Mutants & Masterminds》。",
+      ],
+      [
+        "2001",
+        "Ron Edwards 等人的論壇「The Forge」重新開張，成為 2000 年代初自稱「獨立 RPG」（indie RPG）社群的中心，一直運作到 2012 年。",
+      ],
+      ["2003", "《Fate》發表。"],
+      [
+        "2006–2008",
+        "老玩家用 OGL 復刻舊版 D&D 的規則，例如 OSRIC（2006），這股風潮後來叫 OSR（見 OSR 頁）。",
+      ],
+      [
+        "2009",
+        "Paizo 以 D&D 3.5 版的開放規則改寫出《Pathfinder》；沒有主持人的《Fiasco》出版。",
+      ],
+    ],
+    sources: [
+      ew("D20_System"),
+      ew("Mutants_%26_Masterminds", "Mutants & Masterminds"),
+      ew("Open_Game_License"),
+      ew("Ron_Edwards_(game_designer)"),
+      ew("Indie_role-playing_game"),
+      ew("Fate_(role-playing_game_system)"),
+      ew("OSRIC"),
+      ew("Pathfinder_Roleplaying_Game"),
+      ew("Fiasco_(role-playing_game)"),
+    ],
+  },
+  {
+    id: "stream",
+    title: "實況和群眾募資",
+    summary: "2010 年代以後：看別人玩，也一起出錢",
+    items: [
+      [
+        "2010",
+        "《Apocalypse World》出版，之後出現大量「Powered by the Apocalypse」遊戲。",
+      ],
+      ["2012 年以後", "日本 Niconico 上的克蘇魯 TRPG Replay 影片走紅。"],
+      [
+        "2015",
+        "由一群專業配音員玩 D&D 的實況節目《Critical Role》在 3 月 12 日首播。維基百科說實況節目助長了 2010–2020 年代的 TRPG 復興。",
+      ],
+      [
+        "2021",
+        "《Avatar Legends》在 Kickstarter 募得 9,535,317 美元，ICv2 稱它是當時募資最多的 RPG。",
+      ],
+      [
+        "2024",
+        "《Cosmere RPG》募得 15,149,874 美元（ICv2 的數字；維基百科寫 1,470 萬以上）。",
+      ],
+      [
+        "2026",
+        "D&D 第五版的補充書《Neon Odyssey》募得超過 1,520 萬美元，Tabletop Gaming 稱它是募資最多的 TRPG 專案。",
+      ],
+    ],
+    sources: [
+      ew("Apocalypse_World"),
+      jw("クトゥルフ神話TRPG"),
+      ew("Critical_Role"),
+      S.cnbcCR,
+      ew("Actual_play"),
+      S.icvAvatar,
+      S.icvCosmere,
+      ew("Cosmere_Roleplaying_Game"),
+      S.tgNeon,
+    ],
+  },
+  {
+    id: "ogl",
+    title: "2023 年的授權風波",
+    summary: "OGL 1.1 和 ORC",
+    items: [
+      [
+        "2022 年 12 月",
+        "外流的 OGL 1.1 草案要年收入 75 萬美元以上的創作者付權利金。",
+      ],
+      [
+        "2023 年 1 月",
+        "玩家發起 #OpenDND，取消 D&D Beyond 訂閱。Paizo 宣布另做一套開放授權 ORC，不歸任何出版社所有。",
+      ],
+      [
+        "2023 年 1 月 27 日",
+        "Wizards of the Coast 宣布 OGL 1.0a 維持不變，並把 D&D 5.1 版的系統參考文件（SRD）改用創用 CC 授權。",
+      ],
+      ["2023 年 7 月", "ORC 授權正式發布。"],
+    ],
+    sources: [
+      ew("Open_Game_License"),
+      S.cnbcOGL,
+      S.gizOGL,
+      S.ddbOGL,
+      ew("ORC_License"),
+      S.tgnORC,
+    ],
+  },
+];
+const sources = eras.flatMap(e => e.sources);
+---
+
+<GuideLayout guide={trpg} page="history" sources={sources}>
+  <div class="mt-6 grid gap-6 md:grid-cols-[1fr_18rem] md:items-start">
+    <p class="max-w-3xl leading-relaxed">
+      TRPG
+      是從兵棋（在桌上推演打仗的遊戲）發展出來的。下面依年代整理，點開每一段看年表。「第一個」的說法不一，會並列。
+    </p>
+    <Photo photo={photos.wells} base="/projects/trpg/img/" eager />
+  </div>
+  <div class="mt-6 space-y-3">
+    {
+      eras.map((e, i) => (
+        <GuideSection
+          id={e.id}
+          title={e.title}
+          summary={e.summary}
+          open={i === 0}
+          sources={e.sources}
+        >
+          {e.id === "wargames" && (
+            <Photo
+              photo={photos.kriegsspiel}
+              base="/projects/trpg/img/"
+              class="mb-3 max-w-md"
+            />
+          )}
+          <ol class="space-y-2">
+            {e.items.map(([y, t]) => (
+              <li class="grid gap-x-3 sm:grid-cols-[7.5rem_1fr]">
+                <span class="font-semibold text-accent">{y}</span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ol>
+        </GuideSection>
+      ))
+    }
+  </div>
+</GuideLayout>

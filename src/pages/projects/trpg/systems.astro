@@ -1,0 +1,67 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import SystemsFilter from "@/components/guide/trpg/SystemsFilter.astro";
+import { trpg } from "@/data/guides/trpg";
+import { S, ew } from "@/data/guides/trpg/sources";
+import { systems } from "@/data/guides/trpg/systems";
+
+const seen = new Set<string>();
+const sources = [
+  S.umsl,
+  S.wsl,
+  ew("Tabletop_role-playing_game"),
+  ew("Indie_role-playing_game"),
+  ew("Powered_by_the_Apocalypse"),
+  ...systems.map(s => s.src),
+].filter(s => (seen.has(s.url) ? false : (seen.add(s.url), true)));
+---
+
+<GuideLayout guide={trpg} page="systems" sources={sources}>
+  <div class="mt-6 max-w-3xl space-y-2 leading-relaxed">
+    <p>
+      TRPG
+      的「系統」就是一套規則。有的系統專為某種題材設計，有的不限題材；各套的規則複雜度和重點也不一樣。
+    </p>
+    <p class="text-sm opacity-80">
+      <strong>這是為了方便理解的分法，不是公認標準。</strong
+      >沒有找到圖書館或學術單位提出的權威分類；同一套遊戲常常跨好幾類。下面只在有來源支持時才標「調查」「敘事」或「沒有主持人」。常聽到的「規則輕／規則重」只找到論壇和部落格的說法，所以這裡不分。
+    </p>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">幾個常見的角度</h2>
+  <dl class="mt-3 grid max-w-3xl gap-3 text-sm leading-relaxed sm:grid-cols-2">
+    <div class="rounded-xl border border-border p-3">
+      <dt class="font-semibold text-accent">題材</dt>
+      <dd>
+        奇幻、科幻、恐怖、超級英雄……奇幻是最多人玩的題材之一。也有 GURPS、Fate
+        這種「通用系統」，用同一套規則玩任何題材。
+      </dd>
+    </div>
+    <div class="rounded-xl border border-border p-3">
+      <dt class="font-semibold text-accent">調查</dt>
+      <dd>重點是蒐集和解讀線索，例如克蘇魯的呼喚、GUMSHOE。</dd>
+    </div>
+    <div class="rounded-xl border border-border p-3">
+      <dt class="font-semibold text-accent">敘事</dt>
+      <dd>
+        規則鼓勵大家一起推動故事。2010 年的 Apocalypse World
+        之後，出現一大批「Powered by the
+        Apocalypse」（PbtA）遊戲，維基百科稱它是重敘事的設計框架。
+      </dd>
+    </div>
+    <div class="rounded-xl border border-border p-3">
+      <dt class="font-semibold text-accent">沒有主持人</dt>
+      <dd>
+        英文叫
+        GM-less。主持人的權力分給所有玩家，很多這類遊戲也不用事前準備，例如
+        Fiasco、Microscope、The Quiet Year。
+      </dd>
+    </div>
+  </dl>
+
+  <h2 class="mt-8 text-xl font-semibold">依喜好找系統</h2>
+  <p class="mt-1 text-sm opacity-80">
+    選題材、重點或有沒有主持人，下面只留符合的。年份是第一版出版的年份。
+  </p>
+  <SystemsFilter />
+</GuideLayout>

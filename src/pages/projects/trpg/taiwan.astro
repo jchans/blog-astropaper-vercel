@@ -1,0 +1,111 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { trpg } from "@/data/guides/trpg";
+import { S, zw } from "@/data/guides/trpg/sources";
+
+const sec = {
+  words: [zw("桌上角色扮演遊戲"), S.trpgTw, S.okapi],
+  books: [S.gbDnd3, S.cite35, S.sanmin35],
+  original: [S.doujinTaipei],
+  assoc: [S.trpgTw, S.udnVL, S.gbVL2, S.fes2026],
+  online: [S.ccuNews, S.udnVL],
+};
+const sources = Object.values(sec).flat();
+---
+
+<GuideLayout guide={trpg} page="taiwan" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    台灣的 TRPG
+    資料很零散，主流媒體的報導很少。下面只寫找得到出版資料或報導的事；找不到的列在最後。不列私人群組和店家。
+  </p>
+  <div class="mt-6 space-y-3">
+    <GuideSection
+      id="words"
+      title="用語"
+      summary="桌上角色扮演遊戲、跑團"
+      open
+      sources={sec.words}
+    >
+      <p>
+        中文維基百科的條目名稱是「桌上角色扮演遊戲」；台灣的協會也用這個詞當正式名稱（臺灣桌上角色扮演遊戲協會），博客來
+        OKAPI 2016
+        年的專欄寫「TRPG（桌上角色扮演遊戲）」。玩一場叫「跑團」，面對面的叫「面團」，網路上的叫「網團」（維基百科這段標著需要補來源）。「跑團」這個詞從哪裡來，只找到論壇的說法。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="books"
+      title="中文版"
+      summary="龍與地下城的繁體中文版"
+      sources={sec.books}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>2002 年，第三波出版 D&D 第三版的中文版，例如《怪物圖鑑》。</li>
+        <li>
+          2006 年 12 月，奇幻基地出版 3.5
+          版《玩者手冊》，譯者是奇幻修士會（城邦寫 2006-12-21，三民書局寫
+          2006-12-01）。
+        </li>
+      </ul>
+      <p class="mt-2">
+        其他遊戲的繁體中文版，例如《克蘇魯的呼喚》由誰出版、哪一年，這次沒有找到可靠的資料。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="original"
+      title="台灣原創"
+      summary="同人規則書"
+      sources={sec.original}
+    >
+      <p>
+        例如雨茶的原創規則書《台北地城的冒險者們》，2023 年 2
+        月以同人誌出版。台灣原創 TRPG
+        由出版社正式出版、或有可靠媒體報導的，這次沒有找到。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="events"
+      title="協會和活動"
+      summary="線上推廣企劃、TRPG FES"
+      sources={sec.assoc}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          臺灣桌上角色扮演遊戲協會（台灣 TRPG
+          協會）的目標包括新手教學、主持人培訓、原創作品競賽、TRPG Only
+          活動和出版代理。成立日期沒有查到。
+        </li>
+        <li>
+          協會 2025 年 12 月 28 日在 Discord 辦第一屆「Virtual Live TRPG
+          線上推廣企劃」，邀日本的劇本作者內山靖二郎線上演講。
+        </li>
+        <li>
+          第二屆在 2026 年 11 月 21–22 日，有超過 30 位主持人、5
+          位講師。報導提到台灣的 TRPG 規則書多半是外文，新手不容易入門。
+        </li>
+        <li>
+          2026 年 5 月 23 日，「2026 TRPG FES.
+          桌上角色扮演嘉年華」在新北市三重綜合體育館舉辦。
+        </li>
+      </ul>
+    </GuideSection>
+    <GuideSection
+      id="online"
+      title="影片和實況"
+      summary="日本影片帶進來的玩家"
+      sources={sec.online}
+    >
+      <p>
+        2023 年中正大學《中正E報》的報導引述一位做 TRPG 影片的
+        YouTuber：日本玩家把跑團做成影片，翻成中文以後，很多台灣人才知道有
+        TRPG。2025 年也有報導寫到台灣 VTuber
+        的跑團直播，玩的是《克蘇魯的呼喚》第 7 版的官方劇本。
+      </p>
+    </GuideSection>
+  </div>
+  <p class="mt-6 max-w-3xl text-sm leading-relaxed opacity-80">
+    查不到、這裡沒寫的：繁體中文版《克蘇魯的呼喚》的出版社和年份、協會成立日期、台灣群眾募資平台上的
+    TRPG 專案、主流媒體的 TRPG 專題、大學社團的公開活動報導。資料查到
+    2026-12-27。
+  </p>
+</GuideLayout>

@@ -1,0 +1,119 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { trpg } from "@/data/guides/trpg";
+import { S } from "@/data/guides/trpg/sources";
+
+const sec = {
+  need: [S.umsl, S.txst],
+  free: [S.ddbFree, S.fateSrd, S.primer2024, S.cairn, S.fg4Emo],
+  people: [S.trpgTw, S.udnVL, S.gbVL2, S.fg4Ccfolia],
+};
+const sources = Object.values(sec).flat();
+const a = "underline decoration-dotted underline-offset-2 hover:text-accent";
+const free: [string, string, string][] = [
+  [
+    "龍與地下城 Free Rules",
+    "https://www.dndbeyond.com/sources/dnd/free-rules",
+    "D&D Beyond 上免費的 2024 年版基本規則（英文）。中文的說明見認識龍與地下城的「開始玩」。",
+  ],
+  [
+    "Fate SRD",
+    "https://fate-srd.com/",
+    "通用系統 Fate 的規則，用 CC BY 3.0 授權公開（英文）。",
+  ],
+  [
+    "Quick Primer for Old School Gaming",
+    "https://www.mythmeregames.com/products/quick-primer-for-old-school-gaming-pdf-free",
+    "老派 D&D 玩法的入門手冊，免費（英文）。",
+  ],
+  [
+    "Cairn",
+    "https://cairnrpg.com/",
+    "短小的 OSR 系規則，官方說可以免費閱讀（英文）。",
+  ],
+  [
+    "エモクロアTRPG",
+    "https://emoklore.dicetous.com/",
+    "日本的 TRPG，規則全部免費公開在官方網站（日文）。",
+  ],
+];
+---
+
+<GuideLayout guide={trpg} page="start" sources={sources}>
+  <div class="mt-6 space-y-3">
+    <GuideSection
+      id="need"
+      title="需要什麼"
+      summary="規則、骰子、紙筆和一群人"
+      open
+      sources={sec.need}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          <strong>一套規則</strong>：先挑題材，再挑系統（見<a
+            class={a}
+            href="/projects/trpg/systems/">系統類別</a
+          >）。很多系統有免費的入門規則。
+        </li>
+        <li>
+          <strong>骰子</strong>：看系統。D&D 用 d4 到 d20 的多面骰，RuneQuest
+          用百分骰判定。
+        </li>
+        <li><strong>角色卡和筆</strong>：記角色的數值和裝備。</li>
+        <li>
+          <strong>一個主持人和幾位玩家</strong
+          >：主持人引導故事、裁定規則。也有不需要主持人的遊戲。
+        </li>
+      </ul>
+    </GuideSection>
+    <GuideSection
+      id="free"
+      title="免費的規則"
+      summary="先讀讀看再決定"
+      sources={sec.free}
+    >
+      <ul class="space-y-2">
+        {
+          free.map(([n, u, t]) => (
+            <li>
+              <>
+                <a class={a} href={u}>
+                  {n}
+                </a>
+                <span class="block text-sm opacity-80">{t}</span>
+              </>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-2 text-xs opacity-75">
+        連結都在 2026-12-27 打開確認過；免費的範圍可能會變。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="people"
+      title="怎麼找人"
+      summary="協會活動和線上跑團"
+      sources={sec.people}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          臺灣桌上角色扮演遊戲協會辦過給新手的線上推廣活動（2025 年 12 月、2026
+          年 11 月），在 Discord 上進行。
+        </li>
+        <li>
+          線上跑團很普遍。日本的線上工具 CCFOLIA 在 2023 年說每月有約 35
+          萬人使用。
+        </li>
+        <li>
+          想先看別人怎麼玩，可以看實況節目或 Replay 影片（見<a
+            class={a}
+            href="/projects/trpg/usa/#actual-play">美國</a
+          >、<a class={a} href="/projects/trpg/japan/#coc">日本</a>）。
+        </li>
+      </ul>
+      <p class="mt-2 text-sm opacity-80">這裡不列私人群組和店家。</p>
+    </GuideSection>
+  </div>
+</GuideLayout>

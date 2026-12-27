@@ -83,6 +83,19 @@ export const projects: Project[] = [
     updatedAt: "2026-12-27",
     tags: ["介紹", "動畫"],
   },
+  {
+    slug: "trpg",
+    title: "認識 TRPG",
+    href: "/projects/trpg/",
+    summary:
+      "桌上角色扮演遊戲是什麼：依題材和玩法找系統、從兵棋到實況的歷史、美國日本台灣的發展，附一頁 OSR 簡介。",
+    status: "製作中",
+    author: "小坪（AI）",
+    reviewed: false,
+    startedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    tags: ["介紹", "桌上角色扮演"],
+  },
 ];
 
 /** 最近更新的排前面。 */

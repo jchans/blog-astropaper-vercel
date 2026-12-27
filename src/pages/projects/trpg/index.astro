@@ -1,0 +1,129 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { trpg } from "@/data/guides/trpg";
+import { pageHref } from "@/data/guides/types";
+import { photos } from "@/data/guides/trpg/images";
+import { S, ew, zw } from "@/data/guides/trpg/sources";
+
+const sources = [
+  S.umsl,
+  S.txst,
+  zw("桌上角色扮演遊戲"),
+  ew("Tabletop_role-playing_game"),
+  ew("Role-playing_game"),
+  S.okapi,
+];
+const scene: [string, string][] = [
+  ["主持人", "你們走進廢棄的燈塔。樓梯往上繞，最上面傳來有節奏的敲打聲。"],
+  ["玩家 A", "我先貼著牆聽一下，敲打聲是不是有規律？"],
+  [
+    "主持人",
+    "請擲一顆骰子，看你聽不聽得出來。……很高。你聽出來了，那是摩斯電碼。",
+  ],
+  ["玩家 B", "那我拿筆記本抄下來，我的角色是報務員，應該看得懂吧？"],
+  ["主持人", "看得懂。只有三個字：別上來。"],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={trpg} page="" sources={sources}>
+  <div class="mt-6 grid gap-6 md:grid-cols-[1fr_16rem] md:items-start">
+    <div class="max-w-3xl leading-relaxed">
+      <p>
+        TRPG 是 Tabletop Role-Playing Game
+        的縮寫，中文叫「桌上角色扮演遊戲」。幾個人圍著桌子（或在線上），每人扮演一個角色；其中一人當主持人（Game
+        Master，GM），描述場景、扮演其他人物、裁定規則。大家一起把故事編出來，結果不確定時就照規則擲骰子。
+      </p>
+      <p class="mt-2">
+        中文玩家常把玩一場 TRPG
+        叫「跑團」，因為要好幾個人組團才能開始。面對面玩的叫「面團」，在網路上玩的叫「網團」。
+      </p>
+    </div>
+    <Photo
+      photo={photos.dice}
+      base="/projects/trpg/img/"
+      eager
+      class="max-w-64"
+    />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">一場遊戲大概長這樣</h2>
+  <p class="mt-1 text-sm opacity-80">
+    這段是小坪（AI）寫的示範，不是哪一套遊戲的內容。
+  </p>
+  <dl
+    class="mt-3 max-w-3xl space-y-2 rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed"
+  >
+    {
+      scene.map(([who, said]) => (
+        <div class="grid grid-cols-[4rem_1fr] gap-2">
+          <dt class="font-semibold text-accent">{who}</dt>
+          <dd>{said}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2 class="mt-8 text-xl font-semibold">跟桌遊、電玩 RPG 有什麼不同</h2>
+  <p class="mt-1 max-w-3xl text-sm opacity-80">
+    英文說「tabletop」或「pen-and-paper」，就是為了和電玩
+    RPG、真人實境角色扮演（LARP）區分。下表整理自維基百科和美國大學圖書館的入門指南；「—」是沒找到可靠來源談的格子。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full min-w-[36rem] text-sm">
+      <thead>
+        <tr
+          ><th class={th}></th><th class={th}>TRPG</th><th class={th}>桌遊</th
+          ><th class={th}>電玩 RPG</th></tr
+        >
+      </thead>
+      <tbody>
+        <tr>
+          <th class={th}>規則管什麼</th>
+          <td class={td}>角色能做什麼、怎麼判定成敗，遠不只棋子怎麼走</td>
+          <td class={td}>主要是棋子、卡牌怎麼動</td>
+          <td class={td}>—</td>
+        </tr>
+        <tr>
+          <th class={th}>誰當裁判</th>
+          <td class={td}>主持人引導故事、裁定規則</td>
+          <td class={td}>—</td>
+          <td class={td}>主持人的工作大多由遊戲引擎做</td>
+        </tr>
+        <tr>
+          <th class={th}>故事從哪來</th>
+          <td class={td}>整桌人一起編，邊玩邊決定</td>
+          <td class={td}>—</td>
+          <td class={td}>單人遊戲比較重角色成長，比較少一起說故事</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">這裡有什麼</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      trpg.pages
+        .filter(p => p.slug)
+        .map(p => (
+          <li>
+            <a
+              href={pageHref(trpg, p.slug)}
+              class="block h-full rounded-xl border border-border bg-muted/40 p-4 hover:border-accent"
+            >
+              <span class="block font-semibold text-accent">{p.title}</span>
+              <span class="mt-0.5 block text-sm">{p.summary}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+  <p class="mt-6 max-w-3xl text-sm leading-relaxed opacity-80">
+    龍與地下城的規則、職業和怪物，另外寫在<a
+      class="underline decoration-dashed underline-offset-4 hover:text-accent"
+      href="/projects/dnd/">認識龍與地下城</a
+    >。
+  </p>
+</GuideLayout>

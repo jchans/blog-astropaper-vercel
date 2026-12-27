@@ -1,0 +1,335 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { trpg } from "@/data/guides/trpg";
+import { S, ew } from "@/data/guides/trpg/sources";
+
+const sec = {
+  origin: [
+    ew("Old_School_Renaissance"),
+    ew("Dungeons_%26_Dragons_retro-clones", "Dungeons & Dragons retro-clones"),
+    ew("OSRIC"),
+    ew("Matthew_J._Finch"),
+    ew("Labyrinth_Lord"),
+    ew("Basic_Fantasy_RPG"),
+  ],
+  ideas: [S.primer, S.primerLulu, ew("Old_School_Renaissance")],
+  works: [
+    S.osric,
+    ew("OSRIC"),
+    ew("Labyrinth_Lord"),
+    ew("Dungeons_%26_Dragons_retro-clones", "Dungeons & Dragons retro-clones"),
+    ew("Basic_Fantasy_RPG"),
+    S.ose,
+    ew("Old-School_Essentials"),
+    ew("Dungeon_Crawl_Classics_Role_Playing_Game"),
+    ew("Into_the_Odd"),
+    S.knave,
+    S.cairn,
+    S.morkborg,
+    ew("M%C3%B6rk_Borg", "Mörk Borg"),
+    S.shadowdark,
+    ew("Shadowdark"),
+  ],
+  diff: [S.primer, S.ruckerworks],
+  defs: [ew("Old_School_Renaissance"), S.grognardia2026],
+};
+const sources = Object.values(sec).flat();
+const works: [string, string, string, string][] = [
+  [
+    "OSRIC",
+    "2006",
+    "Stuart Marshall、Matthew Finch",
+    "復刻 AD&D 第一版，常被稱為最早的復刻規則之一。",
+  ],
+  [
+    "Labyrinth Lord",
+    "2007",
+    "Daniel Proctor（Goblinoid Games）",
+    "復刻 1981 年的 Basic／Expert 版。",
+  ],
+  [
+    "Basic Fantasy RPG",
+    "2007（也有 2006 的說法）",
+    "Chris Gonnerman",
+    "規則簡單，維基百科說小孩也學得會；2023 年第 4 版改用 CC BY-SA 4.0。",
+  ],
+  [
+    "Swords & Wizardry",
+    "2008",
+    "Matthew Finch（Mythmere Games）",
+    "復刻 1974 年的原版 D&D。",
+  ],
+  [
+    "Dungeon Crawl Classics",
+    "2012",
+    "Goodman Games",
+    "要用 d3、d5、d7、d14 等特殊骰子。",
+  ],
+  [
+    "Into the Odd",
+    "2014",
+    "Chris McDowall",
+    "受 OSR 啟發的輕規則；Cairn 等遊戲以它為基礎。",
+  ],
+  [
+    "Knave",
+    "2018",
+    "Ben Milton",
+    "沒有職業，角色會什麼看身上帶的裝備；舊的 OSR 冒險幾乎不用轉換就能用。",
+  ],
+  [
+    "Old-School Essentials",
+    "2019（前身 2018）",
+    "Gavin Norman（Necrotic Gnome）",
+    "把 B/X 版規則重新整理、方便查閱，規則本身不改。",
+  ],
+  [
+    "Mörk Borg",
+    "2019–2020",
+    "Pelle Nilsson、Johan Nohr",
+    "重金屬和末日感的美術、版面很有特色。",
+  ],
+  [
+    "Cairn",
+    "2020",
+    "Yochai Gal",
+    "在黑暗森林探索，衍生自 Into the Odd 和 Knave。",
+  ],
+  [
+    "Shadowdark",
+    "2023",
+    "Kelsey Dionne（The Arcane Library）",
+    "現代設計的老派地城探索，火把在真實時間裡只撐一小時；Kickstarter 募到約 140 萬美元。",
+  ],
+];
+const links: { kind: string; items: [string, string, string][] }[] = [
+  {
+    kind: "免費的入門讀物和規則",
+    items: [
+      [
+        "Quick Primer for Old School Gaming（2024）",
+        "https://www.mythmeregames.com/products/quick-primer-for-old-school-gaming-pdf-free",
+        "Matthew Finch 的老派玩法入門手冊，2024 年改版，免費。",
+      ],
+      [
+        "Principia Apocrypha",
+        "https://lithyscaphe.blogspot.com/p/principia-apocrypha.html",
+        "2018 年 Ben Milton 等三人合寫，條列 OSR 玩法的原則，免費。",
+      ],
+      ["Cairn", "https://cairnrpg.com/", "官方網站說規則可以免費閱讀。"],
+      [
+        "Old-School Essentials",
+        "https://necroticgnome.com/",
+        "出版社網站有免費的基本規則（只開到首頁，商品頁沒開到）。",
+      ],
+    ],
+  },
+  {
+    kind: "Blog 和電子報",
+    items: [
+      [
+        "Grognardia",
+        "https://grognardia.blogspot.com/",
+        "James Maliszewski 從 2008 年寫到現在，老派 RPG 的歷史和評論。",
+      ],
+      [
+        "Bastionland",
+        "https://www.bastionland.com/",
+        "Into the Odd 作者 Chris McDowall 的設計 blog。",
+      ],
+      [
+        "Prismatic Wasteland",
+        "https://www.prismaticwasteland.com/",
+        "規則、怪物設計和玩法建議。",
+      ],
+      [
+        "The Glatisant",
+        "https://questingbeast.substack.com/",
+        "Ben Milton 整理老派 RPG 文章和影片的電子報。",
+      ],
+    ],
+  },
+  {
+    kind: "YouTube（只確認網址和頻道名稱，影片沒有逐支看過）",
+    items: [
+      [
+        "Questing Beast",
+        "https://www.youtube.com/@QuestingBeast",
+        "Ben Milton 的頻道，談 OSR 和相關遊戲。",
+      ],
+      [
+        "Bandit's Keep",
+        "https://www.youtube.com/@BanditsKeep",
+        "談 OSR、早期 D&D 和主持技巧。",
+      ],
+    ],
+  },
+];
+const a = "underline decoration-dotted underline-offset-2 hover:text-accent";
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={trpg} page="osr" sources={sources}>
+  <div class="mt-6 max-w-3xl space-y-2 leading-relaxed">
+    <p>
+      OSR 是 Old School Revival 或 Old School Renaissance 的縮寫：一群喜歡
+      1970–80 年代舊版 D&D
+      的玩家，把舊規則重新整理出版，延續當時的玩法。這一頁是簡介，不是完整清單，也不是老翰的推薦。
+    </p>
+  </div>
+  <div class="mt-6 space-y-3">
+    <GuideSection
+      id="origin"
+      title="由來"
+      summary="2000 年代中期的論壇和復刻規則"
+      open
+      sources={sec.origin}
+    >
+      <p>
+        英文維基百科說，「old school revival」「old school
+        renaissance」這兩個詞最早在 2004、2005 年前後出現在 Dragonsfoot
+        論壇。起點是一群仍在玩已經絕版的舊版 D&D、不喜歡第三版的玩家。
+      </p>
+      <p>
+        2000 年的開放授權 OGL
+        讓獨立作者可以合法重用規則，於是出現「retro-clone」（復刻規則）：用開放的規則重寫出跟舊版差不多的遊戲，但不能用「Dungeons
+        & Dragons」的商標。2006 年的 OSRIC 是最早的一批，之後有 Labyrinth
+        Lord、Basic Fantasy RPG（2007）和 Swords &
+        Wizardry（2008）。哪一個算「第一個」，各來源寫法不同。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="ideas"
+      title="核心理念"
+      summary="Quick Primer 的四個重點"
+      sources={sec.ideas}
+    >
+      <p>
+        2008 年 Matthew Finch 的《A Quick Primer for Old School
+        Gaming》常被拿來當入門讀物。它列了四個「Zen Moments」：
+      </p>
+      <ol class="mt-2 list-decimal space-y-1.5 pl-5">
+        <li>
+          <strong>Rulings, not Rules</strong
+          >：遇到規則沒寫的事，由主持人當場裁定，「you don't use a rule; you
+          make a ruling」。
+        </li>
+        <li>
+          <strong>Player Skill, not Character Abilities</strong
+          >：沒有「察覺」之類的檢定，玩家要自己說在哪裡找、怎麼試，所以擲骰比現代遊戲少很多。
+        </li>
+        <li>
+          <strong>Heroic, not Superhero</strong>：1 級的冒險者只比普通人強一點。
+        </li>
+        <li>
+          <strong>Forget "Game Balance"</strong>：不保證遇到的敵人都打得贏。
+        </li>
+      </ol>
+      <p class="mt-2">
+        它還提到：探索和找東西跟戰鬥一樣重要；法術、生命值、火把都會用完，要管理資源；找到寶物也給經驗值，讓玩家有理由避開戰鬥。維基百科則說，錯誤的決定很容易讓角色送命。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="works"
+      title="代表作品"
+      summary="從復刻規則到新設計"
+      sources={sec.works}
+    >
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[36rem] text-sm">
+          <thead
+            ><tr
+              ><th class={th}>作品</th><th class={th}>年份</th><th class={th}
+                >作者</th
+              ><th class={th}>特色</th></tr
+            ></thead
+          >
+          <tbody>
+            {
+              works.map(([n, y, by, t]) => (
+                <tr>
+                  <>
+                    <td class={td}>{n}</td>
+                    <td class={td}>{y}</td>
+                    <td class={td}>{by}</td>
+                    <td class={td}>{t}</td>
+                  </>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-xs opacity-75">
+        Knave、Cairn 的年份只看到搜尋摘要；Mörk Borg
+        的瑞典文版和英文版年份說法不一。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="diff"
+      title="和現在的 D&D 有什麼不同"
+      summary="只找到個人說法"
+      sources={sec.diff}
+    >
+      <p>
+        Quick Primer 寫於 2008 年，它拿來對照的「modern
+        games」是當時的第三版。和第五版、2024
+        年版的比較，沒有找到可靠媒體的說法；一位玩家在個人 blog
+        舉的例子是：老派規則的戰士從 1 級升 2 級要 2,000 經驗值，第五版只要
+        300；第五版所有檢定都是擲 d20
+        對難度，玩起來比較像在奇幻世界扮演超級英雄。這是個人看法。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="defs"
+      title="OSR 到底是什麼"
+      summary="定義本身就有爭論"
+      sources={sec.defs}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          <strong>R 是什麼</strong>：Revival（復活）和
+          Renaissance（復興）都有人用；2018 年一份調查裡 70% 選 Renaissance。
+        </li>
+        <li>
+          <strong>是規則還是玩法</strong>：長期寫 OSR 的 James
+          Maliszewski（Grognardia）2026
+          年說，「老派」的核心是一種遊戲傳統，「rather than any single rules
+          system or historical period」（而不是哪一套規則或哪個年代）。
+        </li>
+        <li>
+          <strong>越分越細</strong>：2020 年代出現「Classic
+          OSR」「OSR-Adjacent」「NSR」等分類。
+        </li>
+        <li><strong>批評</strong>：也有人批評 OSR 本質上是「原教旨主義」。</li>
+      </ul>
+    </GuideSection>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">想多了解的話</h2>
+  <p class="mt-1 max-w-3xl text-sm opacity-80">
+    每個連結都在 2026-12-27
+    打開確認過。只是入門的起點，不是推薦清單；大部分是英文。
+  </p>
+  <div class="mt-3 grid gap-4 md:grid-cols-3">
+    {
+      links.map(g => (
+        <div class="rounded-xl border border-border p-4">
+          <h3 class="text-sm font-semibold text-accent">{g.kind}</h3>
+          <ul class="mt-2 space-y-2 text-sm">
+            {g.items.map(([n, u, t]) => (
+              <li>
+                <a class={a} href={u}>
+                  {n}
+                </a>
+                <span class="block text-xs opacity-80">{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</GuideLayout>

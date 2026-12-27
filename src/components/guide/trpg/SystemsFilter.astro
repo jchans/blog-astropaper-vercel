@@ -1,0 +1,133 @@
+---
+// 依題材、規則重點、有沒有主持人篩選系統。沒有 JavaScript 時顯示全部。
+import { systems, genreLabel, focusLabel } from "@/data/guides/trpg/systems";
+
+const chip =
+  "rounded-full border border-border px-3 py-1 text-sm hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-background";
+const groups = [
+  { key: "genre", label: "題材", opts: Object.entries(genreLabel) },
+  { key: "focus", label: "規則重點", opts: Object.entries(focusLabel) },
+  {
+    key: "gm",
+    label: "主持人",
+    opts: [
+      ["gm", "有主持人"],
+      ["gmless", "沒有主持人"],
+    ],
+  },
+] as const;
+const a = "underline decoration-dotted underline-offset-2 hover:text-accent";
+---
+
+<div data-sys class="mt-4">
+  <div class="space-y-3 rounded-xl border border-border p-4">
+    {
+      groups.map(g => (
+        <div data-group={g.key}>
+          <p class="text-sm font-semibold">{g.label}</p>
+          <div class="mt-1.5 flex flex-wrap gap-2">
+            <button type="button" class={chip} data-v="" aria-pressed="true">
+              全部
+            </button>
+            {g.opts.map(([v, t]) => (
+              <button
+                type="button"
+                class={chip}
+                data-v={v}
+                aria-pressed="false"
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+    <p data-sys-count class="text-sm opacity-80" aria-live="polite">
+      共 {systems.length} 套。
+    </p>
+  </div>
+  <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+    {
+      systems.map(s => (
+        <li
+          data-genre={s.genres.join(" ")}
+          data-focus={s.focus ?? ""}
+          data-gm={s.gmless ? "gmless" : "gm"}
+          class="rounded-xl border border-border bg-muted/40 p-4 text-sm"
+        >
+          <p class="font-semibold text-accent">
+            {s.zh ? `${s.zh}（${s.name}）` : s.name}
+          </p>
+          <p class="text-xs opacity-75">
+            {s.year}・{s.by}
+          </p>
+          <p class="mt-1 flex flex-wrap gap-1 text-xs">
+            {s.genres.map(g => (
+              <span class="rounded bg-background px-1.5 py-0.5">
+                {genreLabel[g]}
+              </span>
+            ))}
+            {s.focus && (
+              <span class="rounded bg-background px-1.5 py-0.5">
+                {focusLabel[s.focus]}
+              </span>
+            )}
+            {s.gmless && (
+              <span class="rounded bg-background px-1.5 py-0.5">
+                沒有主持人
+              </span>
+            )}
+          </p>
+          <p class="mt-1.5 leading-relaxed">{s.line}</p>
+          <p class="mt-1 text-xs opacity-75">
+            來源：
+            <a class={a} href={s.src.url}>
+              {s.src.label}
+            </a>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+  <p data-sys-empty hidden class="mt-3 text-sm">沒有符合的。換個條件試試。</p>
+</div>
+
+<script>
+  function setup() {
+    document.querySelectorAll<HTMLElement>("[data-sys]").forEach(root => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = "1";
+      const items = [...root.querySelectorAll<HTMLElement>("li[data-genre]")];
+      const count = root.querySelector<HTMLElement>("[data-sys-count]")!;
+      const empty = root.querySelector<HTMLElement>("[data-sys-empty]")!;
+      const pick: Record<string, string> = { genre: "", focus: "", gm: "" };
+      const render = () => {
+        let n = 0;
+        items.forEach(li => {
+          const ok =
+            (!pick.genre ||
+              (li.dataset.genre ?? "").split(" ").includes(pick.genre)) &&
+            (!pick.focus || li.dataset.focus === pick.focus) &&
+            (!pick.gm || li.dataset.gm === pick.gm);
+          li.hidden = !ok;
+          if (ok) n++;
+        });
+        count.textContent = `符合 ${n} 套（共 ${items.length} 套）。`;
+        empty.hidden = n > 0;
+      };
+      root.querySelectorAll<HTMLElement>("[data-group]").forEach(g => {
+        const bs = [...g.querySelectorAll<HTMLButtonElement>("button")];
+        bs.forEach(b =>
+          b.addEventListener("click", () => {
+            bs.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+            pick[g.dataset.group ?? ""] = b.dataset.v ?? "";
+            render();
+          })
+        );
+      });
+    });
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

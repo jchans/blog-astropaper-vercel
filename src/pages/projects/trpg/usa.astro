@@ -1,0 +1,161 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/trpg/images";
+import { trpg } from "@/data/guides/trpg";
+import { S, ew } from "@/data/guides/trpg/sources";
+
+const sec = {
+  pub: [
+    ew("TSR,_Inc.", "TSR, Inc."),
+    ew("Wizards_of_the_Coast"),
+    ew("Chaosium"),
+    ew("Paizo"),
+    ew("White_Wolf_Publishing"),
+  ],
+  market: [S.icv2015, S.icv2019, S.icv2022, S.icv2023, S.icv2024],
+  cons: [ew("Gen_Con"), ew("Origins_Game_Fair")],
+  awards: [ew("ENnie_Awards"), ew("Origins_Award"), S.origins],
+  ap: [ew("Critical_Role"), S.cnbcCR, ew("Dimension_20")],
+  panic: [ew("Satanic_panic")],
+};
+const sources = Object.values(sec).flat();
+---
+
+<GuideLayout guide={trpg} page="usa" sources={sources}>
+  <p class="mt-6 max-w-3xl leading-relaxed">
+    TRPG
+    在美國誕生，最大的出版社、展會和實況節目也多在美國。龍與地下城本身的歷史寫在<a
+      class="underline decoration-dashed underline-offset-4 hover:text-accent"
+      href="/projects/dnd/history/">認識龍與地下城的歷史頁</a
+    >，這裡寫整個產業。2023 年的授權風波見<a
+      class="underline decoration-dashed underline-offset-4 hover:text-accent"
+      href="/projects/trpg/history/#ogl">歷史頁</a
+    >。
+  </p>
+  <div class="mt-6 space-y-3">
+    <GuideSection
+      id="publishers"
+      title="出版社"
+      summary="TSR、Wizards of the Coast、Chaosium、Paizo、White Wolf"
+      open
+      sources={sec.pub}
+    >
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>
+          <strong>TSR</strong>：1973 年 10 月由 Gary Gygax 和 Don Kaye
+          創立。1974 年 1 月印了 1,000 套 D&D，每套 10 美元。1997 年賣給 Wizards
+          of the Coast。
+        </li>
+        <li>
+          <strong>Wizards of the Coast</strong>：1990 年由 Peter Adkison
+          在西雅圖附近創立，1997 年收購 TSR；1999 年 9
+          月玩具公司孩之寶（Hasbro）用約 3.25 億美元買下它。
+        </li>
+        <li>
+          <strong>Chaosium</strong>：1975 年由 Greg Stafford
+          創立，出版《RuneQuest》（1978）和《克蘇魯的呼喚》（1981）。
+        </li>
+        <li>
+          <strong>Paizo</strong>：2002 年由 Lisa Stevens、Vic Wertz、Johnny
+          Wilson 創立，出版《Pathfinder》。
+        </li>
+        <li>
+          <strong>White Wolf</strong>：1991 年合併成立，出版「World of
+          Darkness」系列；2015 年被 Paradox Interactive 收購。
+        </li>
+      </ul>
+    </GuideSection>
+    <GuideSection
+      id="market"
+      title="市場有多大"
+      summary="ICv2 的北美估計"
+      sources={sec.market}
+    >
+      <p>
+        產業媒體 ICv2 每年估計美國和加拿大的「hobby
+        games」市場（桌遊、卡牌、模型、RPG 等）。RPG 在 2015
+        年是五大類裡最小的：
+      </p>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        <li>2014 年約 2,500 萬美元，2015 年約 3,500 萬美元（成長 40%）。</li>
+        <li>
+          2019 年約 8,000 萬美元；同年整個 hobby games 市場是 16.75 億美元。
+        </li>
+        <li>
+          2022 年 RPG 是成長最快的一類；2023 年衰退；2024 年 hobby
+          通路的成長主要來自模型和 RPG。2020 年以後的 RPG
+          金額在付費內容裡，公開頁面查不到。
+        </li>
+      </ul>
+      <p class="mt-2 text-xs opacity-75">資料查到 2026-12-27。</p>
+    </GuideSection>
+    <GuideSection
+      id="cons"
+      title="展會"
+      summary="Gen Con 和 Origins"
+      sources={sec.cons}
+    >
+      <div class="grid gap-4 md:grid-cols-[1fr_16rem] md:items-start">
+        <div class="space-y-2">
+          <p>
+            <strong>Gen Con</strong>：1968 年由 Gary Gygax 創辦，原名 Lake
+            Geneva Wargames Convention，第一屆將近 100 人。2003
+            年搬到印第安納波利斯，2019 年有將近 7 萬名參加者。
+          </p>
+          <p>
+            <strong>Origins Game Fair</strong>：1975
+            年在巴爾的摩開始，由遊戲製造商協會 GAMA 主辦，1996
+            年起固定在俄亥俄州哥倫布市。
+          </p>
+        </div>
+        <Photo photo={photos.genconDice} base="/projects/trpg/img/" />
+      </div>
+    </GuideSection>
+    <GuideSection
+      id="awards"
+      title="獎項"
+      summary="ENnie 和 Origins Awards"
+      sources={sec.awards}
+    >
+      <p>
+        <strong>ENnie Awards</strong>：2001 年由 EN World 網站的 Russ Morrissey
+        創立，2002 年起在 Gen Con 頒獎。<strong>Origins Awards</strong>：由 GAMA
+        頒發，官方網站說從 1975 年開始。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="actual-play"
+      title="實況節目"
+      summary="Critical Role、Dimension 20"
+      sources={sec.ap}
+    >
+      <p>
+        <strong>Critical Role</strong>：一群專業配音員玩 D&D 的節目，2015 年 3
+        月 12 日首播，到 2019 年 2 月都在 Geek & Sundry 播出。2019 年它的動畫在
+        Kickstarter 募到 1,130 萬美元（這是影視專案，不算 TRPG），2022 年 1 月
+        28 日在 Amazon Prime Video 首播《The Legend of Vox Machina》。
+      </p>
+      <p>
+        <strong>Dimension 20</strong>：2018 年開播，第一季是《Fantasy
+        High》，主要的主持人是 Brennan Lee Mulligan；2025 年 1 月 24
+        日在紐約麥迪遜廣場花園辦現場演出。
+      </p>
+    </GuideSection>
+    <GuideSection
+      id="panic"
+      title="1980 年代的道德恐慌"
+      summary="一句話帶過"
+      sources={sec.panic}
+    >
+      <p>
+        1980 年代，Patricia Pulling 和她成立的團體 B.A.D.D. 把 RPG，特別是
+        D&D，當成撒旦教吸收信徒的工具。細節見<a
+          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+          href="/projects/dnd/history/">認識龍與地下城</a
+        >。
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>
