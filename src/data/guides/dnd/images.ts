@@ -1,16 +1,4 @@
-export type Photo = {
-  file: string;
-  w: number;
-  h: number;
-  alt: string;
-  caption: string;
-  author: string;
-  license: string;
-  licenseUrl: string;
-  page: string;
-  /** 有修改（裁切）時寫怎麼改的 */
-  changed?: string;
-};
+import type { Photo } from "../types";
 
 const BYSA4 = [
   "CC BY-SA 4.0",

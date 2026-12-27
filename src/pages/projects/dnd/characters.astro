@@ -7,14 +7,6 @@ import { photos } from "@/data/guides/dnd/images";
 const PDF =
   "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf";
 const S = (pages: string) => ({ label: `SRD 5.2.1，第 ${pages} 頁`, url: PDF });
-const jg = {
-  label: "ㄐㄍ的 DND5E 中文資料網：職業（社群譯名）",
-  url: "https://sites.google.com/view/dnd5e-2/%E8%81%B7%E6%A5%AD",
-};
-const izumi = {
-  label: "泉媽團 D&D 5e 資料站：能力值（社群譯名）",
-  url: "https://sites.google.com/view/izumi-dnd-5e/%E5%89%B5%E5%BB%BA%E8%A7%92%E8%89%B2/%E8%83%BD%E5%8A%9B%E5%80%BC%E7%9B%B8%E9%97%9C",
-};
 
 // 主要屬性、生命骰取自 SRD 各職業的 Core Traits 表；一句話是小坪依 1 級能力寫的
 const classes = [
@@ -76,7 +68,7 @@ const backgrounds = [
   ["賢者", "Sage", "在圖書館讀了很多年書"],
   ["士兵", "Soldier", "當過兵、打過仗"],
 ];
-const sources = [S("28–82"), S("83–86"), jg, izumi];
+const sources = [S("28–82"), S("83–86")];
 const th = "py-2 pr-3";
 ---
 

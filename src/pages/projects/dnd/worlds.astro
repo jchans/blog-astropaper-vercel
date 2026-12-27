@@ -23,7 +23,7 @@ const worlds: W2[] = [
     en: "Greyhawk",
     year: "1980",
     who: "Gary Gygax",
-    text: "D&D 第一個正式出版的世界，來自 Gygax 自己家裡帶的戰役。2024 年版《地下城主指南》把它收進書裡當範例世界。",
+    text: "最早出版的 D&D 世界之一，來自 Gygax 自己家裡帶的戰役；Arneson 的 Blackmoor 比它早大約一年。2024 年版《地下城主指南》把它收進書裡當範例世界。",
     sources: [
       W("Greyhawk"),
       {
@@ -52,7 +52,7 @@ const worlds: W2[] = [
   },
   {
     id: "ravenloft",
-    zh: "鴉閣",
+    zh: "鴉閣、魔域傳奇",
     en: "Ravenloft",
     year: "1983",
     who: "Tracy 和 Laura Hickman",
@@ -61,6 +61,7 @@ const worlds: W2[] = [
   },
   {
     id: "mystara",
+    zh: "空谷世界",
     en: "Mystara",
     year: "1981",
     who: "Lawrence Schick、Tom Moldvay",
@@ -77,6 +78,7 @@ const worlds: W2[] = [
   },
   {
     id: "darksun",
+    zh: "浩劫殘陽",
     en: "Dark Sun",
     year: "1991",
     who: "Timothy B. Brown、Troy Denning",
@@ -85,6 +87,7 @@ const worlds: W2[] = [
   },
   {
     id: "planescape",
+    zh: "異度風景",
     en: "Planescape",
     year: "1994",
     who: 'David "Zeb" Cook',
@@ -93,6 +96,7 @@ const worlds: W2[] = [
   },
   {
     id: "eberron",
+    zh: "艾伯倫",
     en: "Eberron",
     year: "2004",
     who: "Keith Baker",
@@ -120,7 +124,12 @@ const crossovers = [
     W("Strixhaven:_A_Curriculum_of_Chaos"),
   ],
 ] as const;
+const zhwiki = {
+  label: "中文維基百科：龍與地下城（世界設定和電玩列表的中文名）",
+  url: "https://zh.wikipedia.org/zh-tw/%E9%BE%8D%E8%88%87%E5%9C%B0%E4%B8%8B%E5%9F%8E",
+};
 const sources = [
+  zhwiki,
   ...worlds.flatMap(w => w.sources),
   ...crossovers.map(c => c[3]),
 ];
@@ -132,7 +141,8 @@ const sources = [
     SRD 裡，都是 Wizards 的智慧財產，這裡只用自己的話簡單介紹。
   </p>
   <p class="mt-2 text-sm opacity-80">
-    中文名只列台灣玩家常用的譯名；沒有通行中文名的留英文。年份是第一次出版的年份。
+    中文名取自玩家社群和中文維基百科「龍與地下城」條目（艾伯倫、異度風景、空谷世界、魔域傳奇，浩劫殘陽取自同一條目的電玩列表）；Spelljammer
+    只在電玩名稱看到「魔法船」，所以留英文。年份是第一次出版的年份。
   </p>
 
   <div class="mt-6 space-y-3">
