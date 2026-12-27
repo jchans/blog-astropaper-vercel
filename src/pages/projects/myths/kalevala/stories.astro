@@ -50,7 +50,7 @@ const st: [string, string, string, string, string, string][] = [
     "kullervo",
     "古勒沃",
     "第 31–36 篇",
-    "古勒沃的家族被叔叔 Untamo 消滅，他被賣給伊爾瑪利寧當奴隸。後來他在路上遇到失散多年、彼此不認得的妹妹，把她拉上雪橇；妹妹知道他是誰之後投河自盡。古勒沃報了仇，最後用自己的劍自殺。",
+    "古勒沃的家族被叔叔 Untamo 消滅，他被賣給伊爾瑪利寧當奴隸。後來他在路上遇到失散多年、彼此不認得的妹妹，把她拉上雪橇。兩人不知道彼此是兄妹而發生了關係；妹妹知道他是誰之後投河自盡。古勒沃報了仇，最後用自己的劍自殺。",
     "ends his remorse by killing himself with his own sword",
     "用自己的劍自殺，結束了悔恨。（第 36 篇的提要）",
   ],
@@ -72,6 +72,7 @@ const st: [string, string, string, string, string, string][] = [
   ],
 ];
 const src = [S.kirby1, S.kirby2];
+const srcKul = [S.kirby1, S.kirby2, S.wKullervo];
 ---
 
 <GuideLayout guide={kalevala} page="stories" sources={src}>
@@ -88,7 +89,7 @@ const src = [S.kirby1, S.kirby2];
           title={t}
           summary={n}
           open={i === 0}
-          sources={src}
+          sources={id === "kullervo" ? srcKul : src}
         >
           <p>{body}</p>
           <p class="mt-2 border-l-4 border-accent pl-3">

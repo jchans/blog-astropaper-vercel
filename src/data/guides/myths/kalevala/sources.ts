@@ -98,4 +98,5 @@ export const S = {
   wIlmatar: ew("Ilmatar"),
   wKullervoStory: ew("The_Story_of_Kullervo"),
   wKalevala: ew("Kalevala"),
+  wKullervo: ew("Kullervo"),
 } satisfies Record<string, Source>;
