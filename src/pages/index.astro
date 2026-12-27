@@ -62,7 +62,29 @@ const recentPosts = sortedPosts;
 
     <Hr />
 
-    <section id="projects" class="pt-12 pb-6">
+    {
+      recentPosts.length > 0 && (
+        <section id="recent-posts" class="pt-12 pb-6">
+          <h2 class="text-2xl font-semibold tracking-wide">最新文章</h2>
+          <ul>
+            {recentPosts.map(
+              (data, index) =>
+                index < SITE.postPerIndex && <Card variant="h3" {...data} />
+            )}
+          </ul>
+          <div class="mt-6 text-center">
+            <LinkButton href="/posts/">
+              所有文章
+              <IconArrowRight class="inline-block" />
+            </LinkButton>
+          </div>
+        </section>
+      )
+    }
+
+    <Hr />
+
+    <section id="projects" class="pt-12 pb-12">
       <h2 class="text-2xl font-semibold tracking-wide">作品</h2>
       <ul class="mt-4 space-y-4">
         {sortedProjects.slice(0, 3).map(p => <ProjectCard project={p} />)}
@@ -78,29 +100,6 @@ const recentPosts = sortedPosts;
         )
       }
     </section>
-
-    <Hr />
-
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">最新文章</h2>
-          <ul>
-            {recentPosts.map(
-              (data, index) =>
-                index < SITE.postPerIndex && <Card variant="h3" {...data} />
-            )}
-          </ul>
-        </section>
-      )
-    }
-
-    <div class="my-8 text-center">
-      <LinkButton href="/posts/">
-        所有文章
-        <IconArrowRight class="inline-block" />
-      </LinkButton>
-    </div>
   </main>
   <Footer />
 </Layout>
