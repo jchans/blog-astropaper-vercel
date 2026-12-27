@@ -9,12 +9,11 @@ export const ws = (t: string, l?: string): Source => ({
   label: `維基文庫：${l ?? t}`,
   url: `https://zh.wikisource.org/zh-hant/${encodeURIComponent(t)}`,
 });
-const MOE =
-  "https://dict.revised.moe.edu.tw/search.jsp?md=1&qMd=0&qCol=1&word=";
-/** 教育部重編國語辭典修訂本 */
+/** 教育部《重編國語辭典修訂本》的詞條，連到教育百科（辭典網站直接連結常打不開） */
 export const moe = (w: string): Source => ({
-  label: `教育部《重編國語辭典修訂本》：${w}`,
-  url: MOE + encodeURIComponent(w),
+  label: `教育百科：${w}（《重編國語辭典修訂本》）`,
+  url:
+    "https://pedia.cloud.edu.tw/Entry/Detail/?title=" + encodeURIComponent(w),
 });
 const REL = "https://religion.moi.gov.tw/Knowledge/Content?ci=2&cid=";
 /** 內政部全國宗教資訊網 */
