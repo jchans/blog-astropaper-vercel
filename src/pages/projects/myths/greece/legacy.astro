@@ -1,0 +1,133 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { greece } from "@/data/guides/myths/greece";
+import { S, ew } from "@/data/guides/myths/greece/sources";
+
+const sec = {
+  rome: [ew("Interpretatio_graeca"), S.nasaVenus],
+  renaissance: [S.uffizi, ew("The_Birth_of_Venus")],
+  words: [
+    S.ahdPanic,
+    S.ahdEcho,
+    S.ahdNarc,
+    S.ahdPandora,
+    ew("Pandora%27s_box", "Pandora's box"),
+    ew("Achilles_tendon"),
+    ew("Oedipus_complex"),
+  ],
+  sky: [S.nasaEarth, S.nasaVenus, S.nasaJupiter, S.nasaApollo, S.nasaArtemis],
+  olympia: [S.unescoOlympia, ew("Ancient_Olympic_Games")],
+  percy: [
+    ew("Percy_Jackson_%26_the_Olympians", "Percy Jackson & the Olympians"),
+  ],
+};
+---
+
+<GuideLayout guide={greece} page="legacy" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    希臘神話經過羅馬人接手，傳遍歐洲，到今天還留在語言、天文和大眾文化裡。前面是歷史上的影響，最後一段是現代的改編。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="rome"
+      title="羅馬"
+      summary="用自己的神名重講希臘神話"
+      open
+      sources={sec.rome}
+    >
+      <p>
+        羅馬人用自己的神名改編希臘的神話和圖像，學界稱為 interpretatio
+        romana（這個詞最早見於塔西佗）。所以同一個故事，在羅馬作品裡主角叫朱比特、維納斯，而不是宙斯、阿芙羅黛蒂。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="renaissance"
+      title="文藝復興"
+      summary="古代題材重回繪畫"
+      sources={sec.renaissance}
+    >
+      <p>
+        15
+        世紀起，義大利畫家重新畫古代神話。例如波提切利的〈維納斯的誕生〉，烏菲茲美術館標為約
+        1485
+        年，畫的是海希奧德寫的「從海沫中誕生」，美術館說人物姿勢取材自古典雕像。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="words"
+      title="英文詞彙"
+      summary="panic、echo、narcissism……"
+      sources={sec.words}
+    >
+      <ul class="list-disc pl-5">
+        <li>panic 來自希臘文「屬於潘（Pan）的」。</li>
+        <li>
+          echo 經拉丁文來自希臘文 ēkhō；神話裡的 Echo
+          是愛上納西瑟斯、最後只剩聲音的寧芙。
+        </li>
+        <li>narcissism（自戀）得名自納西瑟斯。</li>
+        <li>Achilles tendon（跟腱）1693 年以阿基里斯命名。</li>
+        <li>
+          Pandora's box
+          指「帶來許多意想不到麻煩的根源」。原典裡其實是大陶甕（pithos），「盒子」是後來的誤譯。
+        </li>
+        <li>
+          Oedipus
+          complex（伊底帕斯情結）：佛洛伊德在《夢的解析》（1899）提出這個概念，1910
+          年的論文才用這個詞。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="sky"
+      title="行星和太空計畫"
+      summary="羅馬神名、NASA 計畫名"
+      sources={sec.sky}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          NASA
+          說，除了地球，太陽系的行星都以希臘或羅馬的神命名；金星（Venus）是唯一以女神命名的。
+        </li>
+        <li>木星的衛星多以朱比特或對應的宙斯相關人物命名。</li>
+        <li>
+          阿波羅計畫：NASA 的 Abe Silverstein 在 1960 年提議用阿波羅這個名字。
+        </li>
+        <li>阿提密斯計畫：NASA 說取名自阿波羅的雙胞胎姊妹、月亮女神。</li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="olympia"
+      title="奧運"
+      summary="宙斯的祭典"
+      sources={sec.olympia}
+    >
+      <p>
+        古代奧運在奧林匹亞為紀念宙斯而辦。UNESCO 說從前 776
+        年起每四年舉行一次；英文維基說這個年份是傳統上的年代，後人沿用古代的推算。
+      </p>
+    </GuideSection>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">現代的改編</h2>
+  <div class="mt-2">
+    <GuideSection
+      id="percy"
+      title="《波西傑克森》"
+      summary="希臘眾神活在 21 世紀"
+      sources={sec.percy}
+    >
+      <p>
+        Rick Riordan 的小說系列，第一集 The Lightning Thief 2005
+        年出版，設定是希臘眾神存在於 21
+        世紀的美國，主角是波賽頓的兒子。這是新的創作，不是古代神話的內容。
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>

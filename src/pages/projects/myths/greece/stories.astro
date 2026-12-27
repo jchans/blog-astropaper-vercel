@@ -1,0 +1,274 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { greece } from "@/data/guides/myths/greece";
+import { photos } from "@/data/guides/myths/greece/images";
+import { T, ew } from "@/data/guides/myths/greece/sources";
+import type { Photo as P, Source } from "@/data/guides/types";
+
+type Story = {
+  id: string;
+  title: string;
+  where: string;
+  roman?: boolean;
+  body: string[];
+  quote: [string, string];
+  diff: string[];
+  photo?: P;
+  src: Source[];
+};
+const stories: Story[] = [
+  {
+    id: "prometheus",
+    title: "普羅米修斯盜火和潘朵拉",
+    where: "海希奧德《神譜》507–616、《工作與時日》42–105",
+    body: [
+      "普羅米修斯分祭肉時耍詐，讓宙斯選到包著油脂的白骨。宙斯因此不給人類火，普羅米修斯把火藏在空心的茴香莖裡偷出來。宙斯的報復是讓赫菲斯托斯用泥土造出第一個女人，眾神替她打扮、送她禮物，再送給普羅米修斯的弟弟艾比米修斯。她打開大甕的蓋子，災禍散到人間，只有「希望」留在甕口下。普羅米修斯被鎖住，老鷹每天啄食他的肝，後來海克力斯射死老鷹救了他。",
+    ],
+    quote: [
+      "Only Hope remained there in an unbreakable home within under the rim of the great jar",
+      "《工作與時日》96–97",
+    ],
+    diff: [
+      "《神譜》裡的女人沒有名字，也沒有甕；「潘朵拉」這個名字和甕只出現在《工作與時日》。",
+      "原文是 pithos，大型的陶甕。「潘朵拉的盒子」是後來才有的說法（見「後世」）。",
+      "甕裡原本裝的是什麼、「希望」留下來是好是壞，古代文本沒有講清楚，學者看法不一。",
+    ],
+    src: [T.theog, T.wd, T.hesiodGb, ew("Pandora%27s_box", "Pandora's box")],
+  },
+  {
+    id: "persephone",
+    title: "狄蜜特和波瑟芬妮",
+    where: "〈致狄蜜特〉詩頌（《荷馬詩頌》第 2 首）",
+    body: [
+      "波瑟芬妮在原野上採花，伸手摘一朵水仙時大地裂開，冥王黑帝斯在宙斯默許下把她帶進冥界。母親狄蜜特找了九天，得知真相後離開眾神，化成老婦人到厄琉息斯。她讓穀物不長，人間饑荒、眾神收不到祭品，宙斯只好派荷米斯去接回女兒。黑帝斯臨走前讓她吃了石榴籽，所以她每年有三分之一的時間要回冥界。",
+    ],
+    quote: [
+      "there to dwell a third part of the seasons every year",
+      "〈致狄蜜特〉399–400",
+    ],
+    diff: [
+      "《書庫》1.5.3 也是三分之一年。羅馬的奧維德《變形記》5 卷說宙斯把一年平分，也就是各半年；奧維德還說她吃了七顆石榴籽。",
+      "「冬天是因為母親哀傷」是常見的現代解讀；詩頌講的是饑荒和厄琉息斯秘儀的由來，沒有明說四季。",
+    ],
+    photo: photos.persephone,
+    src: [T.hymns, T.hesiodGb, T.apollod, T.ovid1],
+  },
+  {
+    id: "paris",
+    title: "帕里斯的裁判和海倫",
+    where:
+      "《伊里亞德》24.25–30（只略提）；失傳史詩《庫普利亞》的摘要；《書庫》摘要 E.3.2",
+    body: [
+      "海洋女神忒提斯的婚宴上，紛爭女神厄莉絲挑起赫拉、雅典娜、阿芙羅黛蒂誰最美的爭執。荷米斯帶三位女神到伊達山，讓特洛伊王子帕里斯裁決。阿芙羅黛蒂答應把海倫給他，帕里斯就判她勝。後來帕里斯到斯巴達作客，趁國王米涅勞斯不在帶走海倫，希臘聯軍因此遠征特洛伊。",
+    ],
+    quote: ["Strife threw an apple as a prize of beauty", "《書庫》摘要 E.3.2"],
+    diff: [
+      "《伊里亞德》全書只在第 24 卷暗示這次裁判，沒有蘋果，也沒說三位女神許了什麼。",
+      "《庫普利亞》的摘要只說厄莉絲挑起爭執，沒提蘋果；蘋果見於《書庫》（約 1–2 世紀）。",
+      "《書庫》說赫拉許諾王權、雅典娜許諾戰爭勝利、阿芙羅黛蒂許諾海倫。",
+    ],
+    src: [T.iliadGb, T.hesiodGb, T.apollod],
+  },
+  {
+    id: "achilles",
+    title: "阿基里斯的憤怒",
+    where: "荷馬《伊里亞德》",
+    body: [
+      "戰爭第十年，統帥阿加曼農搶走阿基里斯的女俘，阿基里斯受辱，退出戰鬥。希臘軍節節敗退，他仍不肯回來。他的摯友帕特羅克洛斯穿上他的鎧甲出戰，被特洛伊王子赫克托爾殺死。阿基里斯悲憤重返戰場，殺了赫克托爾，拖行他的屍體。最後特洛伊老王普里阿摩斯親自進營求回兒子的遺體，阿基里斯把遺體還給他，全書以赫克托爾的葬禮結束。",
+    ],
+    quote: [
+      "Sing, O goddess, the anger of Achilles son of Peleus",
+      "《伊里亞德》1.1",
+    ],
+    diff: [
+      "《伊里亞德》沒有木馬，也沒有阿基里斯之死。阿基里斯之死在失傳的史詩裡；木馬在《奧德賽》第 8 卷提到。",
+      "「全身刀槍不入、只有腳跟例外」荷馬沒有寫，是比較晚的說法。",
+    ],
+    src: [T.iliadGb, T.iliad, T.odyssey],
+  },
+  {
+    id: "odysseus",
+    title: "奧德修斯返鄉",
+    where: "荷馬《奧德賽》第 9、12、21–23 卷",
+    body: [
+      "獨眼巨人：奧德修斯一行人被波賽頓的兒子波呂斐摩斯關在洞裡，同伴被吃。他自稱「沒有人」，灌醉巨人後刺瞎他的眼睛；巨人喊「沒有人在害我」，鄰居就不理他。離開時奧德修斯說出真名，巨人向父親詛咒，這成了他漂流多年的原因之一。",
+      "賽蓮：女神喀耳刻警告他，賽蓮會用歌聲引人送死。他讓水手用蠟封住耳朵，把自己綁在桅杆上聽歌，平安通過。",
+      "返家：他扮成乞丐回到伊薩卡，只有他拉得開自己的弓，和兒子鐵拉馬庫斯殺光求婚的人。妻子潘妮洛碧用「床能不能搬」試他，他說出床是用一棵活橄欖樹做的，兩人才相認。",
+    ],
+    quote: [
+      "Noman is killing me by fraud; no man is killing me by force.",
+      "《奧德賽》9.408",
+    ],
+    diff: [
+      "荷馬的賽蓮是兩位，也沒寫外形。鳥身女人的樣子來自後來的陶瓶畫；美人魚是更晚的形象。",
+      "這群獨眼巨人是島上的牧人，和《神譜》裡替宙斯打造雷電的三位獨眼巨人不是同一群。",
+    ],
+    photo: photos.sirens,
+    src: [T.odyssey, T.theog],
+  },
+  {
+    id: "herakles",
+    title: "海克力斯的十二件功績",
+    where:
+      "《書庫》2.5.1–2.5.12（最完整的條列）；保薩尼亞斯 5.10.9（奧林匹亞宙斯神殿的浮雕）",
+    body: [
+      "海克力斯是宙斯和凡人阿爾克墨涅的兒子，因為赫拉作梗，必須替國王歐律斯透斯做事。《書庫》的順序是：尼米亞獅子、九頭蛇、刻律涅亞的鹿、厄律曼托斯的野豬、清掃奧革阿斯的牛棚、斯廷法利斯湖的怪鳥、克里特公牛、狄俄墨得斯的食人馬、亞馬遜女王的腰帶、革律翁的牛群、金蘋果、帶回冥犬。歐律斯透斯本來只要十件，但不承認九頭蛇（有姪子幫忙）和牛棚（收了酬勞）兩件，所以變成十二件。",
+    ],
+    quote: [
+      "for he did not acknowledge the labour of the cattle of Augeas nor that of the hydra",
+      "《書庫》2.5.11",
+    ],
+    diff: [
+      "荷馬和海希奧德只說他有許多苦差，沒有「十二」這個數字。目前能看到「十二件」固定組合的早期證據，是約前 460 年奧林匹亞宙斯神殿的十二塊浮雕，保薩尼亞斯有描述。",
+      "其他古代作者列的項目和順序不完全相同，這裡用的是《書庫》的版本。",
+    ],
+    photo: photos.herakles,
+    src: [T.apollod, T.paus, T.iliadGb, T.odyssey],
+  },
+  {
+    id: "perseus",
+    title: "柏修斯和梅杜莎",
+    where: "《神譜》270–283；品達〈皮提亞頌〉第 12 首；《書庫》2.4.1–2.4.3",
+    body: [
+      "柏修斯是宙斯化成金雨和達那厄生的兒子。島上的國王想強娶他母親，設計讓他去取蛇髮女妖梅杜莎的頭。他在荷米斯和雅典娜的指引下拿到飛行的涼鞋、袋子和隱身帽，看著銅盾的倒影，砍下熟睡的梅杜莎的頭；她的脖子生出飛馬佩加索斯。回程他救了公主安朵美達，最後用梅杜莎的頭把國王一夥變成石頭。",
+    ],
+    quote: ["he looked with averted gaze on a brazen shield", "《書庫》2.4.2"],
+    diff: [
+      "海希奧德只寫家譜：三姊妹中只有梅杜莎會死，柏修斯砍下她的頭，生出佩加索斯等。沒有銅盾、變石頭和安朵美達。",
+      "品達說梅杜莎「容貌美麗」。",
+      "只在羅馬作者筆下：梅杜莎原本是美麗的少女，因為波賽頓在雅典娜神殿裡侵犯她，雅典娜把她的頭髮變成蛇。這是奧維德《變形記》4 卷的說法，早期希臘作者沒有這段。",
+    ],
+    src: [T.theog, T.pindar, T.apollod, T.ovid1],
+  },
+  {
+    id: "oedipus",
+    title: "伊底帕斯",
+    where:
+      "索福克里斯《伊底帕斯王》（約前 429 年）；更早的版本在《奧德賽》11.271–280",
+    body: [
+      "底比斯王萊瑤斯得到神諭，說會被兒子殺死，就把剛出生的兒子丟棄。孩子被科林斯國王收養，取名伊底帕斯。長大後他聽到「弒父娶母」的神諭，逃離科林斯，路上殺了一位老人，後來解開斯芬克斯之謎，成為底比斯王，娶了寡后柔卡絲塔。多年後城裡有瘟疫，他追查前王的命案，發現自己就是兇手，也是王后的兒子。柔卡絲塔上吊，伊底帕斯刺瞎雙眼，請求被放逐。",
+    ],
+    quote: [
+      "he remained king of Thebes, in great grief",
+      "《奧德賽》11.275–276",
+    ],
+    diff: [
+      "《奧德賽》的版本：母親叫伊庇卡斯忒（Epicaste），也上吊了，但沒說伊底帕斯刺瞎自己，他繼續當底比斯王。",
+      "《書庫》3.5.7 說母親的名字有人說是柔卡絲塔，有人說是伊庇卡斯忒。",
+      "斯芬克斯謎語的內容，《伊底帕斯王》劇中沒有寫出來。",
+      "「伊底帕斯情結」是佛洛伊德的用語，和古代文本無關（見「後世」）。",
+    ],
+    src: [T.ot, T.odyssey, T.apollod],
+  },
+  {
+    id: "orpheus",
+    title: "奧菲斯和歐律狄刻",
+    where: "維吉爾《農事詩》4.453–527（前 29 年）；奧維德《變形記》10、11 卷",
+    roman: true,
+    body: [
+      "奧菲斯是最會唱歌彈琴的詩人。妻子歐律狄刻被蛇咬死後，他下到冥界，用歌聲打動冥王和冥后，答應放她回去，條件是回到人間之前不能回頭。快到出口時他忍不住回頭，歐律狄刻又被拉回冥界。後來他獨自哀傷，被色雷斯的狂女撕成碎片。",
+    ],
+    quote: [
+      "He stopped, turned, looked upon Eurydice",
+      "維吉爾《農事詩》4.491",
+    ],
+    diff: [
+      "完整的故事主要出自羅馬詩人。荷馬和海希奧德都沒提到奧菲斯。",
+      "柏拉圖《會飲篇》179d 說眾神只給他看妻子的幻影，因為他不肯為愛而死，沒提回頭。",
+      "希臘文獻裡「不准回頭」寫得最明確的是《書庫》1.3.2，但它比維吉爾晚。",
+      "奧維德讓兩人最後在冥界重聚。",
+    ],
+    src: [T.georgics, T.ovid2, T.symposium, T.apollod],
+  },
+  {
+    id: "icarus",
+    title: "伊卡洛斯",
+    where:
+      "奧維德《變形記》8.183–235（最完整）；《書庫》摘要 E.1.12–13；保薩尼亞斯 9.11.4–5",
+    roman: true,
+    body: [
+      "工匠代達洛斯被克里特國王米諾斯困在島上，用羽毛和蠟做了兩對翅膀。他叮嚀兒子伊卡洛斯飛在中間：太低會被海水打濕，太高會被太陽烤化。伊卡洛斯越飛越高，蠟融化，掉進海裡淹死，那片海從此叫伊卡里亞海。",
+    ],
+    quote: [
+      "I recommend thee to keep the middle tract",
+      "奧維德《變形記》8.203",
+    ],
+    diff: [
+      "荷馬和海希奧德沒有這個故事。",
+      "《書庫》有飛行和墜海，很簡短，用的是「膠」。",
+      "保薩尼亞斯的說法根本沒有翅膀：代達洛斯發明了船帆，父子各乘一艘小船逃走，伊卡洛斯不會掌舵，翻船淹死。",
+      "地上的人抬頭以為看到神、父親哭著吻別等細節，是奧維德的文學描寫。",
+    ],
+    src: [T.ovid2, T.apollod, T.paus],
+  },
+  {
+    id: "narcissus",
+    title: "納西瑟斯",
+    where: "奧維德《變形記》3.339–510；保薩尼亞斯 9.31.7–8",
+    roman: true,
+    body: [
+      "納西瑟斯長得極美，卻拒絕所有追求者，包括只能重複別人話尾的寧芙 Echo。一位被拒的人祈求讓他也嘗到愛而不得的痛苦，復仇女神涅墨西斯應允了。他在泉邊喝水時愛上水中的倒影，無法離開，憔悴而死，原地長出一朵水仙。",
+    ],
+    quote: [
+      "he falls in love with a thing that has no substance",
+      "奧維德《變形記》3.417",
+    ],
+    diff: [
+      "Echo 和先知的預言很可能是奧維德把故事組合起來的，其他古代版本沒有 Echo。",
+      "保薩尼亞斯批評：年紀大到會談戀愛，卻分不出人和倒影，實在說不通。他記下另一說：納西瑟斯有個長得一模一樣的雙胞胎妹妹，妹妹死後，他明知是自己的倒影，還是藉著看倒影思念她。",
+    ],
+    src: [T.ovid1, T.paus],
+  },
+];
+const q = "border-l-4 border-accent pl-3 italic";
+---
+
+<GuideLayout
+  guide={greece}
+  page="stories"
+  sources={stories.flatMap(s => s.src)}
+>
+  <p class="mt-6 leading-relaxed">
+    十一個常聽到的故事，大致照神話裡的時間排。每個故事先寫最主要的古代出處，摘要是小坪（AI）用自己的話寫的，引文是公有領域英譯的短句。「版本差異」列出不同作者說法不同的地方；標「羅馬」的故事，現在通行的版本主要出自羅馬詩人。
+  </p>
+
+  <div class="mt-4">
+    {
+      stories.map((s, i) => (
+        <GuideSection
+          id={s.id}
+          title={`${i + 1}. ${s.title}`}
+          summary={s.roman ? "主要出自羅馬作者" : s.where.split("；")[0]}
+          open={i === 0}
+          sources={s.src}
+        >
+          <p class="text-sm">出處：{s.where}</p>
+          {s.photo ? (
+            <div class="grid gap-4 sm:grid-cols-[1fr_14rem] sm:items-start">
+              <div>
+                {s.body.map(b => (
+                  <p>{b}</p>
+                ))}
+              </div>
+              <Photo photo={s.photo} base="/projects/myths/greece/img/" />
+            </div>
+          ) : (
+            s.body.map(b => <p>{b}</p>)
+          )}
+          <p class={q} lang="en">
+            "{s.quote[0]}"
+            <span class="text-sm not-italic opacity-80"> ——{s.quote[1]}</span>
+          </p>
+          <p class="font-semibold">版本差異</p>
+          <ul class="list-disc pl-5">
+            {s.diff.map(d => (
+              <li>{d}</li>
+            ))}
+          </ul>
+        </GuideSection>
+      ))
+    }
+  </div>
+</GuideLayout>

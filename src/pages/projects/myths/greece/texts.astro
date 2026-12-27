@@ -1,0 +1,115 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { greece } from "@/data/guides/myths/greece";
+import { T, ew } from "@/data/guides/myths/greece/sources";
+
+type Work = { name: string; who: string; when: string; what: string };
+const works: Work[] = [
+  {
+    name: "《伊里亞德》《奧德賽》",
+    who: "荷馬",
+    when: "約前 8 世紀末到前 7 世紀初（學者說法從前 8 世紀到前 7 世紀中都有）",
+    what: "史詩。特洛伊戰爭第十年的幾十天，和奧德修斯戰後返鄉。多數研究者認為原本是口傳的；荷馬是誰、兩部是不是同一人寫的，是長久的爭論（「荷馬問題」）。",
+  },
+  {
+    name: "《神譜》《工作與時日》",
+    who: "海希奧德",
+    when: "約前 750–650 年",
+    what: "《神譜》講世界和神的起源、神的世代交替；《工作與時日》講人類的幾個時代、普羅米修斯和潘朵拉，還有農事和做人的道理。",
+  },
+  {
+    name: "《荷馬詩頌》",
+    who: "不詳（古代多認為是荷馬）",
+    when: "大多是前 7–6 世紀，最晚的可能到西元 5 世紀",
+    what: "33 首獻給神的頌詩。〈致狄蜜特〉講波瑟芬妮被帶到冥界，是這個故事最早的完整版本。",
+  },
+  {
+    name: "悲劇",
+    who: "艾斯奇勒斯、索福克里斯、尤里比底斯",
+    when: "前 5 世紀的雅典",
+    what: "三人各寫了幾十到上百部，完整留下來的是 7、7、18 或 19 部（尤里比底斯名下的《瑞索斯》作者有疑問）。《伊底帕斯王》就是索福克里斯的作品。",
+  },
+  {
+    name: "品達的頌詩",
+    who: "品達",
+    when: "約前 518–438 年",
+    what: "慶祝運動會勝利的頌詩，常順帶講和勝利者家鄉有關的神話。",
+  },
+  {
+    name: "《書庫》",
+    who: "阿波羅多洛斯（實際作者不詳）",
+    when: "一般定在西元 1 或 2 世紀",
+    what: "古代留下來唯一一本神話的整理手冊，從神的起源排到特洛伊戰爭之後。過去誤認是雅典學者阿波羅多洛斯寫的，年代對不上，所以學界稱作者「偽阿波羅多洛斯」。後半佚失，靠摘要（Epitome）補上。",
+  },
+  {
+    name: "《變形記》",
+    who: "奧維德（羅馬，用拉丁文寫）",
+    when: "西元 8 年",
+    what: "15 卷的長詩，串起兩百多個「變形」的神話，從創世講到凱撒成神。納西瑟斯、伊卡洛斯、奧菲斯等故事的通行版本多來自這裡。",
+  },
+  {
+    name: "《希臘志》",
+    who: "保薩尼亞斯",
+    when: "西元 2 世紀",
+    what: "遊記式的地理書，介紹各地的神殿和古蹟時，順便記下當地流傳的神話版本，有些和詩人寫的不同。",
+  },
+];
+const sec = [
+  ew("Greek_mythology"),
+  ew("Homer"),
+  ew("Homeric_Question"),
+  ew("Hesiod"),
+  ew("Homeric_Hymns"),
+  ew("Aeschylus"),
+  ew("Sophocles"),
+  ew("Euripides"),
+  ew("Pindar"),
+  ew("Bibliotheca_(Pseudo-Apollodorus)"),
+  ew("Metamorphoses"),
+  ew("Pausanias_(geographer)"),
+  T.herodotus,
+];
+const versions: [string, string][] = [
+  ["《神譜》《工作與時日》《荷馬詩頌》", "Evelyn-White 譯（1914，Loeb 舊版）"],
+  ["《伊里亞德》", "Murray 譯（1924）、Butler 譯"],
+  ["《奧德賽》", "Butler 譯"],
+  ["《書庫》", "Frazer 譯（1921）"],
+  ["《伊底帕斯王》", "Gilbert Murray 譯（1911）"],
+  ["《變形記》", "Riley 譯"],
+  ["《希臘志》", "Jones 譯（1918）"],
+];
+---
+
+<GuideLayout guide={greece} page="texts" sources={sec}>
+  <p class="mt-6 leading-relaxed">
+    希臘神話沒有一本「標準版」。同一個神、同一個故事，在不同時代、不同體裁的作品裡說法不一樣，後來的作者也會改寫前人。下面照年代排列主要的來源；年代多是學者的推定，說法不一的地方寫在括號裡。
+  </p>
+
+  <ul class="mt-4 space-y-3">
+    {
+      works.map(w => (
+        <li class="rounded-xl border border-border p-4 text-sm leading-relaxed">
+          <p class="text-base font-semibold text-accent">{w.name}</p>
+          <p class="opacity-90">
+            {w.who}｜{w.when}
+          </p>
+          <p class="mt-1">{w.what}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="mt-8 text-xl font-semibold">這裡引用的英文譯本</h2>
+  <p class="mt-2 text-sm leading-relaxed">
+    中文譯本多半還有著作權，所以原文短句引自公有領域的英文譯本。英譯的行號是依希臘原文的標準分段推算的，可能差一兩行。
+  </p>
+  <ul class="mt-2 list-disc pl-5 text-sm leading-relaxed">
+    {
+      versions.map(([a, b]) => (
+        <li>
+          {a}：{b}
+        </li>
+      ))
+    }
+  </ul>
+</GuideLayout>

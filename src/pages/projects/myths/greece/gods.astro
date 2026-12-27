@@ -1,0 +1,245 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { greece } from "@/data/guides/myths/greece";
+import { T, ew } from "@/data/guides/myths/greece/sources";
+
+type God = {
+  zh: string;
+  gr: string;
+  en: string;
+  role: string;
+  parents: string;
+  src: string;
+  roman: string;
+  note?: string;
+};
+const gods: God[] = [
+  {
+    zh: "宙斯",
+    gr: "Ζεύς",
+    en: "Zeus",
+    role: "天空、雷電、法律與秩序",
+    parents: "克洛諾斯和雷亞",
+    src: "《神譜》453–491",
+    roman: "朱比特 Jupiter",
+    note: "宙斯和朱比特被認為來自同一個印歐神祇的原型。",
+  },
+  {
+    zh: "赫拉",
+    gr: "Ἥρα",
+    en: "Hera",
+    role: "婚姻、婦女、家庭",
+    parents: "克洛諾斯和雷亞",
+    src: "《神譜》454",
+    roman: "朱諾 Juno",
+  },
+  {
+    zh: "波賽頓",
+    gr: "Ποσειδῶν",
+    en: "Poseidon",
+    role: "海、風暴、地震、馬",
+    parents: "克洛諾斯和雷亞",
+    src: "《神譜》456；《伊里亞德》15.187–193",
+    roman: "涅普頓 Neptune",
+  },
+  {
+    zh: "狄蜜特",
+    gr: "Δημήτηρ",
+    en: "Demeter",
+    role: "穀物、農業",
+    parents: "克洛諾斯和雷亞",
+    src: "《神譜》454；〈致狄蜜特〉詩頌",
+    roman: "克瑞斯 Ceres",
+  },
+  {
+    zh: "赫斯緹雅",
+    gr: "Ἑστία",
+    en: "Hestia",
+    role: "爐灶與家",
+    parents: "克洛諾斯和雷亞的長女",
+    src: "《神譜》454；〈致阿芙羅黛蒂〉詩頌 21–22",
+    roman: "維斯塔 Vesta",
+    note: "兩個名字看起來像，英文維基說這其實會誤導。",
+  },
+  {
+    zh: "黑帝斯",
+    gr: "Ἀΐδης",
+    en: "Hades",
+    role: "冥界和死者",
+    parents: "克洛諾斯和雷亞",
+    src: "《神譜》455",
+    roman: "狄斯・帕特 Dis Pater、奧爾庫斯 Orcus，後來合為普魯托 Pluto",
+    note: "住在冥界，通常不算奧林帕斯神。",
+  },
+  {
+    zh: "雅典娜",
+    gr: "Ἀθηνᾶ",
+    en: "Athena",
+    role: "智慧、戰爭、手工藝",
+    parents: "宙斯（和墨提斯）",
+    src: "《神譜》890–900、924",
+    roman: "密涅瓦 Minerva",
+    note: "《神譜》說宙斯把懷孕的墨提斯吞下，後來從自己的頭生出雅典娜。",
+  },
+  {
+    zh: "阿波羅",
+    gr: "Ἀπόλλων",
+    en: "Apollo",
+    role: "神諭、醫療、射箭、音樂",
+    parents: "宙斯和樂朵",
+    src: "《神譜》918–920",
+    roman: "羅馬也叫 Apollo",
+    note: "前 5 世紀傳到羅馬，沒有另外的羅馬名。",
+  },
+  {
+    zh: "阿提密斯",
+    gr: "Ἄρτεμις",
+    en: "Artemis",
+    role: "狩獵、荒野、野生動物",
+    parents: "宙斯和樂朵",
+    src: "《神譜》918–920",
+    roman: "黛安娜 Diana",
+  },
+  {
+    zh: "阿芙羅黛蒂",
+    gr: "Ἀφροδίτη",
+    en: "Aphrodite",
+    role: "愛、慾望、美",
+    parents: "兩種說法：烏拉諾斯（泡沫中生出）／宙斯和狄俄涅",
+    src: "《神譜》188–200；《伊里亞德》5.370",
+    roman: "維納斯 Venus",
+    note: "維納斯原本是農業豐饒和春天的女神。",
+  },
+  {
+    zh: "阿瑞斯",
+    gr: "Ἄρης",
+    en: "Ares",
+    role: "戰爭",
+    parents: "宙斯和赫拉",
+    src: "《神譜》922–923",
+    roman: "瑪爾斯 Mars",
+    note: "瑪爾斯在羅馬是很重要的神，阿瑞斯在希臘的祭祀裡比較次要。",
+  },
+  {
+    zh: "赫菲斯托斯",
+    gr: "Ἥφαιστος",
+    en: "Hephaestus",
+    role: "工匠、冶金、火",
+    parents: "赫拉自己生下（也有說是宙斯和赫拉）",
+    src: "《神譜》927–928",
+    roman: "伏爾坎 Vulcan",
+    note: "《神譜》說赫拉不滿宙斯自己生下雅典娜，也自己生了他。",
+  },
+  {
+    zh: "荷米斯",
+    gr: "Ἑρμῆς",
+    en: "Hermes",
+    role: "道路、旅人、商人、小偷、傳信",
+    parents: "宙斯和邁亞",
+    src: "《神譜》938–939；〈致荷米斯〉詩頌",
+    roman: "墨丘利 Mercury",
+  },
+  {
+    zh: "狄奧尼索斯",
+    gr: "Διόνυσος",
+    en: "Dionysus",
+    role: "葡萄酒、節慶、狂喜",
+    parents: "宙斯和塞墨勒",
+    src: "《神譜》940–941",
+    roman: "巴克斯 Bacchus、利柏爾 Liber Pater",
+    note: "奧菲斯教另說他是宙斯和波瑟芬妮的兒子。和利柏爾是不是同一位，羅馬人也不是都這樣認為。",
+  },
+];
+const sec = {
+  twelve: [ew("Twelve_Olympians"), T.phaedrus, ew("Dii_Consentes")],
+  roman: [ew("Interpretatio_graeca")],
+  list: [
+    T.theog,
+    T.iliad,
+    T.hymns,
+    ...[
+      "Zeus",
+      "Hera",
+      "Poseidon",
+      "Demeter",
+      "Hestia",
+      "Hades",
+      "Athena",
+      "Apollo",
+      "Artemis",
+      "Aphrodite",
+      "Ares",
+      "Hephaestus",
+      "Hermes",
+      "Dionysus",
+    ].map(n => ew(n)),
+  ],
+};
+---
+
+<GuideLayout guide={greece} page="gods" sources={Object.values(sec).flat()}>
+  <div class="mt-6">
+    <GuideSection
+      id="twelve"
+      title="「十二主神」是哪十二位？"
+      summary="古代就沒有固定的名單"
+      open
+      sources={sec.twelve}
+    >
+      <p>
+        英文維基說，奧林帕斯十二主神沒有一份標準名單。多數名單是 11
+        位固定的神，再加赫斯緹雅或狄奧尼索斯其中一位。常聽到「赫斯緹雅把位子讓給狄奧尼索斯」，看來是現代人的說法。
+      </p>
+      <p>
+        柏拉圖《斐德羅篇》247a
+        說眾神分成十一隊出行，只有赫斯緹雅留在神的家裡。黑帝斯住在冥界，通常不算在內。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="roman"
+      title="羅馬名不等於同一位神"
+      summary="配對不代表特質相同"
+      sources={sec.roman}
+    >
+      <p>
+        羅馬人把自己的神對應到希臘的神，再借用希臘的神話和圖像。但配成一對的神不一定相像，也很少同源：瑪爾斯是羅馬的核心神祇之一，阿瑞斯在希臘只是比較次要的神；羅馬的雅努斯（Janus）在希臘則沒有對應。下面的羅馬名只是古代通行的配對。
+      </p>
+    </GuideSection>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">主要的神</h2>
+  <p class="mt-2 text-sm leading-relaxed">
+    前六位是克洛諾斯和雷亞的孩子，後面是宙斯的孩子。出處是最早的主要記載（《神譜》的行號依
+    Evelyn-White 英譯推算）。
+  </p>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      gods.map(g => (
+        <li class="rounded-xl border border-border p-4 text-sm leading-relaxed">
+          <p class="text-base font-semibold text-accent">
+            {g.zh}
+            <span class="ml-2 text-sm font-normal opacity-80">
+              <span lang="el">{g.gr}</span> {g.en}
+            </span>
+          </p>
+          <p class="mt-1">{g.role}</p>
+          <p class="mt-1">
+            <span class="font-semibold">父母：</span>
+            {g.parents}
+          </p>
+          <p>
+            <span class="font-semibold">出處：</span>
+            {g.src}
+          </p>
+          <p>
+            <span class="font-semibold">羅馬：</span>
+            {g.roman}
+          </p>
+          {g.note && <p class="mt-1 opacity-90">※ {g.note}</p>}
+        </li>
+      ))
+    }
+  </ul>
+</GuideLayout>

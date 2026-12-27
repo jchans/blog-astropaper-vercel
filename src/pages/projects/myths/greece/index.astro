@@ -1,0 +1,78 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { greece } from "@/data/guides/myths/greece";
+import { pageHref } from "@/data/guides/types";
+import { photos } from "@/data/guides/myths/greece/images";
+import { T, ew } from "@/data/guides/myths/greece/sources";
+
+const sources = [
+  ew("Greek_mythology"),
+  ew("Twelve_Olympians"),
+  ew("Interpretatio_graeca"),
+  T.herodotus,
+];
+const facts: [string, string][] = [
+  [
+    "沒有標準版本",
+    "希臘神話沒有一本像《聖經》那樣的經典。故事散在史詩、頌詩、悲劇、地理書和羅馬人的詩裡，前後跨了上千年，說法常常互相矛盾。",
+  ],
+  [
+    "最早的兩位詩人",
+    "荷馬和海希奧德（又譯赫西俄德）大約在前 8 到前 7 世紀。前 5 世紀的希羅多德說，是這兩位替希臘人整理出神的家譜。",
+  ],
+  [
+    "希臘名和羅馬名",
+    "羅馬人把自己的神對應到希臘的神：宙斯對朱比特、阿芙羅黛蒂對維納斯。但兩邊的神不完全一樣，這裡用希臘名，羅馬名另外列。",
+  ],
+  [
+    "很多細節來自羅馬",
+    "現在常聽到的版本，不少細節出自羅馬詩人奧維德的《變形記》。「故事」頁會標出哪些只在羅馬作者筆下出現。",
+  ],
+];
+const card =
+  "block rounded-xl border border-border p-4 hover:border-accent hover:text-accent";
+---
+
+<GuideLayout guide={greece} page="" sources={sources}>
+  <div class="mt-6 grid gap-6 md:grid-cols-[1fr_14rem] md:items-start">
+    <div class="leading-relaxed">
+      <p>
+        希臘神話講的是世界和神從哪裡來、奧林帕斯諸神的家族，還有海克力斯、阿基里斯、奧德修斯這些英雄的故事。它是古希臘人的宗教和文學，後來又經過羅馬人改寫，影響了歐洲兩千多年的藝術和語言。
+      </p>
+      <p class="mt-2">
+        這裡從「文獻」開始：先知道故事寫在哪裡、什麼年代，再看創世、諸神和十一個代表故事。每個故事都寫出處，不同作者說法不同的地方並列出來。
+      </p>
+      <p class="mt-2">
+        原典引用的是公有領域的英文譯本，只引短句；中文名用中文維基百科台灣正體的寫法，對照見「譯名」。
+      </p>
+    </div>
+    <Photo photo={photos.athena} base="/projects/myths/greece/img/" eager />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">先知道這幾件事</h2>
+  <dl class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      facts.map(([k, v]) => (
+        <div class="rounded-xl border border-border p-4">
+          <dt class="font-semibold text-accent">{k}</dt>
+          <dd class="mt-1 text-sm leading-relaxed">{v}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2 class="mt-8 text-xl font-semibold">各頁</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      greece.pages.slice(1).map(p => (
+        <li>
+          <a class={card} href={pageHref(greece, p.slug)}>
+            <span class="font-semibold">{p.title}</span>
+            <span class="mt-1 block text-sm opacity-90">{p.summary}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</GuideLayout>

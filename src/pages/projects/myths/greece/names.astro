@@ -1,0 +1,94 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { greece } from "@/data/guides/myths/greece";
+import { S, zw } from "@/data/guides/myths/greece/sources";
+
+/** [網站用的寫法, 中文維基原始標題（多為中國大陸寫法）, 原文] */
+const names: [string, string, string][] = [
+  ["宙斯", "宙斯", "Zeus"],
+  ["赫拉", "赫拉", "Hera"],
+  ["波賽頓", "波塞冬", "Poseidon"],
+  ["狄蜜特", "得墨忒耳", "Demeter"],
+  ["赫斯緹雅", "赫斯提亞", "Hestia"],
+  ["黑帝斯", "哈得斯", "Hades"],
+  ["雅典娜", "雅典娜", "Athena"],
+  ["阿波羅", "阿波罗", "Apollo"],
+  ["阿提密斯", "阿耳忒弥斯", "Artemis"],
+  ["阿芙羅黛蒂", "阿佛洛狄忒", "Aphrodite"],
+  ["阿瑞斯", "阿瑞斯", "Ares"],
+  ["赫菲斯托斯", "赫淮斯托斯", "Hephaestus"],
+  ["荷米斯", "赫耳墨斯", "Hermes"],
+  ["狄奧尼索斯", "狄俄倪索斯", "Dionysus"],
+  ["克洛諾斯", "克洛诺斯", "Cronus"],
+  ["波瑟芬妮", "珀耳塞福涅", "Persephone"],
+  ["海克力斯", "赫拉克勒斯", "Heracles"],
+  ["柏修斯", "珀耳修斯", "Perseus"],
+  ["阿基里斯", "阿喀琉斯", "Achilles"],
+  ["奧德修斯", "奥德修斯", "Odysseus"],
+  ["潘妮洛碧", "佩涅洛佩", "Penelope"],
+  ["伊底帕斯", "俄狄浦斯", "Oedipus"],
+  ["柔卡絲塔", "伊俄卡斯忒", "Jocasta"],
+  ["奧菲斯", "俄耳甫斯", "Orpheus"],
+  ["潘朵拉", "潘多拉", "Pandora"],
+  ["納西瑟斯", "納西瑟斯", "Narcissus"],
+  ["海希奧德", "赫西俄德", "Hesiod"],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+const src = [
+  ...names.map(([, b]) => zw(encodeURIComponent(b), b)),
+  S.luIliad,
+  S.luOdyssey,
+  S.caoOdyssey,
+  S.cpTheogony,
+  S.wuTheogony,
+];
+---
+
+<GuideLayout guide={greece} page="names" sources={src}>
+  <p class="mt-6 leading-relaxed">
+    希臘神名的中文是音譯，台灣和中國大陸常常不同：台灣多寫波賽頓、黑帝斯、荷米斯，中國大陸多寫波塞冬、哈得斯、赫耳墨斯。這個網站用中文維基百科以台灣正體開啟時顯示的條目名稱；同一個名字台灣也常有好幾種寫法（例如阿提密斯也寫作阿提米絲，阿芙羅黛蒂也寫作阿芙蘿黛蒂）。
+  </p>
+
+  <div class="mt-4 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th class={th}>這裡的寫法</th>
+          <th class={th}>中文維基原始標題</th>
+          <th class={th}>英文</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          names.map(([a, b, c]) => (
+            <tr>
+              <td class={td}>{a}</td>
+              <td class={td}>{b}</td>
+              <td class={td} lang="en">
+                {c}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-sm opacity-90">
+    「原始標題」是條目本身的名稱，多半是中國大陸的寫法；2026-12-27 查。
+  </p>
+
+  <h2 class="mt-8 text-xl font-semibold">中文譯本</h2>
+  <ul class="mt-3 space-y-2 text-sm leading-relaxed">
+    <li class="rounded-xl border border-border p-3">
+      <span class="font-semibold">荷馬《伊里亞德》《奧德賽》</span
+      >：呂健忠譯注，書林出版（《伊里亞德》2021 年）；曹鴻昭譯《奧德賽》，聯經
+      2026 年版。
+    </li>
+    <li class="rounded-xl border border-border p-3">
+      <span class="font-semibold">海希奧德《工作與時日‧神譜》</span
+      >：臺灣商務印書館 1999
+      年（書店頁面沒有列譯者）。簡體有吳雅凌譯的箋注本，華夏出版社。
+    </li>
+  </ul>
+</GuideLayout>

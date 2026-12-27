@@ -1,0 +1,126 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { greece } from "@/data/guides/myths/greece";
+import { T, ew } from "@/data/guides/myths/greece/sources";
+
+const sec = {
+  chaos: [T.theog, ew("Chaos_(cosmogony)", "Chaos")],
+  uranus: [T.theog, T.apollod, ew("Uranus_(mythology)", "Uranus")],
+  cronus: [T.theog, T.apollod, ew("Cronus")],
+  titans: [T.theog, T.apollod, T.iliad, ew("Titanomachy")],
+  ages: [T.wd, ew("Ages_of_Man")],
+};
+const gens: [string, string, string][] = [
+  ["第一代", "烏拉諾斯（天空）和蓋亞（大地）", "被兒子克洛諾斯推翻"],
+  ["第二代", "克洛諾斯和雷亞（泰坦神）", "被兒子宙斯推翻"],
+  ["第三代", "宙斯和奧林帕斯諸神", "一直統治下去"],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+const q = "border-l-4 border-accent pl-3 italic";
+---
+
+<GuideLayout guide={greece} page="world" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    世界和神的起源，最早也最完整的是海希奧德的《神譜》。它的骨架是三代神的交替：每一代的王都被自己的兒子推翻。下面依《神譜》的行號介紹，和後來的《書庫》不同的地方會寫出來。
+  </p>
+
+  <div class="mt-4 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th class={th}>世代</th>
+          <th class={th}>統治者</th>
+          <th class={th}>結局</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          gens.map(([a, b, c]) => (
+            <tr>
+              <td class={td}>{a}</td>
+              <td class={td}>{b}</td>
+              <td class={td}>{c}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-4">
+    <GuideSection
+      id="chaos"
+      title="最先出現的是卡俄斯"
+      summary="《神譜》116–122"
+      open
+      sources={sec.chaos}
+    >
+      <p>
+        《神譜》說，最先出現的是卡俄斯（Chaos，常譯「混沌」），接著是大地蓋亞、大地深處的塔爾塔羅斯，和最美的神艾若斯（愛）。
+      </p>
+      <p class={q} lang="en">
+        "In truth at first Chaos came to be, but next wide-bosomed Earth"
+        <span class="text-sm not-italic opacity-80"> ——《神譜》116</span>
+      </p>
+      <p>《書庫》則不從卡俄斯講起，開頭就是「天空是第一個統治全世界的」。</p>
+    </GuideSection>
+
+    <GuideSection
+      id="uranus"
+      title="烏拉諾斯和蓋亞"
+      summary="天空被兒子推翻"
+      sources={sec.uranus}
+    >
+      <p>
+        蓋亞先生下和自己一樣大的星空烏拉諾斯，再和他生下泰坦神等孩子。烏拉諾斯不讓孩子出來，蓋亞痛苦，打造了一把大鐮刀，問孩子們誰願意對付父親。最小的克洛諾斯答應了，割下父親的生殖器往後丟。
+      </p>
+      <p>
+        掉進海裡的部分周圍生出白色的泡沫，泡沫中長出一位少女，就是阿芙羅黛蒂；《神譜》說她的名字來自「泡沫」（aphros）。阿芙羅黛蒂的另一種出身見「諸神」。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="cronus"
+      title="克洛諾斯吞下孩子"
+      summary="《神譜》453–500"
+      sources={sec.cronus}
+    >
+      <p>
+        克洛諾斯和雷亞生下赫斯緹雅、狄蜜特、赫拉、黑帝斯、波賽頓和宙斯。克洛諾斯怕被孩子推翻，孩子一出生就吞下去。生宙斯時，雷亞用襁褓包一塊大石頭給他吞，大地把宙斯藏在克里特島養大。後來克洛諾斯中了蓋亞的計，又敗給兒子，把吞下的孩子和石頭吐了出來。
+      </p>
+      <p>《書庫》加了細節：宙斯由寧芙用山羊阿瑪爾忒亞（Amalthea）的奶養大。</p>
+    </GuideSection>
+
+    <GuideSection
+      id="titans"
+      title="泰坦之戰和三分天下"
+      summary="宙斯成為眾神之王"
+      sources={sec.titans}
+    >
+      <p>
+        宙斯一方和泰坦神打了整整十年，不分勝負，最後泰坦被打敗，關進地底的塔爾塔羅斯。《神譜》說，那裡離地面的距離和天離地一樣遠。眾神照蓋亞的建議推宙斯為王，宙斯替他們分配職掌。
+      </p>
+      <p>
+        《伊里亞德》15.187–193
+        裡，波賽頓說克洛諾斯的三個兒子抽籤分天下：他得到海，黑帝斯得到幽冥，宙斯得到天空，大地和奧林帕斯山由三人共有。《書庫》1.2.1
+        也是抽籤。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="ages"
+      title="人類的五個時代"
+      summary="《工作與時日》109–201"
+      sources={sec.ages}
+    >
+      <p>
+        《工作與時日》說，克洛諾斯統治時，神先造出「黃金種族」的人類，之後依序是白銀、青銅、英雄的種族，最後是詩人自己活著的「黑鐵種族」，一代比一代辛苦。英雄的時代就是特洛伊戰爭那些英雄的時代。
+      </p>
+      <p>
+        人類是怎麼造出來的，《神譜》沒有說；普羅米修斯和潘朵拉的故事見「故事」。
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>
