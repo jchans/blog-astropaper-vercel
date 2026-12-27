@@ -1,0 +1,16 @@
+---
+import StationPage from "@/components/xindian/StationPage.astro";
+import { stations } from "@/data/xindian";
+import type { Station } from "@/data/xindian/types";
+
+export function getStaticPaths() {
+  return stations.map(station => ({
+    params: { station: station.slug },
+    props: { station },
+  }));
+}
+
+const { station } = Astro.props as { station: Station };
+---
+
+<StationPage station={station} stations={stations} />

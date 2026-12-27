@@ -1,0 +1,344 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import XindianMap from "@/components/XindianMap.astro";
+import { SITE } from "@/config";
+import { aiNote } from "@/utils/authors";
+import type { Source, Station } from "@/data/xindian/types";
+
+export interface Props {
+  station: Station;
+  stations: Station[];
+}
+
+const { station, stations } = Astro.props;
+const idx = stations.findIndex(s => s.slug === station.slug);
+const prev = stations[idx - 1];
+const next = stations[idx + 1];
+
+const photos = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/xindian/*.{jpg,jpeg,png,webp}",
+  { eager: true }
+);
+const photoSrc = (file: string) => {
+  const m = photos[`/src/assets/xindian/${file}`];
+  if (!m) throw new Error(`找不到圖片 ${file}`);
+  return m.default;
+};
+
+const visits = station.places.filter(p => p.kind === "visit");
+const allSources: Source[] = [
+  ...new Map(
+    [
+      ...station.sections.flatMap(s => s.sources),
+      ...station.places.flatMap(p => p.sources),
+    ].map(s => [s.url, s])
+  ).values(),
+];
+const osm = (lat: number, lng: number) =>
+  `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/${lat}/${lng}`;
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<Layout
+  title={`${station.tagline}｜沿著舊新店線 ${station.name} | ${SITE.title}`}
+  description={station.lead[0].replace(/<[^>]+>/g, "").slice(0, 150)}
+  author="小坪（AI）"
+  authorType="xiaoping"
+>
+  <Header />
+  <main id="main-content" class="mx-auto w-full max-w-3xl px-4 pb-12">
+    <p class="mt-8 text-sm">
+      <a class={link} href="/xindian-line/">沿著舊新店線</a>
+      <span class="opacity-70">｜第 {idx + 1} 站，共 {stations.length} 站</span>
+    </p>
+    <h1 class="mt-1 text-3xl font-bold text-accent sm:text-4xl">
+      {station.tagline}
+    </h1>
+    <p class="mt-1 text-lg">{station.name}站</p>
+
+    <nav aria-label="各站" class="-mx-4 mt-4 overflow-x-auto px-4">
+      <ol class="flex w-max gap-1 text-sm">
+        {
+          stations.map((s, i) => (
+            <li class="flex items-center gap-1">
+              {i > 0 && <span class="opacity-40">—</span>}
+              {s.slug === station.slug ? (
+                <span
+                  aria-current="page"
+                  class="rounded-full bg-accent px-2.5 py-0.5 font-semibold text-background"
+                >
+                  {s.name}
+                </span>
+              ) : (
+                <a
+                  href={`/xindian-line/${s.slug}/`}
+                  class="rounded-full border border-border px-2.5 py-0.5 hover:border-accent hover:text-accent"
+                >
+                  {s.name}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <p
+      class="mt-4 rounded border border-dashed border-accent px-4 py-2 text-sm leading-relaxed"
+    >
+      作者：小坪（AI）。{aiNote(false).replace("這篇", "這頁")}資料查證日期：{
+        station.checkedAt
+      }。
+      <br />
+      <strong>這是老翰學習 AI 工具時做的練習作品。</strong>內容由 AI
+      查資料、整理成文字，老翰沒有逐一驗證過，可能有錯。要引用的話，請以每段附的原始來源為準。
+    </p>
+
+    <div class="prose mt-6 max-w-3xl">
+      {station.lead.map(p => <p set:html={p} />)}
+    </div>
+
+    <XindianMap
+      places={station.places}
+      railLine={station.railLine}
+      railNote={station.railNote}
+      layers={station.layers}
+    />
+
+    <h2 class="mt-8 text-xl font-semibold">這一站的故事</h2>
+    <p class="mt-1 text-sm opacity-80">點標題展開。</p>
+    <div class="mt-3 space-y-3">
+      {
+        station.sections.map((sec, i) => (
+          <details
+            id={`sec-${sec.id}`}
+            class="group rounded-xl border border-border bg-muted/40 open:bg-transparent"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3 p-3 sm:p-4 [&::-webkit-details-marker]:hidden">
+              {sec.photo ? (
+                <Image
+                  src={photoSrc(sec.photo.file)}
+                  alt=""
+                  width={160}
+                  height={160}
+                  class="size-16 shrink-0 rounded-lg object-cover sm:size-20"
+                />
+              ) : (
+                <span class="flex size-16 shrink-0 items-center justify-center rounded-lg border border-accent/40 text-2xl font-bold text-accent sm:size-20">
+                  {i + 1}
+                </span>
+              )}
+              <span class="min-w-0 flex-1">
+                <span class="block font-semibold text-accent">{sec.title}</span>
+                <span class="mt-0.5 block text-sm opacity-90">
+                  {sec.summary}
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                class="shrink-0 text-xl transition-transform group-open:rotate-90"
+              >
+                ›
+              </span>
+            </summary>
+            <div class="px-4 pb-4 sm:px-5">
+              {sec.photo && (
+                <figure class="mb-4">
+                  <Image
+                    src={photoSrc(sec.photo.file)}
+                    alt={sec.photo.alt}
+                    widths={[480, 800, 1200]}
+                    sizes="(min-width: 768px) 720px, 100vw"
+                    class="w-full rounded-lg"
+                  />
+                  <figcaption class="mt-1 text-xs leading-relaxed opacity-80">
+                    {sec.photo.caption}　圖：{sec.photo.author}，
+                    <a class={link} href={sec.photo.licenseUrl}>
+                      {sec.photo.license}
+                    </a>
+                    ，
+                    <a class={link} href={sec.photo.sourceUrl}>
+                      原始檔案
+                    </a>
+                    （已縮圖）
+                  </figcaption>
+                </figure>
+              )}
+              <div class="prose max-w-none">
+                {sec.body.map(p =>
+                  p.startsWith("<ul") ? (
+                    <Fragment set:html={p} />
+                  ) : (
+                    <p set:html={p} />
+                  )
+                )}
+              </div>
+              <p class="mt-3 text-sm">
+                來源：
+                {sec.sources.map((s, j) => (
+                  <>
+                    {j > 0 && "、"}
+                    <a class={link} href={s.url}>
+                      {s.label}
+                    </a>
+                  </>
+                ))}
+              </p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+
+    {
+      visits.length > 0 && (
+        <>
+          <h2 class="mt-10 text-xl font-semibold">現在去走走</h2>
+          <p class="mt-1 text-sm opacity-80">
+            開放時間等現況是 {station.checkedAt}
+            查的，去之前請再看一次官方公告。
+          </p>
+          <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+            {visits.map(p => (
+              <li
+                id={`place-${p.id}`}
+                class="flex flex-col rounded-xl border border-border bg-muted/40 p-4"
+              >
+                <h3 class="font-semibold text-accent">{p.name}</h3>
+                <p class="mt-1 text-sm">{p.summary}</p>
+                {p.visit && <p class="mt-2 text-sm">參觀：{p.visit}</p>}
+                {p.mrt && <p class="mt-1 text-sm">捷運：{p.mrt}</p>}
+                <p class="mt-auto pt-2 text-sm">
+                  <a class={link} href={osm(p.lat, p.lng)}>
+                    OpenStreetMap
+                  </a>
+                  ・來源：
+                  {p.sources.map((s, j) => (
+                    <>
+                      {j > 0 && "、"}
+                      <a class={link} href={s.url}>
+                        {s.label}
+                      </a>
+                    </>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+
+    <div class="mt-10 space-y-3 text-sm">
+      <details class="rounded-xl border border-border p-3 sm:p-4">
+        <summary class="cursor-pointer font-semibold">
+          說法不一、還沒查到的（{station.disputes.length}）
+        </summary>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          {station.disputes.map(d => <li>{d}</li>)}
+        </ul>
+      </details>
+      <details class="rounded-xl border border-border p-3 sm:p-4">
+        <summary class="cursor-pointer font-semibold">
+          地圖上的點和座標依據
+        </summary>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          {
+            station.places.map(p => (
+              <li id={p.kind === "visit" ? undefined : `place-${p.id}`}>
+                <strong>{p.name}</strong>：{p.summary}（座標：{p.coordNote}）
+                <a class={link} href={osm(p.lat, p.lng)}>
+                  OpenStreetMap
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <details class="rounded-xl border border-border p-3 sm:p-4">
+        <summary class="cursor-pointer font-semibold">資料和地圖來源</summary>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          {
+            allSources.map(s => (
+              <li>
+                <a class={link} href={s.url}>
+                  {s.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            底圖：
+            <a class={link} href="https://www.openstreetmap.org/copyright">
+              © OpenStreetMap contributors
+            </a>
+          </li>
+          {
+            station.layers.length > 0 && (
+              <li>
+                老地圖：
+                <a
+                  class={link}
+                  href="https://gissrv4.sinica.edu.tw/gis/twhgis/"
+                >
+                  中央研究院人社中心 GIS 專題中心，臺灣百年歷史地圖
+                </a>
+                （CC BY-NC）：
+                {station.layers.map(l => `${l.year}〈${l.name}〉`).join("、")}
+              </li>
+            )
+          }
+        </ul>
+      </details>
+    </div>
+
+    <nav
+      aria-label="上一站和下一站"
+      class="mt-10 grid grid-cols-2 gap-3 text-sm"
+    >
+      {
+        prev ? (
+          <a
+            href={`/xindian-line/${prev.slug}/`}
+            class="rounded-xl border border-border p-3 hover:border-accent"
+          >
+            <span class="block opacity-70">← 上一站</span>
+            <span class="font-semibold text-accent">{prev.name}</span>
+          </a>
+        ) : (
+          <a
+            href="/xindian-line/"
+            class="rounded-xl border border-border p-3 hover:border-accent"
+          >
+            <span class="block opacity-70">← 回總覽</span>
+            <span class="font-semibold text-accent">沿著舊新店線</span>
+          </a>
+        )
+      }
+      {
+        next ? (
+          <a
+            href={`/xindian-line/${next.slug}/`}
+            class="rounded-xl border border-border p-3 text-right hover:border-accent"
+          >
+            <span class="block opacity-70">下一站 →</span>
+            <span class="font-semibold text-accent">{next.name}</span>
+          </a>
+        ) : (
+          <a
+            href="/xindian-line/"
+            class="rounded-xl border border-border p-3 text-right hover:border-accent"
+          >
+            <span class="block opacity-70">回總覽 →</span>
+            <span class="font-semibold text-accent">沿著舊新店線</span>
+          </a>
+        )
+      }
+    </nav>
+  </main>
+  <Footer />
+</Layout>

@@ -1,21 +1,25 @@
 ---
 import "leaflet/dist/leaflet.css";
-import type { Place } from "@/data/xindian/dapinglin";
+import type { HistoricLayer, Place } from "@/data/xindian/types";
 
 export interface Props {
   places: Place[];
   railLine: [number, number][];
-  layers: readonly { id: string; city: string; name: string; year: string }[];
-  center: [number, number];
-  zoom?: number;
+  railNote: string;
+  layers: HistoricLayer[];
 }
 
-const { places, railLine, layers, center, zoom = 15 } = Astro.props;
-const config = JSON.stringify({ places, railLine, layers, center, zoom });
+const { places, railLine, railNote, layers } = Astro.props;
+const config = JSON.stringify({ places, railLine, layers });
 ---
 
 <figure class="not-prose my-6">
-  <div class="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+  <div
+    class:list={[
+      "mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm",
+      { hidden: layers.length === 0 },
+    ]}
+  >
     <label class="flex items-center gap-2">
       <span>老地圖</span>
       <select
@@ -73,8 +77,9 @@ const config = JSON.stringify({ places, railLine, layers, center, zoom });
     </li>
   </ul>
   <figcaption class="mt-2 text-xs leading-relaxed opacity-80">
-    虛線是舊新店線的大概走向（<strong>示意</strong
-    >）：維基百科說萬隆到新店這段後來拓寬成今天的北新路，這裡用捷運站的位置連線畫出來。標「大約位置」「依街名推估」的點不是精確位置，點開可以看座標的依據。手機上請用兩指移動或縮放地圖。
+    虛線是舊新店線的大概走向（<strong>示意</strong>）：{
+      railNote
+    }標「大約位置」「依街名推估」的點不是精確位置，點開可以看座標的依據。手機上請用兩指移動或縮放地圖。
     <span id="xm-credit"></span>
   </figcaption>
 </figure>
@@ -95,8 +100,6 @@ const config = JSON.stringify({ places, railLine, layers, center, zoom });
     }[];
     railLine: [number, number][];
     layers: { id: string; city: string; name: string; year: string }[];
-    center: [number, number];
-    zoom: number;
   };
 
   const COLORS: Record<string, string> = {
@@ -120,8 +123,6 @@ const config = JSON.stringify({ places, railLine, layers, center, zoom });
     const touch = window.matchMedia("(pointer: coarse)").matches;
 
     const map = L.map(el, {
-      center: cfg.center,
-      zoom: cfg.zoom,
       scrollWheelZoom: false,
       // One-finger swipes keep scrolling the page on phones
       dragging: !touch,
