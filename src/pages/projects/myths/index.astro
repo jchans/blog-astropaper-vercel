@@ -11,6 +11,7 @@ import { greece } from "@/data/guides/myths/greece";
 import { china } from "@/data/guides/myths/china";
 import { taiwan } from "@/data/guides/myths/taiwan";
 import { celtic } from "@/data/guides/myths/celtic";
+import { arthur } from "@/data/guides/myths/arthur";
 import { pageHref, type Guide } from "@/data/guides/types";
 
 type Branch = { name: string; note: string; guide?: Guide };
@@ -32,7 +33,7 @@ const groups: Group[] = [
     title: "史詩和傳說",
     why: "有明確的作者、編者或成書過程，主角多半是英雄而不是神。",
     items: [
-      { name: "亞瑟王傳說", note: "中世紀的傳說和文學（製作中）" },
+      { name: "亞瑟王傳說", note: arthur.tagline, guide: arthur },
       { name: "卡勒瓦拉", note: "19 世紀編成的芬蘭史詩（製作中）" },
     ],
   },

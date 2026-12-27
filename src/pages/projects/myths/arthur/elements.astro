@@ -1,0 +1,224 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/myths/arthur/images";
+import { arthur } from "@/data/guides/myths/arthur";
+import { S } from "@/data/guides/myths/arthur/sources";
+
+const sec = {
+  table: [S.roundTable, S.wace, S.malory1],
+  camelot: [S.camelot, S.comfort, S.malory1],
+  grail: [S.bnfGraal, S.uscBoron, S.comfort],
+  sword: [
+    S.giles,
+    S.mabin,
+    S.uscBoron,
+    S.malory1,
+    S.swords,
+    S.wExcalibur,
+    S.lady,
+    S.bedivere,
+  ],
+  avalon: [S.avalon, S.giles, S.wace, S.malory2],
+};
+const swords: [string, string][] = [
+  ["傑佛瑞", "只有一把 Caliburn，在阿瓦隆島打造。沒有石中劍。"],
+  ["Robert de Boron 的《梅林》", "石中劍出現，拔出它的人就是國王。"],
+  ["Vulgate 的《梅林》", "各家說法不一致，這裡不下結論。"],
+  [
+    "Post-Vulgate",
+    "兩把不同：石中劍在跟 Pellinore 對打時斷了，之後湖中女神給的才是 Excalibur（維基百科、南加州大學的頁面）。",
+  ],
+  [
+    "Malory",
+    "兩把不同。石中劍只在第一場戰役被叫過一次 Excalibur；後來跟 Pellinore 對打時斷了，再從湖中女神那裡拿到 Excalibur。",
+  ],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={arthur} page="elements" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    每一項都寫：最早出現在哪部作品，後來怎麼變。「最早」是現存、這裡查得到的最早。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="table"
+      title="圓桌"
+      summary="Wace，1155 年"
+      open
+      sources={sec.table}
+    >
+      <Photo photo={photos.table} base="/projects/myths/arthur/img/" />
+      <p class="mt-3">
+        Camelot Project 說圓桌最早出現在 Wace
+        的《Brut》。圓的桌子讓大家坐的位置都一樣高，誰也不在誰前面。
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「This Round Table was ordained of Arthur that when his fair fellowship
+        sat to meat their chairs should be high alike」<br /><span
+          class="text-sm"
+          >亞瑟設立圓桌，是為了讓同伴們吃飯時座位一樣高。（Mason 譯）</span
+        >
+      </p>
+      <ul class="mt-2 list-disc pl-5 text-sm">
+        <li>Layamon 擴寫成貴族爭座位打起來，工匠才做了這張桌子。</li>
+        <li>
+          Robert de Boron 和 Vulgate 改成亞瑟的父親 Uther
+          設立，並跟最後的晚餐、聖杯的桌子連在一起。
+        </li>
+        <li>Malory 寫成桂妮薇兒的父親送的嫁妝，可以坐一百五十位騎士。</li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="camelot"
+      title="卡美洛"
+      summary="Chrétien《Lancelot》第 34 行"
+      sources={sec.camelot}
+    >
+      <p>
+        Camelot Project 說卡美洛最早出現在 Chrétien《Lancelot》的第 34
+        行，但不是每份抄本都有這個名字。中世紀很多作品裡，亞瑟的宮廷在 Carleon
+        或其他城市。
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「had held a very magnificent court at Camelot as was fitting on such a
+        day」<br /><span class="text-sm"
+          >在卡美洛舉行了配得上那個日子的盛大朝會。（Comfort 譯）</span
+        >
+      </p>
+      <p class="mt-2 text-sm">
+        後來 Vulgate 把它寫成亞瑟王國的首都，Malory
+        說卡美洛就是溫徹斯特。在哪裡見「地點」頁。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="grail"
+      title="聖杯"
+      summary="Chrétien《Perceval》"
+      sources={sec.grail}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          法國國家圖書館說，聖杯（graal）第一次出現在 Chrétien de Troyes
+          的作品裡，約 1170–1180 年。graal
+          原本是普通名詞，大概是一種碗盤，還不是基督教的聖物。
+        </li>
+        <li>
+          約 13 世紀初，Robert de Boron
+          把它寫成最後晚餐用的杯子，也接過基督在十字架上流的血。南加州大學的頁面說，他第一次給聖杯一段明確的基督教歷史。
+        </li>
+        <li>
+          到了 Vulgate
+          系列，完成聖杯冒險的是蘭斯洛的兒子加拉哈德，不是珀西瓦爾。
+        </li>
+      </ul>
+      <p class="mt-2 text-sm">
+        Chrétien 的《Perceval》沒有公有領域的英譯可以引（Comfort
+        的譯本沒有收），所以這段沒有引原文。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="sword"
+      title="石中劍和湖中女神的劍"
+      summary="是不是同一把，各版本不同"
+      sources={sec.sword}
+    >
+      <ul class="list-disc pl-5">
+        <li>威爾斯的《Culhwch 和 Olwen》裡，亞瑟的劍叫 Caledfwlch。</li>
+        <li>傑佛瑞寫成 Caliburn，說是在阿瓦隆島打造的。</li>
+        <li>
+          石中劍最早出現在 Robert de Boron 的《梅林》（南加州大學的頁面）。
+        </li>
+        <li>
+          把劍交給亞瑟的湖中女神，南加州大學的頁面說最早的 Vulgate
+          系列裡還沒有這段。
+        </li>
+      </ul>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「Then girding on his Caliburn, which was an excellent sword made in the
+        isle of Avallon」<br /><span class="text-sm"
+          >他佩上 Caliburn，這把好劍是在阿瓦隆島打造的。（傑佛瑞，Thompson
+          譯、Giles 修訂）</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「Whoso pulleth out this sword of this stone and anvil, is rightwise
+        king born of all England.」<br /><span class="text-sm"
+          >能從這塊石頭和鐵砧裡拔出這把劍的人，就是天生的全英格蘭之王。（Malory）</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「in the midst of the lake Arthur was ware of an arm clothed in white
+        samite, that held a fair sword in that hand.」<br /><span
+          class="text-sm"
+          >亞瑟看見湖中央伸出一隻穿著白色錦緞袖子的手臂，手裡握著一把好劍。（Malory）</span
+        >
+      </p>
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead
+            ><tr
+              ><th class={th}>作品</th><th class={th}>石中劍和湖中女神的劍</th
+              ></tr
+            ></thead
+          >
+          <tbody>
+            {
+              swords.map(([a, b]) => (
+                <tr>
+                  <>
+                    <th class={td + " font-semibold whitespace-nowrap"}>{a}</th>
+                    <td class={td}>{b}</td>
+                  </>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-sm">
+        最後把劍丟回湖裡的人：Vulgate 的《亞瑟之死》是 Girflet，Camelot Project
+        說最早寫成貝德維爾的是 14 世紀中的英語詩《Stanzaic Morte
+        Arthur》，Malory 也是貝德維爾。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="avalon"
+      title="亞瑟去阿瓦隆"
+      summary="傑佛瑞"
+      sources={sec.avalon}
+    >
+      <p>
+        Camelot Project
+        說，傑佛瑞的《不列顛諸王史》是現存最早提到阿瓦隆的作品。亞瑟在最後一戰受了致命傷，被送到阿瓦隆島療傷，把王位交給親戚
+        Constantine。他在《梅林傳》裡把這座島叫「蘋果島」。
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「being carried thence to the isle of Avallon to be cured of his
+        wounds」<br /><span class="text-sm"
+          >被送到阿瓦隆島去醫治傷口。（傑佛瑞）</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「He is yet in Avalon, awaited of the Britons」<br /><span
+          class="text-sm"
+          >他還在阿瓦隆，不列顛人等著他回來。（Wace，Mason 譯）</span
+        >
+      </p>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「Hic jacet Arthurus, Rex quondam, Rexque futurus.」<br /><span
+          class="text-sm"
+          >這裡長眠著亞瑟，昔日之王，未來之王。（Malory 寫的墓碑銘文）</span
+        >
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>

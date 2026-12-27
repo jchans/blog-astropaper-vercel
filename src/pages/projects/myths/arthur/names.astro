@@ -1,0 +1,88 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { arthur } from "@/data/guides/myths/arthur";
+import { zw } from "@/data/guides/myths/arthur/sources";
+
+/** [原文, 這裡的寫法, 中文維基條目（沒有就是空字串）] */
+const rows: [string, string, string][] = [
+  ["King Arthur", "亞瑟王", "亞瑟王"],
+  ["Guinevere", "桂妮薇兒", "桂妮薇兒"],
+  ["Lancelot", "蘭斯洛", "蘭斯洛特"],
+  ["Merlin", "梅林", "梅林 (亞瑟王傳說)"],
+  ["Morgan le Fay", "摩根", "摩根勒菲"],
+  ["Mordred / Medraut", "莫德雷德", "莫德雷德"],
+  ["Gawain", "高文", "高文 (亞瑟王傳說)"],
+  ["Tristan", "崔斯坦", "崔斯坦"],
+  ["Galahad", "加拉哈德", "加拉哈德"],
+  ["Perceval", "珀西瓦爾", "珀西瓦里"],
+  ["Bedivere", "貝德維爾", "貝德維爾"],
+  ["Uther Pendragon", "Uther（尤瑟王）", "尤瑟王"],
+  ["Camelot", "卡美洛", "卡美洛"],
+  ["Holy Grail", "聖杯", "聖杯"],
+  ["Excalibur", "Excalibur", "王者之劍"],
+  ["Lady of the Lake", "湖中女神", "湖中妖女"],
+  ["Avalon", "阿瓦隆", "阿瓦隆"],
+  ["Battle of Camlann", "Camlann 之戰", "劍欄之戰"],
+  ["Historia Brittonum", "《不列顛人的歷史》", "不列顛人的歷史"],
+  ["Annales Cambriae", "《威爾斯編年史》（暫譯）", ""],
+  ["Y Gododdin", "《戈多丁》", "戈多丁 (詩歌)"],
+  ["Geoffrey of Monmouth", "蒙茅斯的傑佛瑞", "蒙茅斯的傑弗里"],
+  ["Historia Regum Britanniae", "《不列顛諸王史》", "不列顛諸王史"],
+  ["Vita Merlini", "《梅林傳》（暫譯）", "維塔·梅林"],
+  ["Chrétien de Troyes", "Chrétien de Troyes", "克雷蒂安·德·特魯瓦"],
+  ["Le Morte d'Arthur", "《亞瑟之死》", "亞瑟之死"],
+  ["Idylls of the King", "《國王敘事詩》", "國王敘事詩"],
+  [
+    "Sir Gawain and the Green Knight",
+    "《高文爵士與綠騎士》",
+    "高文爵士與綠騎士",
+  ],
+  ["Tintagel Castle", "廷塔哲", "廷塔哲城堡"],
+];
+const src = rows.filter(r => r[2]).map(r => zw(r[2].replace(/ /g, "_"), r[2]));
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={arthur} page="names" sources={src}>
+  <p class="mt-6 leading-relaxed">
+    亞瑟王傳說的人名在中文裡有很多寫法。這個網站大多照中文維基百科的條目，以下是不一樣的地方和原因：
+  </p>
+  <ul class="mt-2 list-disc pl-5 leading-relaxed">
+    <li>Lancelot 寫「蘭斯洛」，比條目的「蘭斯洛特」短，也是常見的寫法。</li>
+    <li>
+      Perceval
+      寫「珀西瓦爾」。條目叫「珀西瓦里」；搜尋「帕西瓦爾」會被導到另一個人（白思華），不是這位騎士。
+    </li>
+    <li>Lady of the Lake 寫「湖中女神」，條目叫「湖中妖女」。</li>
+    <li>
+      Excalibur
+      直接寫原文：條目「王者之劍」，但有些作品裡石中劍也叫這個名字，寫原文比較不會混淆。
+    </li>
+    <li>傑佛瑞的名字照條目是「傑弗里」，這裡寫「傑佛瑞」。</li>
+  </ul>
+  <div class="mt-4 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead
+        ><tr
+          ><th class={th}>原文</th><th class={th}>這裡的寫法</th><th class={th}
+            >中文維基條目</th
+          ></tr
+        ></thead
+      >
+      <tbody>
+        {
+          rows.map(([a, b, c]) => (
+            <tr>
+              <>
+                <th class={td + " font-semibold"}>{a}</th>
+                <td class={td}>{b}</td>
+                <td class={td}>{c || "沒有"}</td>
+              </>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</GuideLayout>

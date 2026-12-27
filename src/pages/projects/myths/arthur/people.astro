@@ -1,0 +1,221 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/myths/arthur/images";
+import { arthur } from "@/data/guides/myths/arthur";
+import { S } from "@/data/guides/myths/arthur/sources";
+
+const all = [
+  S.tArthur,
+  S.faq,
+  S.giles,
+  S.tGuinevere,
+  S.tLancelot,
+  S.comfort,
+  S.tMerlin,
+  S.tMorgan,
+  S.ac,
+  S.tMordred,
+  S.tGawain,
+  S.sggk,
+  S.tTristan,
+  S.tGalahad,
+  S.bnfGraal,
+  S.tPerceval,
+];
+---
+
+<GuideLayout guide={arthur} page="people" sources={all}>
+  <p class="mt-6 leading-relaxed">
+    每個人物都先寫最早在哪裡出現，再寫不同作品的差別。研究的說法來自羅徹斯特大學
+    Camelot Project 的人物頁，各段下方附連結。
+  </p>
+  <div class="mt-4">
+    <GuideSection
+      id="arthur"
+      title="亞瑟"
+      summary="9 世紀的軍事領袖"
+      sources={[S.tArthur, S.faq, S.giles]}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          最早在《不列顛人的歷史》裡是軍事領袖，不是國王（見「最早的記載」）。
+        </li>
+        <li>
+          在《Culhwch 和 Olwen》這類威爾斯故事裡，Camelot Project
+          說他是「近乎神話的人物」。
+        </li>
+        <li>傑佛瑞把他寫成 Uther 和 Igerna 的兒子、不列顛的國王。</li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="guinevere"
+      title="桂妮薇兒"
+      summary="威爾斯叫 Gwenhwyfar"
+      sources={[S.tGuinevere, S.giles]}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          最早的故事之一是她被 Melwas 擄走，出自約 1130 年 Caradoc of Llancarfan
+          的《聖 Gildas 傳》。
+        </li>
+        <li>
+          傑佛瑞寫成
+          Guanhumara，說亞瑟出征時，她背棄婚姻嫁給了篡位的莫德雷德；Chrétien
+          寫她跟蘭斯洛相戀。
+        </li>
+        <li>
+          Camelot Project 說，19 世紀的 William Morris
+          第一個讓王后用自己的聲音說話。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="lancelot"
+      title="蘭斯洛"
+      summary="Chrétien《Erec》，約 1165 年"
+      sources={[S.tLancelot, S.comfort]}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          最早在 Chrétien
+          的《Erec》裡只是騎士名單上排第三的人；到《Lancelot》（1179–1180
+          年）才成為主角和桂妮薇兒的情人。
+        </li>
+        <li>Vulgate 說他由湖中女神養大，所以叫「湖上的」蘭斯洛（du Lac）。</li>
+      </ul>
+      <p class="mt-2 border-l-4 border-accent pl-3">
+        「and third Lancelot of the Lake」<br /><span class="text-sm"
+          >第三位是湖上的蘭斯洛。（《Erec》，Comfort 譯）</span
+        >
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="merlin"
+      title="梅林"
+      summary="傑佛瑞創造的人物"
+      sources={[S.tMerlin]}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          Camelot Project 說梅林「基本上是傑佛瑞的創造」：他把威爾斯的先知
+          Myrddin 和《不列顛人的歷史》裡的 Ambrosius 合成一個人。
+        </li>
+        <li>
+          傑佛瑞的梅林幫的是亞瑟的父親
+          Uther，跟亞瑟沒有關係；後來的作品才讓他成為亞瑟的顧問。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="morgan"
+      title="摩根"
+      summary="《梅林傳》，約 1150 年"
+      sources={[S.tMorgan]}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          最早在傑佛瑞的《梅林傳》裡是阿瓦隆島上懂草藥、會醫病的女子，亞瑟受傷後被送到她那裡。
+        </li>
+        <li>
+          Camelot Project 說，Chrétien
+          可能是第一個寫她是亞瑟姊妹的人；法文散文作品把她寫成反派；Malory
+          寫她是亞瑟的死對頭，最後卻是她送亞瑟去阿瓦隆。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="mordred"
+      title="莫德雷德"
+      summary="《威爾斯編年史》"
+      sources={[S.ac, S.tMordred, S.giles]}
+    >
+      <ul class="list-disc pl-5">
+        <li>《威爾斯編年史》只寫他和亞瑟在 Camlann 一起陣亡，沒寫關係。</li>
+        <li>
+          Camelot Project
+          說，傑佛瑞第一個把他寫成背叛亞瑟、害王國滅亡的人；傑佛瑞說他是亞瑟的外甥。
+        </li>
+        <li>Vulgate 開始出現他是亂倫所生的說法，而且有兩種互相矛盾的版本。</li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="gawain"
+      title="高文"
+      summary="威爾斯的 Gwalchmai？"
+      sources={[S.tGawain, S.sggk]}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          Camelot Project 說他可能跟威爾斯故事裡的 Gwalchmai
+          有關；傑佛瑞第一次寫他是 Loth 和亞瑟姊妹 Anna 的兒子。
+        </li>
+        <li>
+          14 世紀晚期的英語詩《高文爵士與綠騎士》以他為主角；Malory
+          筆下的高文則黑暗、矛盾得多。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="tristan"
+      title="崔斯坦"
+      summary="威爾斯的 Drystan"
+      sources={[S.tTristan]}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          Camelot Project
+          說，最早直接提到這兩個人物的是凱爾特的材料，例如威爾斯三題詩裡的
+          Drystan。
+        </li>
+        <li>
+          崔斯坦和伊索德的故事有兩大類版本：較早、較粗獷的一類（Béroul、Eilhart），和宮廷風格的一類（Thomas、Gottfried）。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="galahad"
+      title="加拉哈德"
+      summary="13 世紀 Vulgate"
+      sources={[S.tGalahad, S.bnfGraal]}
+    >
+      <p>
+        Camelot Project 說加拉哈德最早出現在 13 世紀的 Vulgate
+        系列。他是蘭斯洛的兒子，取代珀西瓦爾，成為完成聖杯冒險的人。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="perceval"
+      title="珀西瓦爾"
+      summary="Chrétien《Perceval》"
+      sources={[S.tPerceval]}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          最早出現在 Chrétien
+          的《Perceval》（又名《聖杯的故事》），聖杯就是在這部作品裡第一次出現。
+        </li>
+        <li>
+          威爾斯的《Peredur》講同一個人，但完全沒有尋找聖杯。Vulgate
+          以後，他只能當加拉哈德的同伴。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <div class="mt-4">
+      <div class="mx-auto max-w-xs">
+        <Photo photo={photos.lady} base="/projects/myths/arthur/img/" />
+      </div>
+    </div>
+  </div>
+</GuideLayout>

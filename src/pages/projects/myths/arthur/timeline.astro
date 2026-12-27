@@ -1,0 +1,144 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { photos } from "@/data/guides/myths/arthur/images";
+import { arthur } from "@/data/guides/myths/arthur";
+import { S } from "@/data/guides/myths/arthur/sources";
+
+const rows: [string, string, string][] = [
+  ["《不列顛人的歷史》", "約 829–830 年", "十二場戰役，亞瑟是軍事領袖"],
+  ["《威爾斯編年史》", "10 世紀中葉編成", "Badon 和 Camlann 兩條"],
+  [
+    "《Culhwch 和 Olwen》",
+    "約 1100 年（有爭議）",
+    "威爾斯的故事，亞瑟帶著一群奇人",
+  ],
+  [
+    "蒙茅斯的傑佛瑞《不列顛諸王史》",
+    "約 1136–1138 年",
+    "把亞瑟寫成不列顛的國王；梅林、Caliburn 劍、阿瓦隆、莫德雷德的背叛",
+  ],
+  ["傑佛瑞《梅林傳》", "約 1150 年", "第一次出現摩根"],
+  ["Wace《Brut》", "1155 年", "第一次出現圓桌"],
+  [
+    "Chrétien de Troyes 的騎士詩",
+    "約 1165–1190 年",
+    "蘭斯洛（《Erec》）、卡美洛和蘭斯洛的戀情（《Lancelot》）、聖杯（《Perceval》）",
+  ],
+  [
+    "Robert de Boron",
+    "12 世紀末到 13 世紀初",
+    "聖杯變成接過基督血的杯子；石中劍",
+  ],
+  ["Layamon《Brut》", "13 世紀初", "英語的編年史詩，擴寫了圓桌的由來"],
+  [
+    "Vulgate 系列（又稱 Lancelot-Grail）",
+    "約 1215–1235 年",
+    "法文散文；加拉哈德找到聖杯",
+  ],
+  ["Post-Vulgate 系列", "約 1230–1240 年", "湖中女神把劍交給亞瑟"],
+  ["《高文爵士與綠騎士》", "14 世紀晚期", "英語詩"],
+  [
+    "Malory《亞瑟之死》",
+    "1469–1470 年寫完，1485 年 Caxton 出版",
+    "把法文和英文的故事集大成",
+  ],
+];
+const sec = {
+  later: [S.camIdy, S.tennyson, S.maloryProject, S.malory1],
+};
+const src = [
+  S.wHB,
+  S.wAC,
+  S.camCulhwch,
+  S.camGeo,
+  S.avalon,
+  S.tMorgan,
+  S.roundTable,
+  S.wace,
+  S.tLancelot,
+  S.camelot,
+  S.bnfGraal,
+  S.uscBoron,
+  S.camLay,
+  S.tPerceval,
+  S.sggk,
+  S.malory1,
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={arthur} page="timeline" sources={[...src, ...sec.later]}>
+  <p class="mt-6 leading-relaxed">
+    亞瑟王的故事是幾百年間一層層加上去的。下表列出主要的作品，「加進了什麼」只寫這個網站在「元素從哪來」和「人物」兩頁提到的事。
+  </p>
+  <div class="mt-4 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr
+          ><th class={th}>作品</th><th class={th}>年代</th><th class={th}
+            >加進了什麼</th
+          ></tr
+        >
+      </thead>
+      <tbody>
+        {
+          rows.map(([a, b, c]) => (
+            <tr>
+              <th class={td + " font-semibold"}>{a}</th>
+              <td class={td}>{b}</td>
+              <td class={td}>{c}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <ul class="mt-3 list-disc pl-5 text-sm leading-relaxed">
+    <li>
+      傑佛瑞的年代：Camelot Project 的阿瓦隆頁寫約 1136 年，介紹傑佛瑞的頁面寫
+      1138 年以前完成。
+    </li>
+    <li>
+      Chrétien 的《Lancelot》和《Perceval》都沒有寫完；《Lancelot》由 Godefroi
+      de Leigni 續完（Comfort 譯本的結尾）。
+    </li>
+    <li>
+      聖杯第一次出現的年代：法國國家圖書館寫約 1170–1180 年，Camelot Project
+      把《Perceval》定在約 1181–1190 年。
+    </li>
+  </ul>
+
+  <div class="mt-6">
+    <GuideSection
+      id="later"
+      title="近代以後"
+      summary="Malory 之後的重寫"
+      open
+      sources={sec.later}
+    >
+      <div class="mx-auto max-w-xs">
+        <Photo photo={photos.bedivere} base="/projects/myths/arthur/img/" />
+      </div>
+      <ul class="mt-3 list-disc pl-5">
+        <li>
+          <strong>Malory 的抄本：</strong>Caxton 1485
+          年的印本流傳了幾百年。Malory 的手抄本 1934
+          年才在溫徹斯特被重新發現，1976 年由大英圖書館買下（Malory Project）。
+        </li>
+        <li>
+          <strong>丁尼生《國王敘事詩》：</strong>1859 到 1885
+          年分批出版的一組長詩，從亞瑟登基寫到亞瑟離去。
+        </li>
+        <li>
+          <strong>插畫和改寫：</strong>Aubrey Beardsley 1893 年為 Malory
+          的新版畫插圖，Howard Pyle 1903
+          年出版附插圖的改寫本（見「人物」頁的湖中女神）。
+        </li>
+        <li>20 世紀以後的小說、電影、遊戲非常多，這裡不一一列出。</li>
+      </ul>
+    </GuideSection>
+  </div>
+</GuideLayout>
