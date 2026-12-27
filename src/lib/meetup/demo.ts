@@ -18,6 +18,12 @@ export interface Pick {
   start: string;
   end: string;
   title: string;
+  /** 選定時產生，之後改期沿用。 */
+  uid: string;
+  /** 改期一次加一。 */
+  sequence: number;
+  /** 建議是一段範圍時，最晚可以幾點開始。 */
+  suggestedTo?: string;
 }
 
 export interface Meetup {

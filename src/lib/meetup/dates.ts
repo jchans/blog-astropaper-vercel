@@ -90,3 +90,20 @@ export function shortDate(s: DateStr): string {
   const [, m, d] = civilFromDays(toDays(s));
   return m + "/" + d + "（" + WEEKDAY_NAMES[weekday(s)] + "）";
 }
+
+/** 找時間最多看幾天，避免範圍打錯（例如年份打到一半）時算到卡住。 */
+export const MAX_RANGE_DAYS = 90;
+
+/** 日期範圍有問題時回傳說明，沒問題回傳 null。 */
+export function rangeProblem(
+  from: string,
+  to: string,
+  max = MAX_RANGE_DAYS
+): string | null {
+  if (!isDate(from) || !isDate(to)) return "日期格式不對。";
+  const n = toDays(to) - toDays(from) + 1;
+  if (n < 1) return "「從」的日期比「到」晚，請對調。";
+  if (n > max)
+    return "日期範圍最多 " + max + " 天，現在是 " + n + " 天，請縮短。";
+  return null;
+}

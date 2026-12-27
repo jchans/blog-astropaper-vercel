@@ -1,5 +1,11 @@
 // 找聚會時間的計算規則。跟畫面分開，以後可以直接搬到正式版。
-import { addDays, datesBetween, weekday, type DateStr } from "./dates.ts";
+import {
+  addDays,
+  datesBetween,
+  rangeProblem,
+  weekday,
+  type DateStr,
+} from "./dates.ts";
 
 /** 一格幾分鐘。要改精度只改這裡。 */
 export const SLOT_MINUTES = 30;
@@ -176,7 +182,9 @@ export function allOptions(
   criteria: Criteria
 ): Option[] {
   const out: Option[] = [];
-  if (criteria.length < 1) return out;
+  // 範圍有問題（太長、顛倒）就不算，由畫面用 rangeProblem 顯示說明
+  if (criteria.length < 1 || rangeProblem(criteria.from, criteria.to))
+    return out;
   for (const date of datesBetween(criteria.from, criteria.to)) {
     let prev: Option | null = null;
     for (let start = 0; start < SLOTS_PER_DAY; start++) {

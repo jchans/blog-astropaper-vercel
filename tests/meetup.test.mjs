@@ -7,6 +7,7 @@ import {
   daysFromCivil,
   fromDays,
   isDate,
+  rangeProblem,
   weekday,
 } from "../src/lib/meetup/dates.ts";
 import {
@@ -27,6 +28,10 @@ import {
   eventTimes,
   foldLine,
   googleCalendarUrl,
+  makeUid,
+  moveStart,
+  withDate,
+  withEnd,
 } from "../src/lib/meetup/ics.ts";
 
 const s = t => (t === "24:00" ? SLOTS_PER_DAY : slotOf(t));
@@ -266,4 +271,42 @@ test("Google 日曆連結", () => {
   assert.ok(u.startsWith("https://calendar.google.com/calendar/render?action=TEMPLATE&"));
   assert.ok(u.includes("dates=20270102T110000Z/20270102T150000Z"));
   assert.ok(u.includes("text=%E8%81%9A%E6%9C%83%20A%26B"));
+});
+
+test("日期範圍：太長、顛倒、格式不對都擋下來", () => {
+  assert.equal(rangeProblem("2027-01-01", "2027-03-31"), null); // 剛好 90 天
+  assert.match(rangeProblem("2027-01-01", "2027-04-01"), /最多 90 天，現在是 91 天/);
+  assert.match(rangeProblem("2027-01-10", "2027-01-01"), /比「到」晚/);
+  assert.match(rangeProblem("2027-01-01", "2027-13-01"), /格式不對/);
+  // 年份打到一半變成 0002 年：不能算幾十萬天
+  assert.match(rangeProblem("0002-01-01", "2027-01-01"), /最多 90 天/);
+  const p = person("a", [[5, "00:00", "24:00", "yes"]]);
+  const t0 = Date.now();
+  const r = findTimes([p], { from: "0002-01-01", to: "2027-01-01", length: 2, minPeople: 1, required: [] });
+  assert.deepEqual(r, { matches: [], closest: [] });
+  assert.ok(Date.now() - t0 < 100);
+});
+
+test("改開始時間保持長度，改結束才改長度，改期 SEQUENCE 加一", () => {
+  const ev = { uid: "u1", title: "聚會", date: SAT, start: "15:00", end: "19:00" };
+  const a = moveStart(ev, "16:30");
+  assert.deepEqual([a.start, a.end, a.sequence, a.uid], ["16:30", "20:30", 1, "u1"]);
+  const b = moveStart({ ...ev, start: "22:00", end: "01:00" }, "23:30"); // 跨午夜的 3 小時
+  assert.deepEqual([b.start, b.end], ["23:30", "02:30"]);
+  const c = withEnd(a, "22:00");
+  assert.deepEqual([c.start, c.end, c.sequence], ["16:30", "22:00", 2]);
+  const d = withDate(c, SUN);
+  assert.deepEqual([d.date, d.start, d.sequence], [SUN, "16:30", 3]);
+  assert.equal(moveStart(d, "16:30"), d); // 沒變就不加
+  const ics = buildIcs(d, new Date(Date.UTC(2027, 0, 1)));
+  assert.ok(ics.includes("\r\nUID:u1\r\n"));
+  assert.ok(ics.includes("\r\nSEQUENCE:3\r\n"));
+  assert.ok(buildIcs(ev, new Date()).includes("\r\nSEQUENCE:0\r\n"));
+});
+
+test("UID 固定格式、不含聚會時間", () => {
+  const u = makeUid(Date.UTC(2026, 11, 28), 0.5);
+  assert.match(u, /^meetup-[0-9a-z]+-[0-9a-z]{6}@blog-astropaper-vercel\.vercel\.app$/);
+  assert.equal(u, makeUid(Date.UTC(2026, 11, 28), 0.5));
+  assert.notEqual(u, makeUid(Date.UTC(2026, 11, 28), 0.25));
 });

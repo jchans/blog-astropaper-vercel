@@ -3,8 +3,8 @@ import {
   WEEKDAY_NAMES,
   addDays,
   datesBetween,
+  rangeProblem,
   shortDate,
-  toDays,
   type DateStr,
 } from "./dates.ts";
 import {
@@ -24,6 +24,10 @@ import {
   buildIcs,
   eventTimes,
   googleCalendarUrl,
+  makeUid,
+  moveStart,
+  withDate,
+  withEnd,
   type MeetupEvent,
 } from "./ics.ts";
 import {
@@ -48,15 +52,18 @@ interface Ui {
   anchor: { day: string; tab: Tab; slot: number } | null;
   early: boolean;
   hint: string;
+  /** 「從…到…」選的格子，重畫後保留。 */
+  rangeFrom: number;
+  rangeTo: number;
 }
 
 interface Saved {
-  v: 3;
+  v: 4;
   data: Record<Scenario, Meetup>;
   ui: Pick<Ui, "scenario" | "as">;
 }
 
-const KEY = "meetup-demo-v3";
+const KEY = "meetup-demo-v4";
 const DAY_START = slotOf("08:00");
 
 const STATUS: Record<Status, { sym: string; word: string; cls: string }> = {
@@ -106,13 +113,13 @@ function load(): Saved {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const s = JSON.parse(raw) as Saved;
-      if (s.v === 3) return s;
+      if (s.v === 4) return s;
     }
   } catch {
     // 讀不到就用新的範例資料
   }
   return {
-    v: 3,
+    v: 4,
     data: freshData(),
     ui: { scenario: "group", as: "organizer" },
   };
@@ -129,7 +136,15 @@ const ui: Ui = {
   anchor: null,
   early: false,
   hint: "",
+  rangeFrom: slotOf("19:00"),
+  rangeTo: slotOf("23:00"),
 };
+
+/** 復原上一步：只記一步。 */
+let undo: { scenario: Scenario; snapshot: string } | null = null;
+function remember() {
+  undo = { scenario: ui.scenario, snapshot: JSON.stringify(m()) };
+}
 
 // 網址參數：截圖和分享畫面用，例如 ?s=oneoff&as=guest&pick=1
 const params = new URLSearchParams(location.search);
@@ -143,7 +158,7 @@ function save() {
   try {
     localStorage.setItem(
       KEY,
-      JSON.stringify({ v: 3, data, ui: { scenario: ui.scenario, as: ui.as } })
+      JSON.stringify({ v: 4, data, ui: { scenario: ui.scenario, as: ui.as } })
     );
   } catch {
     // 瀏覽器不讓存就算了，重新整理會回到範例資料
@@ -463,10 +478,6 @@ function fillSection(): string {
     "</div>";
 
   h += quickTools();
-  h +=
-    '<p class="mt-3 min-h-6 text-sm font-semibold" aria-live="polite">' +
-    esc(ui.hint) +
-    "</p>";
   h += slotList();
   h += copyTools();
   h += brushBar();
@@ -515,7 +526,9 @@ function quickTools(): string {
     );
   }
   const q: [string, string, string][] = [
-    ["整天", "00:00", "24:00"],
+    ui.early
+      ? ["整天 00–24", "00:00", "24:00"]
+      : ["整天 08–24", "08:00", "24:00"],
     ["上午 08–12", "08:00", "12:00"],
     ["下午 12–18", "12:00", "18:00"],
     ["晚上 18–24", "18:00", "24:00"],
@@ -551,10 +564,10 @@ function quickTools(): string {
           "</button>"
       )
       .join("") +
-    '</div><div class="mt-2 flex flex-wrap items-center gap-2 text-sm"><label>從 <select id="rf" class="rounded border border-border bg-background px-2 py-2">' +
-    opt(slotOf("19:00"), false) +
-    '</select></label><label>到 <select id="rt" class="rounded border border-border bg-background px-2 py-2">' +
-    opt(slotOf("23:00"), true) +
+    '</div><div class="mt-2 flex flex-wrap items-center gap-2 text-sm"><label>從 <select id="rf" data-range="from" class="rounded border border-border bg-background px-2 py-2">' +
+    opt(ui.rangeFrom, false) +
+    '</select></label><label>到 <select id="rt" data-range="to" class="rounded border border-border bg-background px-2 py-2">' +
+    opt(ui.rangeTo, true) +
     '</select></label><button type="button" data-act="range" class="' +
     btn +
     '">填這一段</button></div>'
@@ -681,7 +694,12 @@ function copyTools(): string {
 
 function brushBar(): string {
   return (
-    '<div class="sticky bottom-0 z-10 -mx-4 mt-4 border-t border-border bg-background/95 px-4 py-2 backdrop-blur"><p class="text-xs">點格子時要填：</p><div class="mt-1 grid grid-cols-4 gap-1" role="group" aria-label="要填的值">' +
+    '<div class="sticky bottom-0 z-10 -mx-4 mt-4 border-t border-border bg-background/95 px-4 py-2 backdrop-blur"><div class="flex items-center gap-2"><p class="min-h-5 flex-1 text-sm font-semibold" aria-live="polite">' +
+    (esc(ui.hint) ||
+      '<span class="text-xs font-normal">點格子時要填：</span>') +
+    '</p><button type="button" data-act="undo" class="rounded border border-border px-2 py-1 text-xs hover:border-accent disabled:opacity-40"' +
+    (undo && undo.scenario === ui.scenario ? "" : " disabled") +
+    '>復原上一步</button></div><div class="mt-1 grid grid-cols-4 gap-1" role="group" aria-label="要填的值">' +
     allowedBrushes()
       .map(
         b =>
@@ -742,7 +760,9 @@ function findSection(): string {
       members
         .map(
           p =>
-            '<label class="flex min-h-11 items-center gap-1 rounded border border-border px-2"><input type="checkbox" data-crit="required" value="' +
+            '<label class="flex min-h-11 items-center gap-1 rounded border border-border px-2"><input type="checkbox" data-crit="required" data-v="' +
+            p.id +
+            '" value="' +
             p.id +
             '"' +
             (mt.required.includes(p.id) ? " checked" : "") +
@@ -769,6 +789,24 @@ function findSection(): string {
       "。</p>";
   }
 
+  h += '<div id="results">' + resultsHtml() + "</div>";
+  if (org) h += memberTools();
+  return h;
+}
+
+function resultsHtml(): string {
+  const mt = m();
+  const members = active();
+  const problem = rangeProblem(mt.from, mt.to);
+  if (problem) {
+    lastResults = [];
+    return (
+      '<p class="mt-4 rounded border-2 border-accent p-3 font-semibold">' +
+      esc(problem) +
+      "</p>"
+    );
+  }
+  let h = "";
   const crit = {
     from: mt.from,
     to: mt.to,
@@ -777,10 +815,7 @@ function findSection(): string {
     required: mt.required,
     candidates: mt.scenario === "oneoff" ? (mt.candidates ?? {}) : undefined,
   };
-  const r =
-    toDays(mt.from) <= toDays(mt.to)
-      ? findTimes(members, crit)
-      : { matches: [], closest: [] };
+  const r = findTimes(members, crit);
   lastResults = r.matches.length ? r.matches : r.closest;
   if (r.matches.length) {
     h +=
@@ -797,7 +832,6 @@ function findSection(): string {
     '<ol class="mt-2 grid gap-3">' +
     lastResults.map((o, i) => optionCard(o, i, r.matches.length > 0)).join("") +
     "</ol>";
-  if (org) h += memberTools();
   return h;
 }
 
@@ -808,7 +842,7 @@ function optionCard(o: Option, i: number, ok: boolean): string {
       : slotTime(o.startFrom) +
         " 到 " +
         slotTime(o.startTo) +
-        " 之間開始都可以（玩 " +
+        " 之間開始都可以（聚會 " +
         hours(o.length) +
         "）";
   const row = (k: Status, ids: string[]) =>
@@ -921,21 +955,7 @@ function pickSection(): string {
       "</p>"
     );
   const p = mt.pick;
-  let times;
-  try {
-    times = eventTimes(p.date, p.start, p.end);
-  } catch {
-    times = null;
-  }
-  h +=
-    '<p class="mt-3 text-lg font-semibold">' +
-    shortDate(p.date) +
-    " " +
-    p.start +
-    "–" +
-    (times?.overnight ? "隔天 " : "") +
-    p.end +
-    "</p>";
+  h += '<div id="pick-text">' + pickText() + "</div>";
   if (ui.as === "organizer")
     h +=
       '<div class="mt-3 grid gap-3 text-sm sm:grid-cols-3"><label class="grid gap-1 sm:col-span-3">名稱<input type="text" data-pick="title" value="' +
@@ -944,29 +964,17 @@ function pickSection(): string {
       '<label class="grid gap-1">日期<input type="date" data-pick="date" value="' +
       p.date +
       '" class="rounded border border-border bg-background px-2 py-2" /></label>' +
-      '<label class="grid gap-1">開始<input type="time" step="1800" data-pick="start" value="' +
+      '<label class="grid gap-1">開始（結束會跟著移，長度不變）<input type="time" step="1800" data-pick="start" value="' +
       p.start +
       '" class="rounded border border-border bg-background px-2 py-2" /></label>' +
       '<label class="grid gap-1">結束<input type="time" step="1800" data-pick="end" value="' +
       p.end +
-      '" class="rounded border border-border bg-background px-2 py-2" /></label></div>' +
-      (times?.overnight
-        ? '<p class="mt-2 text-sm">結束時間比開始早，當成隔天（' +
-          shortDate(times.endDate) +
-          "）結束。</p>"
-        : "");
-  if (!times)
-    return (
-      h +
-      '<p class="mt-2 text-sm font-semibold text-accent">開始和結束時間一樣，請改一下。</p>'
-    );
-  const ev = eventOf();
+      '" class="rounded border border-border bg-background px-2 py-2" /></label></div>';
+  // 按鈕不在重畫的範圍裡，改欄位之後直接按也按得到
   h +=
-    '<div class="mt-3 flex flex-wrap gap-2"><a class="' +
+    '<div id="pick-actions" class="mt-3 flex flex-wrap gap-2"><a id="gcal" class="' +
     seg(true) +
-    ' inline-flex items-center" target="_blank" rel="noopener" href="' +
-    esc(googleCalendarUrl(ev)) +
-    '">加到 Google 日曆</a>' +
+    ' inline-flex items-center" target="_blank" rel="noopener" href="#">加到 Google 日曆</a>' +
     '<button type="button" data-act="ics" class="' +
     btn +
     '">下載 .ics（其他日曆 App）</button>' +
@@ -979,17 +987,61 @@ function pickSection(): string {
   return h;
 }
 
+function pickTimes() {
+  const p = m().pick!;
+  try {
+    return eventTimes(p.date, p.start, p.end);
+  } catch {
+    return null;
+  }
+}
+
+function pickText(): string {
+  const p = m().pick!;
+  const t = pickTimes();
+  let h =
+    '<p class="mt-3 text-lg font-semibold">' +
+    shortDate(p.date) +
+    " " +
+    p.start +
+    "–" +
+    (t?.overnight ? "隔天 " : "") +
+    p.end +
+    "</p>";
+  if (p.suggestedTo && ui.as === "organizer")
+    h +=
+      '<p class="mt-1 text-sm">建議是 ' +
+      slotTime(slotOf(p.start)) +
+      " 到 " +
+      p.suggestedTo +
+      " 之間開始都可以，先帶入最早的，可以再改。</p>";
+  if (t?.overnight)
+    h +=
+      '<p class="mt-1 text-sm">結束時間比開始早，當成隔天（' +
+      shortDate(t.endDate) +
+      "）結束。</p>";
+  if (!t)
+    h +=
+      '<p class="mt-2 text-sm font-semibold text-accent">開始和結束時間一樣，請改一下。</p>';
+  return h;
+}
+
+/** 改了選定的欄位之後，只更新文字和連結，不換掉輸入欄和按鈕。 */
+function refreshPick() {
+  const text = root.querySelector("#pick-text");
+  if (text) text.innerHTML = pickText();
+  const ok = pickTimes() !== null;
+  const actions = root.querySelector<HTMLElement>("#pick-actions");
+  if (actions) actions.hidden = !ok;
+  const a = root.querySelector<HTMLAnchorElement>("#gcal");
+  if (a && ok) a.href = googleCalendarUrl(eventOf());
+}
+
 function eventOf(): MeetupEvent {
   const p = m().pick!;
   return {
-    uid:
-      "meetup-" +
-      p.date +
-      "-" +
-      p.start.replace(":", "") +
-      "-" +
-      ui.scenario +
-      "@blog-astropaper-vercel.vercel.app",
+    uid: p.uid,
+    sequence: p.sequence,
     title: p.title,
     description: "用「找聚會時間（樣本）」排的時間。樣本裡的人名都是虛構的。",
     date: p.date,
@@ -998,14 +1050,38 @@ function eventOf(): MeetupEvent {
   };
 }
 
+/** 選定一個建議。已經選過的話沿用 UID，SEQUENCE 加一。 */
+function choose(o: Option) {
+  const mt = m();
+  const start = slotTime(o.startFrom);
+  const end = slotTime(o.startFrom + o.length);
+  const suggestedTo = o.startTo > o.startFrom ? slotTime(o.startTo) : undefined;
+  if (mt.pick) {
+    const next = withEnd(moveStart(withDate(mt.pick, o.date), start), end);
+    mt.pick = { ...next, suggestedTo };
+  } else {
+    mt.pick = {
+      date: o.date,
+      start,
+      end,
+      title: mt.title,
+      uid: makeUid(Date.now(), Math.random()),
+      sequence: 0,
+      suggestedTo,
+    };
+  }
+}
+
 // ---------- 事件 ----------
 
 const root = document.getElementById("meetup-app")!;
 
-/** 重畫之後把焦點放回同一個按鈕。 */
+const FOCUSABLE = "[data-act],[data-crit],[data-pick],[data-range]";
+
+/** 重畫之後把焦點放回同一個按鈕或欄位。 */
 function focusKey(el: HTMLElement): string {
   const d = el.dataset;
-  return [d.act, d.v, d.slot, d.id, d.i, d.crit, d.pick].join("|");
+  return [d.act, d.v, d.slot, d.id, d.i, d.crit, d.pick, d.range].join("|");
 }
 
 function render() {
@@ -1014,8 +1090,9 @@ function render() {
   const key = focused && root.contains(focused) ? focusKey(focused) : "";
   root.innerHTML =
     scenarioBar() + roleBar() + fillSection() + findSection() + pickSection();
+  if (m().pick) refreshPick();
   if (key) {
-    for (const el of root.querySelectorAll<HTMLElement>("[data-act]"))
+    for (const el of root.querySelectorAll<HTMLElement>(FOCUSABLE))
       if (focusKey(el) === key) {
         el.focus();
         break;
@@ -1078,6 +1155,7 @@ root.addEventListener("click", e => {
     switch (act) {
       case "scenario":
         ui.scenario = v as Scenario;
+        undo = null;
         ui.anchor = null;
         break;
       case "role":
@@ -1094,6 +1172,16 @@ root.addEventListener("click", e => {
         break;
       case "brush":
         ui.brush = v as Brush;
+        if (ui.anchor) ui.hint = "換了要填的值，起點取消了。";
+        ui.anchor = null;
+        break;
+      case "undo":
+        if (undo && undo.scenario === ui.scenario) {
+          data[ui.scenario] = JSON.parse(undo.snapshot) as Meetup;
+          undo = null;
+          ui.anchor = null;
+          ui.hint = "已經復原上一步。";
+        }
         break;
       case "early":
         ui.early = !ui.early;
@@ -1101,6 +1189,8 @@ root.addEventListener("click", e => {
       case "cell": {
         const s = Number(el.dataset.slot);
         const a = ui.anchor;
+        if (!(a && a.day === ui.day && a.tab === ui.tab && a.slot === s))
+          remember();
         if (a && a.day === ui.day && a.tab === ui.tab && a.slot !== s) {
           paint(ui.day, Math.min(a.slot, s), Math.max(a.slot, s) + 1);
           ui.hint =
@@ -1121,6 +1211,7 @@ root.addEventListener("click", e => {
         break;
       }
       case "quick":
+        remember();
         paint(ui.day, Number(el.dataset.from), Number(el.dataset.to));
         ui.anchor = null;
         ui.hint =
@@ -1141,6 +1232,7 @@ root.addEventListener("click", e => {
           ui.hint = "結束要比開始晚。跨午夜的話，凌晨那段請到隔天填。";
           break;
         }
+        remember();
         paint(ui.day, f, t);
         ui.anchor = null;
         ui.hint = "已填 " + slotTime(f) + "–" + endLabel(t) + "。";
@@ -1156,11 +1248,13 @@ root.addEventListener("click", e => {
           ui.hint = "先勾要複製到哪幾天。";
           break;
         }
+        remember();
         copyDay(targets);
         ui.hint = "已複製到 " + targets.length + " 天。";
         break;
       }
       case "restore":
+        remember();
         delete me().overrides[ui.day];
         ui.hint = "這天恢復成每週的設定了。";
         break;
@@ -1171,21 +1265,15 @@ root.addEventListener("click", e => {
       case "readd":
         m().removed = m().removed.filter(id => id !== el.dataset.id);
         break;
-      case "choose": {
-        const o = lastResults[Number(el.dataset.i)];
-        m().pick = {
-          date: o.date,
-          start: slotTime(o.startFrom),
-          end: slotTime(o.startFrom + o.length),
-          title: m().title,
-        };
+      case "choose":
+        choose(lastResults[Number(el.dataset.i)]);
         break;
-      }
       case "unpick":
         m().pick = null;
         break;
       case "reset":
         data = freshData();
+        undo = null;
         ui.anchor = null;
         ui.hint = "已經恢復成範例資料。";
         break;
@@ -1193,27 +1281,45 @@ root.addEventListener("click", e => {
   });
 });
 
+// 輸入欄改了只更新受影響的部分，不重畫整頁：
+// 這樣改完直接按旁邊的按鈕不會落空，焦點也還在原來的欄位。
 root.addEventListener("change", e => {
   const el = e.target as HTMLInputElement;
   const mt = m();
+  if (el.dataset.range) {
+    if (el.dataset.range === "from") ui.rangeFrom = Number(el.value);
+    else ui.rangeTo = Number(el.value);
+    return;
+  }
   if (el.dataset.crit) {
-    update(() => {
-      const k = el.dataset.crit!;
-      if (k === "from" || k === "to") {
-        if (el.value) mt[k] = el.value;
-      } else if (k === "length") mt.length = Number(el.value);
-      else if (k === "minPeople")
-        mt.minPeople = Math.max(1, Number(el.value) || 1);
-      else if (k === "required")
-        mt.required = el.checked
-          ? [...mt.required, el.value]
-          : mt.required.filter(id => id !== el.value);
-    });
-  } else if (el.dataset.pick && mt.pick) {
-    update(() => {
-      const k = el.dataset.pick as "title" | "date" | "start" | "end";
-      if (el.value || k === "title") mt.pick![k] = el.value;
-    });
+    const k = el.dataset.crit;
+    if (k === "from" || k === "to") {
+      if (el.value) mt[k] = el.value;
+    } else if (k === "length") mt.length = Number(el.value);
+    else if (k === "minPeople")
+      mt.minPeople = Math.max(1, Number(el.value) || 1);
+    else if (k === "required")
+      mt.required = el.checked
+        ? [...mt.required, el.value]
+        : mt.required.filter(id => id !== el.value);
+    const box = root.querySelector("#results");
+    if (box) box.innerHTML = resultsHtml();
+    save();
+    return;
+  }
+  if (el.dataset.pick && mt.pick) {
+    const k = el.dataset.pick;
+    const p = mt.pick;
+    if (k === "title") mt.pick = { ...p, title: el.value };
+    else if (!el.value) return;
+    else if (k === "date") mt.pick = withDate(p, el.value);
+    else if (k === "start") {
+      mt.pick = moveStart(p, el.value);
+      const end = root.querySelector<HTMLInputElement>('[data-pick="end"]');
+      if (end) end.value = mt.pick.end;
+    } else if (k === "end") mt.pick = withEnd(p, el.value);
+    refreshPick();
+    save();
   }
 });
 
@@ -1235,6 +1341,7 @@ root.addEventListener("keydown", e => {
 
 document.getElementById("meetup-reset")?.addEventListener("click", () => {
   data = freshData();
+  undo = null;
   ui.anchor = null;
   ui.hint = "已經恢復成範例資料。";
   render();
@@ -1248,12 +1355,6 @@ const pd = params.get("day");
 if (pd) ui.day = pd;
 render();
 if (params.get("pick") === "1" && !m().pick && lastResults[0]) {
-  const o = lastResults[0];
-  m().pick = {
-    date: o.date,
-    start: slotTime(o.startFrom),
-    end: slotTime(o.startFrom + o.length),
-    title: m().title,
-  };
+  choose(lastResults[0]);
   render();
 }

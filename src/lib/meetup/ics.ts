@@ -15,6 +15,8 @@ export interface MeetupEvent {
   start: string;
   /** 當地時間 "HH:MM"；比開始早就當成隔天。 */
   end: string;
+  /** 改期一次加一（RFC 5545 的 SEQUENCE）。 */
+  sequence?: number;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -117,6 +119,7 @@ export function buildIcs(ev: MeetupEvent, now: Date): string {
     "BEGIN:VEVENT",
     "UID:" + ev.uid,
     "DTSTAMP:" + dtstamp(now),
+    "SEQUENCE:" + (ev.sequence ?? 0),
     "DTSTART:" + t.startUtc,
     "DTEND:" + t.endUtc,
     "SUMMARY:" + escapeText(ev.title),
@@ -138,4 +141,53 @@ export function googleCalendarUrl(ev: MeetupEvent): string {
   if (ev.description) q.push("details=" + encodeURIComponent(ev.description));
   if (ev.location) q.push("location=" + encodeURIComponent(ev.location));
   return "https://calendar.google.com/calendar/render?" + q.join("&");
+}
+
+/** 選定時產生一次、之後改期都沿用的 UID。now 是毫秒，rand 是 0–1 的亂數。 */
+export function makeUid(
+  now: number,
+  rand: number,
+  host = "blog-astropaper-vercel.vercel.app"
+): string {
+  const r = Math.floor(rand * 36 ** 6)
+    .toString(36)
+    .padStart(6, "0");
+  return "meetup-" + now.toString(36) + "-" + r + "@" + host;
+}
+
+/** 聚會長度（分鐘）；結束比開始早算到隔天，一樣是 0。 */
+export function durationMinutes(start: string, end: string): number {
+  return (parseTime(end) - parseTime(start) + 1440) % 1440;
+}
+
+function hhmm(minutes: number): string {
+  const m = ((minutes % 1440) + 1440) % 1440;
+  return pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+}
+
+type Timed = { date: DateStr; start: string; end: string; sequence?: number };
+
+/** 日期或時間真的變了才把 SEQUENCE 加一。 */
+function bump<T extends Timed>(next: T, prev: T): T {
+  const changed =
+    next.date !== prev.date ||
+    next.start !== prev.start ||
+    next.end !== prev.end;
+  return changed ? { ...next, sequence: (prev.sequence ?? 0) + 1 } : prev;
+}
+
+/** 改開始時間：保持聚會長度，結束跟著移。 */
+export function moveStart<T extends Timed>(ev: T, start: string): T {
+  const len = durationMinutes(ev.start, ev.end);
+  return bump({ ...ev, start, end: hhmm(parseTime(start) + len) }, ev);
+}
+
+/** 改結束時間：長度跟著變。 */
+export function withEnd<T extends Timed>(ev: T, end: string): T {
+  return bump({ ...ev, end }, ev);
+}
+
+/** 改日期：時間不變。 */
+export function withDate<T extends Timed>(ev: T, date: DateStr): T {
+  return bump({ ...ev, date }, ev);
 }
