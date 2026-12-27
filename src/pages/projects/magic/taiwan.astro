@@ -43,6 +43,10 @@ const arena = {
   label: "維基百科：Magic: The Gathering Arena",
   url: "https://en.wikipedia.org/wiki/Magic:_The_Gathering_Arena",
 };
+const prn = {
+  label: "Wizards 新聞稿：萬智牌中文回歸（美通社，2026-10-31）",
+  url: "https://www.prnasia.com/story/554073-1.shtml",
+};
 const tdr = {
   label: "Tap Draw Roll：中文產品 2027 年回歸（2026-11-01）",
   url: "https://tapdrawroll.com/2026/11/01/magic-chinese-returns-2027/",
@@ -52,6 +56,11 @@ const timeline = [
   {
     y: "1996",
     t: "第一個繁體中文版系列《第四版》（Fourth Edition），在台灣和香港販售。",
+    s: [zhwiki],
+  },
+  {
+    y: "1997",
+    t: "第一個推出繁體中文版的「專家級系列」（擴充系列）《憧憬》（Visions）。",
     s: [zhwiki],
   },
   { y: "1998", t: "第一個簡體中文版的核心系列《第五版》。", s: [zhwiki] },
@@ -82,8 +91,8 @@ const timeline = [
   },
   {
     y: "2026",
-    t: "有媒體報導，10 月底在北京的活動上宣布 2027 年初中文產品回歸，先出簡體中文的新手套牌；報導沒有提到繁體中文。這裡還沒找到官方公告。",
-    s: [tdr],
+    t: "Wizards 10 月 31 日在北京的活動上宣布，2027 年初最新的新手套牌（Welcome Deck）會推出中文版。新聞稿講的是中國市場的中文產品，沒有提到繁體中文。",
+    s: [prn, tdr],
   },
 ];
 
@@ -93,6 +102,7 @@ const sources = [
   icv2,
   yahoo,
   lang2024,
+  prn,
   tdr,
   kuo,
   arena,
@@ -139,9 +149,8 @@ const sources = [
     }
   </ol>
   <p class="text-xs opacity-80">
-    1996、1998、2004、2010
-    年這幾筆只有維基百科當來源，沒有找到官方公告。也有愛好者網站說繁中版從 1997
-    年的 Visions 開始，跟維基百科不同。
+    1996、1997、1998、2004、2010
+    年這幾筆只有中文維基百科當來源，沒有找到官方公告。
   </p>
 
   <h2 class="mt-8 text-xl font-semibold">台灣選手</h2>

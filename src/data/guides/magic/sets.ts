@@ -49,7 +49,7 @@ export const sets: MagicSet[] = [
     year: 1996,
     date: "1996-10",
     name: "Mirage",
-    what: "推出第一組「符咒」（charm）：一張牌有三種效果可選。",
+    what: "推出第一組「護符」（charm）：一張牌有三種效果可選。",
     source: W("Mirage_(Magic:_The_Gathering)"),
   },
   {
@@ -63,7 +63,7 @@ export const sets: MagicSet[] = [
     year: 1998,
     date: "1998-10",
     name: "Urza's Saga",
-    what: "推出「循環」（cycling）和「延續」（echo）兩種機制。",
+    what: "推出「循環」（cycling）和 echo 兩種機制。",
     source: W("Urza's_Saga"),
   },
   {
@@ -85,7 +85,7 @@ export const sets: MagicSet[] = [
     year: 2001,
     date: "2001-10",
     name: "Odyssey",
-    what: "以墳墓場為主題，推出「返照」（flashback）和「門檻」（threshold）。",
+    what: "以墳墓場為主題，推出「返照」（flashback）和 threshold。",
     note: "系列頁寫 9 月 21 日，系列列表寫 10 月。",
     source: W("Odyssey_(Magic:_The_Gathering)"),
   },
@@ -121,7 +121,7 @@ export const sets: MagicSet[] = [
     year: 2005,
     date: "2005-10",
     name: "Ravnica: City of Guilds",
-    what: "推出「混血魔法力」，以兩色一組的公會為主題。",
+    what: "推出可以用兩種顏色之一來付的 hybrid 魔法力，以兩色一組的公會為主題。",
     source: W("Ravnica:_City_of_Guilds"),
   },
   {
@@ -163,14 +163,14 @@ export const sets: MagicSet[] = [
     year: 2010,
     date: "2010-10",
     name: "Scars of Mirrodin",
-    what: "推出非瑞克西亞的「下毒」（infect）和「增殖」（proliferate）。",
+    what: "推出非瑞克西亞的「侵染」（infect）和「增殖」（proliferate）。",
     source: W("Scars_of_Mirrodin"),
   },
   {
     year: 2011,
     date: "2011-09",
     name: "Innistrad",
-    what: "哥德恐怖主題，推出正反兩面都有內容、會「轉化」的雙面牌。",
+    what: "哥德恐怖主題，推出正反兩面都有內容、可以翻面的雙面牌。",
     source: W("Innistrad"),
   },
   {
@@ -233,7 +233,7 @@ export const sets: MagicSet[] = [
     year: 2018,
     date: "2018-04",
     name: "Dominaria",
-    what: "回到最早的世界多明納里亞，推出「傳記」結界。",
+    what: "回到最早的世界多明納里亞，推出「傳紀」（Saga）結界。",
     source: W("Dominaria"),
   },
   {
@@ -293,7 +293,7 @@ export const sets: MagicSet[] = [
     year: 2023,
     date: "2023-09",
     name: "Wilds of Eldraine",
-    what: "重返童話世界艾卓恩。",
+    what: "重返童話世界 Eldraine。",
     source:
       "https://magic.wizards.com/en/news/announcements/on-september-8-be-ready-for-wilds-of-eldraine",
   },
@@ -332,7 +332,7 @@ export const sets: MagicSet[] = [
     year: 2025,
     date: "2025-04",
     name: "Tarkir: Dragonstorm",
-    what: "重返龍和氏族的世界塔基爾。",
+    what: "重返龍和氏族的世界韃契（Tarkir）。",
     source:
       "https://magic.wizards.com/en/news/announcements/where-and-how-to-play-tarkir-dragonstorm",
   },
@@ -363,7 +363,7 @@ export const sets: MagicSet[] = [
     year: 2026,
     date: "2026-10",
     name: "Reality Fracture",
-    what: "傑斯成了反派，故事線走到結局。",
+    what: "官方說是傑斯（Jace）這條故事線的完結篇。",
     source:
       "https://magic.wizards.com/en/news/feature/collecting-reality-fracture",
   },

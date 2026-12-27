@@ -169,7 +169,7 @@ export const classicCards: ClassicCard[] = [
   {
     card: elves,
     group: "第一版（1993）",
-    what: "一點綠色魔法力的 1/1 精靈，橫置可以加一點綠色魔法力。",
+    what: "一點綠色魔法力的 1/1 妖精，橫置可以加一點綠色魔法力。",
     why: "綠色「加速產生魔法力」的原型：第一回合下它，第二回合就有三點魔法力可用。2018 年在 Dominaria 系列又重印。",
     sources: [oracle(elves)],
   },
