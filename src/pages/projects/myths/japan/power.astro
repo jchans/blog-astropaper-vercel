@@ -1,0 +1,126 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { japan } from "@/data/guides/myths/japan";
+import { S, T } from "@/data/guides/myths/japan/sources";
+
+const sec = {
+  ancient: [S.kbKojiki, S.kbShoki, S.kokuArticle, S.kbKokoku, T.shoki2],
+  modern: [S.kbKokka, S.kbKokoku, S.textbook1934, S.showakan, S.kbShoki],
+  tsuda: [S.kbTsuda, S.kbKiki, S.ndlTsuda],
+  postwar: [S.kbShinto, S.kokuKojiki],
+  today: [S.caoHoliday, S.kbKenkoku, S.kbKenkoku2, S.jpStamp, S.museumIzumo],
+};
+---
+
+<GuideLayout guide={japan} page="power" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    日本神話和天皇的關係特別深：兩本書是朝廷下令編的，近代又被當成國家的歷史來教。這一頁只寫事實和辭典、學者的說法，不做評價。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="ancient"
+      title="古代：為什麼要編這兩本書"
+      summary="說明天皇統治的由來"
+      open
+      sources={sec.ancient}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          《古事記》：デジタル大辞泉說它是「想讓天皇的支配正當化」的書；國學院大學的文章說它寫出天皇家和各氏族的關係。
+        </li>
+        <li>
+          《日本書紀》：精選版日本國語大辭典說，它「和《古事記》一樣」，目的是作為以天皇為中心的中央集權國家在理論上、精神上的支柱（該辭典的《古事記》條說，律令是制度上的手段）。
+        </li>
+        <li>
+          神話的最後，天照的孫子降到地上，他的曾孫成為第一位天皇。《日本書紀》一書第一的「天壤無窮」神敕，說天照的子孫統治這個國家，會像天地一樣沒有盡頭。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="modern"
+      title="近代：把神話當成歷史"
+      summary="國家神道和皇國史觀（明治到 1945 年）"
+      sources={sec.modern}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          國家神道：明治新政府把神社神道和皇室神道結合起來，在國家的保護下帶有國教的性質，要求國民崇拜天皇、信仰神社（コトバンク各辭典）。
+        </li>
+        <li>
+          皇國史觀：把記紀神話當成歷史事實，對國民的歷史觀影響很大。日本大百科全書說，昭和以後連記紀的科學研究也受到壓制，二戰後才改正。
+        </li>
+        <li>
+          學校教科書：1934
+          年文部省的《尋常小學國史》上卷第一課就是「天照大神」，開頭寫「天皇陛下的祖先叫做天照大神」；1940
+          年的《小學國史》第一章是「天照大神」、第二章是「神武天皇」。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="tsuda"
+      title="津田左右吉的記紀批判"
+      summary="論證神話不是史實，1940 年被起訴"
+      sources={sec.tsuda}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          歷史學者津田左右吉從 1913 年起研究記紀，1919
+          年的《古事記及日本書紀的新研究》確立了方法，論證記紀的神話不是客觀的史實，是說明皇室統治由來的政治性著作。
+        </li>
+        <li>
+          1940
+          年，他的四本代表作被禁，他以違反出版法（冒瀆皇室尊嚴）被起訴，辭去早稻田大學的教職。1942
+          年一審判有罪（禁錮 3 個月、緩刑 2 年），1944 年免訴。
+        </li>
+        <li>戰後他的研究被繼承下來，1949 年獲頒文化勳章。</li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="postwar"
+      title="戰後：神道指令"
+      summary="1945 年廢除國家神道"
+      sources={sec.postwar}
+    >
+      <p>
+        1945 年 12 月 15
+        日，佔領日本的盟軍總司令部（GHQ）發出「神道指令」：廢除國家神道、政治和宗教徹底分離，神社神道作為民間的宗教繼續存在。1952
+        年和約生效後指令失效，但它的精神由日本國憲法繼承。
+      </p>
+      <p>
+        現在的學界把神話和歷史分開看。國學院大學介紹《古事記》時說，書中的神話「本身不是史實」。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="today"
+      title="現代：建國紀念日"
+      summary="2 月 11 日的由來和爭議"
+      sources={sec.today}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          戰前的「紀元節」，日期是把《日本書紀》裡神武天皇即位的日子換算成新曆的
+          2 月 11 日。1948 年的國民祝日法廢除了紀元節。
+        </li>
+        <li>
+          1966 年，在激烈爭論中先把「建國記念の日」加入國定假日、日期未定；同年
+          12 月審議會以 10 位委員中 7 位贊成，定為 2 月 11 日，1967
+          年起實施。內閣府寫的趣旨是「緬懷建國，培養愛國之心」。
+        </li>
+        <li>
+          爭議：世界大百科事典說，歷史學界擔心天皇制國家主義復活、思想和學問的自由受到侵害；日本大百科全書說，每年贊成和反對的兩派都會辦集會。
+        </li>
+        <li>
+          2012 年是《古事記》完成 1300 年，日本郵便發行了紀念郵票；2020
+          年《日本書紀》1300
+          年，東京國立博物館和島根縣、奈良縣合辦了特別展「出雲和大和」。
+        </li>
+      </ul>
+    </GuideSection>
+  </div>
+</GuideLayout>

@@ -1,0 +1,93 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { japan } from "@/data/guides/myths/japan";
+import { S, jw, zw } from "@/data/guides/myths/japan/sources";
+
+const sec = {
+  shrine: [S.ise, S.izumo],
+  regalia: [
+    S.kunaicho,
+    S.kenjiNotice,
+    jw(
+      "%E5%89%A3%E7%92%BD%E7%AD%89%E6%89%BF%E7%B6%99%E3%81%AE%E5%84%80",
+      "剣璽等承継の儀"
+    ),
+    zw("三神器"),
+  ],
+  norinaga: [
+    S.norinaga,
+    jw("%E5%8F%A4%E4%BA%8B%E8%A8%98%E4%BC%9D", "古事記伝"),
+  ],
+  okami: [
+    S.okami,
+    jw("%E5%A4%A7%E7%A5%9E_(%E3%82%B2%E3%83%BC%E3%83%A0)", "大神 (ゲーム)"),
+  ],
+};
+---
+
+<GuideLayout guide={japan} page="legacy" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    記紀的神話到今天還和神社、皇室的儀式連在一起。神社的說明是各神社自己的說法；最後一段是現代的改編。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="shrine"
+      title="神社"
+      summary="伊勢神宮和出雲大社"
+      open
+      sources={sec.shrine}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          伊勢神宮的內宮祭祀天照大御神。神宮官網說，天照被尊為皇室的祖先神，每
+          20 年舉行一次「式年遷宮」，把神遷到新的社殿。
+        </li>
+        <li>
+          出雲大社祭祀大國主大神，也就是俗稱的「だいこくさま」。出雲大社官網把神社的由來連到國讓的神話：大國主把國土交給天照，換得一座宮殿。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="regalia"
+      title="三種神器"
+      summary="神話裡的寶物和天皇的即位"
+      sources={sec.regalia}
+    >
+      <p>
+        天孫降臨時交給邇邇藝的鏡、勾玉、劍，後來稱為「三種神器」。2019 年 5 月 1
+        日天皇即位時，在宮殿舉行了「剣璽等承継の儀」（承接劍、勾玉等的儀式），內閣告示把它定為國家儀式。日文維基說，儀式用的劍是宮中保存的複製品。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="norinaga"
+      title="本居宣長《古事記傳》"
+      summary="讓《古事記》重新受到重視"
+      sources={sec.norinaga}
+    >
+      <p>
+        江戶時代的國學者本居宣長花了三十多年注釋《古事記》，1798
+        年完成《古事記傳》44
+        卷（本居宣長記念館）。在這之前，《古事記》多被當作《日本書紀》的參考書；這本書之後，它被當成有獨自價值的古典，現代的注釋也多以宣長的讀法為基礎（日文維基）。
+      </p>
+    </GuideSection>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">現代的改編</h2>
+  <div class="mt-2">
+    <GuideSection
+      id="okami"
+      title="遊戲《大神》"
+      summary="主角是化成白狼的天照"
+      sources={sec.okami}
+    >
+      <p>
+        Capcom 2006 年發售的遊戲《大神》，主角是化成白狼的天照大神，得到第 10
+        回文化廳媒體藝術祭娛樂部門大賞；文化廳的介紹說它「以日本神話的世界為題材」。這是新的創作，不是神話的原貌。
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>

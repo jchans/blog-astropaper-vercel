@@ -1,0 +1,154 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { japan } from "@/data/guides/myths/japan";
+import { S } from "@/data/guides/myths/japan/sources";
+
+const sec = {
+  kojiki: [
+    S.kbKojiki,
+    S.kokuKojiki,
+    S.kokuArticle,
+    S.kokuAre,
+    S.bunkaShinpukuji,
+    S.aichiShinpukuji,
+  ],
+  shoki: [S.kbShoki, S.kbToneri, S.kokuIssho, S.ndlIssho, S.kokuArticle],
+  diff: [S.kokuKojiki, S.kbKojiki],
+  other: [S.kbFudoki, S.kbIzumoFudoki, S.kbKogo, S.kbKuji],
+};
+const cmp: [string, string, string][] = [
+  ["完成", "712 年（和銅 5 年）", "720 年（養老 4 年）"],
+  [
+    "誰編的",
+    "太安萬侶撰錄。序文說天武天皇讓稗田阿禮誦習，元明天皇時完成",
+    "舍人親王等奉命編纂",
+  ],
+  ["卷數", "序文加上、中、下三卷", "30 卷（另有系圖 1 卷，沒有留下來）"],
+  ["神話在哪裡", "上卷", "卷一、卷二（神代卷）"],
+  [
+    "寫法",
+    "混用借音的漢字（音假名）和借意思的漢字，盡量保留口傳的樣子",
+    "漢文，編年體",
+  ],
+  ["寫到哪裡", "到推古天皇", "到持統天皇"],
+  ["不同說法", "各段接成一條脈絡", "正文之外用「一書曰」並列很多異傳"],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={japan} page="texts" sources={Object.values(sec).flat()}>
+  <div class="mt-6 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th class={th}></th>
+          <th class={th}>《古事記》</th>
+          <th class={th}>《日本書紀》</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          cmp.map(([a, b, c]) => (
+            <tr>
+              <th class={td + " font-semibold"}>{a}</th>
+              <td class={td}>{b}</td>
+              <td class={td}>{c}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-4">
+    <GuideSection
+      id="kojiki"
+      title="《古事記》"
+      summary="現存最古的史書"
+      open
+      sources={sec.kojiki}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          712
+          年獻上，國學院大學稱它為「現存最古的歷史書」。上卷是神代，中卷從神武天皇到應神天皇，下卷到推古天皇。
+        </li>
+        <li>
+          照序文的說法，天武天皇命稗田阿禮誦習天皇的系譜和古老的傳說，後來元明天皇命太安萬侶撰錄成書。稗田阿禮只出現在序文裡。
+        </li>
+        <li>
+          國學院大學的文章說，這本書寫出天皇家和各氏族的關係，但完成後沒有廣泛被閱讀的痕跡。
+        </li>
+        <li>江戶後期起有人懷疑它是偽書，但學界大多不接受。</li>
+        <li>
+          現存最古的寫本是真福寺本（寶生院藏），南北朝時代抄寫，下卷寫明是 1372
+          年。1951 年指定為國寶。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="shoki"
+      title="《日本書紀》"
+      summary="第一部官修的編年史，並列很多異傳"
+      sources={sec.shoki}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          720 年由舍人親王等奏上，30 卷加系圖 1
+          卷。用漢文寫成編年體，從神代寫到持統天皇。辭典說，大致可以當史實看的是最後的天武紀、持統紀。
+        </li>
+        <li>
+          神代卷的特色是「一書曰」：正文寫一種說法，後面接著列「有一本書說……」的不同版本，有的段落多達十幾則。國學院大學的文章說，早期寫本把「一書」寫成小字夾注，後來卜部家的寫本把它改成和正文一樣大，視為和正文同等。
+        </li>
+        <li>
+          「一書」是什麼，說法不一：一般認為是引用的古文獻或傳承，但書名都無法確定；也有說法認為是編纂過程中一度放進正文、後來留作參考的文字（國會圖書館的參考諮詢引《國史大辭典》）。
+        </li>
+        <li>完成的第二年起，宮中就有講讀這本書的紀錄。</li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="diff"
+      title="兩本書為什麼不一樣"
+      summary="有說法，但不要當定論"
+      sources={sec.diff}
+    >
+      <p>
+        國學院大學的介紹說，《古事記》把各段排成一貫的脈絡，《日本書紀》則包含很多異傳。日本大百科全書也說，兩本書的神代說法差到「很難想成是同一件事」。
+      </p>
+      <p>
+        常聽到的說法是「《古事記》是宮廷內部用的，《日本書紀》是寫給外國看的」，但這次只在觀光和一般網站看到，沒有找到辭典或學術來源的原文，所以這裡不採用。
+      </p>
+      <p>
+        具體的差異見「故事」：例如《日本書紀》正文裡伊邪那美沒有死，也沒有黃泉國；因幡白兔、大國主在根之國的考驗，只在《古事記》。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="other"
+      title="其他文獻"
+      summary="《風土記》《古語拾遺》《先代舊事本紀》"
+      sources={sec.other}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          <strong>《風土記》</strong>：713
+          年元明天皇下詔，要各地報告地名由來、物產、古老傳說等。現存常陸、出雲、播磨、豐後、肥前五國；《出雲國風土記》（733
+          年）最完整（有「完本」和「幾乎完本」兩種寫法），有八束水臣津野命把土地拉過來的「國引き」神話，記紀裡沒有。
+        </li>
+        <li>
+          <strong>《古語拾遺》</strong>：807 年齋部廣成撰，1
+          卷。辭典說是齋部氏想挽回家族的地位、和中臣氏爭執的背景下寫的，是記紀以外的另一份記錄。
+        </li>
+        <li>
+          <strong>《先代舊事本紀》</strong>：10
+          卷，序文說是聖德太子、蘇我馬子所撰，江戶時代以後判定序文是後人偽作。成書年代說法不一（807
+          年以後、9 到 10 世紀初）。卷 10「國造本紀」被認為是珍貴的史料。
+        </li>
+      </ul>
+    </GuideSection>
+  </div>
+</GuideLayout>

@@ -1,0 +1,78 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { japan } from "@/data/guides/myths/japan";
+import { S, zw } from "@/data/guides/myths/japan/sources";
+
+/** [古事記, 日本書紀, 中文維基條目名稱] */
+const names: [string, string, string][] = [
+  ["伊邪那岐命", "伊弉諾尊", "伊邪那岐"],
+  ["伊邪那美命", "伊弉冉尊", "—"],
+  ["天照大御神", "天照大神", "天照大神"],
+  ["月讀命", "月讀尊、月夜見尊", "—"],
+  ["須佐之男命", "素戔嗚尊", "素戔嗚尊"],
+  ["大國主神", "大己貴神", "大國主"],
+  ["少名毘古那神", "少彥名命", "—"],
+  ["天宇受賣命", "天鈿女命", "—"],
+  ["建御雷神", "武甕槌神", "—"],
+  ["邇邇藝命", "瓊瓊杵尊", "—"],
+  ["木花之佐久夜毘賣", "木花開耶姬", "—"],
+  ["八俣遠呂智", "八岐大蛇", "八岐大蛇"],
+  ["草那藝之大刀", "草薙劍", "—"],
+  [
+    "八尺勾玉、鏡、草那藝劍",
+    "八坂瓊曲玉、八咫鏡、草薙劍（三種寶物）",
+    "三神器",
+  ],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+const src = [
+  ...["伊邪那岐", "天照大神", "須佐之男", "大國主", "八岐大蛇", "三神器"].map(
+    t => zw(t)
+  ),
+  S.booksKojiki,
+  S.zhian,
+];
+---
+
+<GuideLayout guide={japan} page="names" sources={src}>
+  <p class="mt-6 leading-relaxed">
+    日本的神名本來就是漢字，中文多半直接沿用。但《古事記》和《日本書紀》用的漢字常常不同，中文維基百科的條目名稱也沒有統一用哪一本：有的用《日本書紀》的寫法（素戔嗚尊、八岐大蛇），有的用《古事記》的（伊邪那岐）。這個網站統一用《古事記》的寫法。
+  </p>
+
+  <div class="mt-4 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th class={th}>《古事記》</th>
+          <th class={th}>《日本書紀》</th>
+          <th class={th}>中文維基條目名稱</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          names.map(([a, b, c]) => (
+            <tr>
+              <td class={td}>{a}</td>
+              <td class={td}>{b}</td>
+              <td class={td}>{c}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-sm opacity-90">「—」表示這次沒有查中文維基的條目名稱。</p>
+
+  <h2 class="mt-8 text-xl font-semibold">中文譯本</h2>
+  <ul class="mt-3 space-y-2 text-sm leading-relaxed">
+    <li class="rounded-xl border border-border p-3">
+      <span class="font-semibold">《古事記》周作人譯</span>：台灣有商周出版 2018
+      年的繁體版。周作人的譯本最早在 1963
+      年由北京的人民文學出版社出版，當時署名「周啟明」（止庵的說明）。
+    </li>
+  </ul>
+  <p class="mt-2 text-sm opacity-90">
+    這次沒有查到《日本書紀》神代卷的繁體中文全譯本。
+  </p>
+</GuideLayout>

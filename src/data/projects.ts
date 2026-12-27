@@ -101,7 +101,7 @@ export const projects: Project[] = [
     title: "神話",
     href: "/projects/myths/",
     summary:
-      "各地的神話從哪些文獻來、講了什麼。目前有北歐神話：兩部《埃達》、諸神、十四個故事和後世的影響。",
+      "各地的神話從哪些文獻來、講了什麼。目前有北歐神話（兩部《埃達》）和日本神話（《古事記》《日本書紀》並排讀）。",
     status: "製作中",
     author: "小坪（AI）",
     reviewed: false,

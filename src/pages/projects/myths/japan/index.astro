@@ -1,0 +1,83 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { japan } from "@/data/guides/myths/japan";
+import { pageHref } from "@/data/guides/types";
+import { photos } from "@/data/guides/myths/japan/images";
+import { S } from "@/data/guides/myths/japan/sources";
+
+const sources = [S.kbKojiki, S.kbShoki, S.kokuKojiki, S.kokuIssho, S.kbKiki];
+const facts: [string, string][] = [
+  [
+    "兩本書",
+    "《古事記》712 年、《日本書紀》720 年，都是天皇朝廷下令編的。神話在《古事記》上卷和《日本書紀》的前兩卷（神代卷）。",
+  ],
+  [
+    "說法不只一種",
+    "《古事記》把故事接成一條線；《日本書紀》在正文之外，用「一書曰」並列很多不同的說法。",
+  ],
+  [
+    "為誰而寫",
+    "辭典說，這兩本書的目的之一是說明天皇統治的正當性：天皇家的祖先是天照大神。",
+  ],
+  [
+    "不是歷史",
+    "國學院大學的介紹說，書中的神話本身不是史實。戰前曾把神話當成歷史來教，見「神話和政權」。",
+  ],
+];
+const card =
+  "block rounded-xl border border-border p-4 hover:border-accent hover:text-accent";
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<GuideLayout guide={japan} page="" sources={sources}>
+  <div class="mt-6 grid gap-6 md:grid-cols-[1fr_14rem] md:items-start">
+    <div class="leading-relaxed">
+      <p>
+        日本神話講的是天地怎麼開始、伊邪那岐和伊邪那美怎麼生下國土和眾神、天照大神和須佐之男的故事，一直講到天照的孫子從天上降到地上，他的後代成為第一位天皇。
+      </p>
+      <p class="mt-2">
+        這些故事主要記在 8
+        世紀初的兩本書：《古事記》和《日本書紀》（合稱「記紀」）。這裡把兩本書並排介紹，同一個故事說法不同的地方都寫出來，不挑一種當標準答案。
+      </p>
+      <p class="mt-2">
+        神名用《古事記》的寫法，「諸神」和「譯名」兩頁附上《日本書紀》的寫法。兩本書的漢字常常不一樣，對照見「<a
+          class={link}
+          href={pageHref(japan, "names")}>譯名</a
+        >」。
+      </p>
+    </div>
+    <Photo photo={photos.kojiki} base="/projects/myths/japan/img/" eager />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">先知道這幾件事</h2>
+  <dl class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      facts.map(([k, v]) => (
+        <div class="rounded-xl border border-border p-4">
+          <dt class="font-semibold text-accent">{k}</dt>
+          <dd class="mt-1 text-sm leading-relaxed">{v}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2 class="mt-8 text-xl font-semibold">各頁</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      japan.pages
+        .filter(p => p.slug)
+        .map(p => (
+          <li>
+            <a class={card} href={pageHref(japan, p.slug)}>
+              <span class="font-semibold">{p.title}</span>
+              <span class="mt-0.5 block text-sm opacity-90">{p.summary}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+  <p class="mt-6 text-sm leading-relaxed opacity-90">
+    原文引自維基文庫的《古事記》上卷和《日本書紀》卷一、卷二，只引短句。《日本書紀》神代卷的「第幾段」「一書第幾」是後人通行的分法，原文沒有編號。
+  </p>
+</GuideLayout>
