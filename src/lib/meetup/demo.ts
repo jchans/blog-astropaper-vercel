@@ -1,237 +1,128 @@
 // 樣本的虛構資料。人名、團名都是虛構的。
 import { addDays, weekday, type DateStr } from "./dates.ts";
-import {
-  SLOTS_PER_DAY,
-  fillRange,
-  slotOf,
-  weeklyKey,
-  type Avail,
-  type CandidateCells,
-  type Person,
-} from "./schedule.ts";
+import { slotOf, weeklyKey, type Avail } from "./schedule.ts";
+import type { Answers, Gathering, Player, PlayerKind, Range } from "./flow.ts";
 
-export type Scenario = "group" | "oneoff";
-export type Role = "organizer" | "member" | "guest";
-
-export interface Pick {
-  date: DateStr;
-  start: string;
-  end: string;
-  title: string;
-  /** 選定時產生，之後改期沿用。 */
-  uid: string;
-  /** 改期一次加一。 */
-  sequence: number;
-  /** 選的建議是一段範圍時記下來（日期、最早和最晚的開始時間），顯示說明用。 */
-  suggested?: { date: DateStr; from: string; to: string };
-}
-
-export interface Meetup {
-  scenario: Scenario;
-  title: string;
-  people: Person[];
-  roles: Record<string, Role>;
-  removed: string[];
-  from: DateStr;
-  to: DateStr;
-  /** 聚會要幾格。 */
-  length: number;
-  minPeople: number;
-  required: string[];
-  /** 一次性聚會的候選格子。 */
-  candidates?: CandidateCells;
-  pick: Pick | null;
-}
-
-/** 每個身分在樣本裡扮演誰。 */
-export const ACTING: Record<Scenario, Partial<Record<Role, string>>> = {
-  group: { organizer: "rabbit", member: "bear", guest: "goose" },
-  oneoff: { organizer: "cucumber", guest: "tomato" },
+/** 樣本裡每個身分扮演誰。 */
+export const ACTING: Record<PlayerKind, string> = {
+  organizer: "rabbit",
+  member: "penguin",
+  guest: "goose",
 };
 
-const t = (s: string) => (s === "24:00" ? SLOTS_PER_DAY : slotOf(s));
+/** "19:00" → 格子；"隔天 01:00" 寫成 "25:00"。 */
+const t = (s: string) => {
+  const [h, m] = s.split(":").map(Number);
+  return h >= 24
+    ? slotOf(
+        String(h - 24).padStart(2, "0") + ":" + String(m).padStart(2, "0")
+      ) + 48
+    : slotOf(s);
+};
+const r = (a: string, b: string): Range => ({ start: t(a), end: t(b) });
 
-function weekly(p: Person, wds: number[], from: string, to: string, v: Avail) {
-  for (const wd of wds)
-    fillRange(p.weekly, s => weeklyKey(wd, s), t(from), t(to), v);
-}
-function day(p: Person, d: DateStr, from: string, to: string, v: Avail) {
-  p.overrides[d] ??= {};
-  fillRange(p.overrides[d], s => s, t(from), t(to), v);
-}
-const person = (id: string, name: string): Person => ({
-  id,
-  name,
-  weekly: {},
-  overrides: {},
-});
-
-/** 範圍裡第 k 個（從 0 算）星期 wd 的日期。 */
+/** 範圍裡第 k 個（從 0 算）星期 wd（0 是週一）的日期。 */
 function nth(start: DateStr, wd: number, k: number): DateStr {
   return addDays(start, ((wd - weekday(start) + 7) % 7) + 7 * k);
 }
 
-const WEEKDAYS = [0, 1, 2, 3, 4];
+function partial(ranges: [string, string, Avail][]): Answers[string] {
+  const cells: Record<number, Avail> = {};
+  for (const [a, b, v] of ranges)
+    for (let s = t(a); s < t(b); s++) cells[s] = v;
+  return { mode: "partial", cells };
+}
 
-export function groupDemo(today: DateStr): Meetup {
+function usual(
+  rows: [number[], string, string, Avail][]
+): Record<string, Avail> {
+  const out: Record<string, Avail> = {};
+  for (const [wds, a, b, v] of rows)
+    for (const wd of wds)
+      for (let s = t(a); s < t(b); s++) out[weeklyKey(wd, s)] = v;
+  return out;
+}
+
+const player = (
+  id: string,
+  name: string,
+  kind: PlayerKind,
+  extra: Partial<Player> = {}
+): Player => ({
+  id,
+  name,
+  kind,
+  answers: {},
+  submitted: false,
+  ...extra,
+});
+
+export function demoGathering(today: DateStr): Gathering {
   const from = addDays(today, 1);
-  const sat0 = nth(from, 5, 0);
-  const sat1 = nth(from, 5, 1);
-  const sun0 = nth(from, 6, 0);
-
-  const rabbit = person("rabbit", "兔兔");
-  weekly(rabbit, WEEKDAYS, "19:00", "23:00", "yes");
-  weekly(rabbit, [5], "13:00", "24:00", "yes");
-  weekly(rabbit, [6], "13:00", "18:00", "maybe");
-
-  const bear = person("bear", "熊熊");
-  weekly(bear, [1, 3], "19:30", "22:30", "yes");
-  weekly(bear, [5], "14:00", "22:00", "yes");
-  weekly(bear, [5], "22:00", "24:00", "maybe");
-  weekly(bear, [6], "14:00", "20:00", "yes");
-  day(bear, sat1, "13:00", "18:00", "no");
-
-  const cat = person("cat", "貓貓");
-  weekly(cat, [5, 6], "10:00", "24:00", "yes");
-  weekly(cat, WEEKDAYS, "20:00", "23:00", "maybe");
-  weekly(cat, [2], "18:00", "24:00", "no");
-
-  const fox = person("fox", "狐狸");
-  day(fox, sat0, "15:00", "23:00", "yes");
-  day(fox, sun0, "14:00", "18:00", "yes");
-
-  const penguin = person("penguin", "企鵝");
-  weekly(penguin, [4], "19:00", "24:00", "yes");
-  weekly(penguin, [5], "15:00", "24:00", "yes");
-  weekly(penguin, [6], "00:00", "01:00", "yes");
-  weekly(penguin, [6], "01:00", "24:00", "no");
-
-  const goose = person("goose", "路人鵝");
-  day(goose, sat0, "14:00", "22:00", "yes");
-  day(goose, sat1, "18:00", "23:00", "maybe");
-
+  const fri = nth(from, 4, 0);
+  const sat = nth(from, 5, 0);
+  const sat2 = nth(from, 5, 1);
   return {
-    scenario: "group",
     title: "虛構的週末桌遊團：下次聚會",
-    people: [rabbit, bear, cat, fox, penguin, goose],
-    roles: {
-      rabbit: "organizer",
-      bear: "member",
-      cat: "member",
-      fox: "member",
-      penguin: "member",
-      goose: "guest",
+    length: 6,
+    dates: [fri, sat, sat2].sort(),
+    windows: {
+      [fri]: [r("19:00", "23:00")],
+      [sat]: [r("14:00", "18:00"), r("19:00", "25:00")],
+      [sat2]: [r("13:00", "22:00")],
     },
+    organizerId: "rabbit",
+    players: [
+      player("rabbit", "兔兔", "organizer"),
+      player("bear", "熊熊", "member", {
+        submitted: true,
+        answers: {
+          [fri]: { mode: "none" },
+          [sat]: partial([
+            ["14:00", "18:00", "no"],
+            ["19:00", "25:00", "yes"],
+          ]),
+          [sat2]: { mode: "all" },
+        },
+      }),
+      player("cat", "貓貓", "member", {
+        submitted: true,
+        answers: {
+          [fri]: partial([
+            ["19:00", "20:00", "maybe"],
+            ["20:00", "23:00", "yes"],
+          ]),
+          [sat]: { mode: "all" },
+          [sat2]: partial([
+            ["13:00", "17:00", "yes"],
+            ["17:00", "22:00", "no"],
+          ]),
+        },
+      }),
+      player("fox", "狐狸", "guest", {
+        submitted: true,
+        answers: {
+          [fri]: { mode: "all" },
+          [sat]: partial([
+            ["14:00", "18:00", "yes"],
+            ["19:00", "22:00", "yes"],
+            ["22:00", "25:00", "no"],
+          ]),
+          [sat2]: { mode: "none" },
+        },
+      }),
+      player("penguin", "企鵝", "member", {
+        usual: usual([
+          [[4], "19:00", "24:00", "yes"],
+          [[5], "15:00", "24:00", "yes"],
+          [[6], "00:00", "01:00", "maybe"],
+        ]),
+      }),
+      player("goose", "路人鵝", "guest"),
+    ],
     removed: [],
-    from,
-    to: addDays(from, 13),
-    length: 8,
     minPeople: 4,
     required: ["rabbit"],
     pick: null,
   };
-}
-
-export function oneoffDemo(today: DateStr): Meetup {
-  const from = addDays(today, 1);
-  const fri = nth(from, 4, 0);
-  const sat = nth(from, 5, 0);
-  const sun = nth(from, 6, 1);
-  const range = (a: string, b: string) =>
-    Array.from({ length: t(b) - t(a) }, (_, i) => t(a) + i);
-  const candidates: CandidateCells = {
-    [fri]: range("18:00", "23:00"),
-    [sat]: range("11:00", "22:00"),
-    [sun]: range("11:00", "17:00"),
-  };
-
-  const cucumber = person("cucumber", "小黃瓜");
-  day(cucumber, fri, "18:30", "23:00", "yes");
-  day(cucumber, sat, "11:00", "17:00", "yes");
-  day(cucumber, sat, "17:00", "22:00", "maybe");
-  day(cucumber, sun, "11:00", "17:00", "yes");
-
-  const tomato = person("tomato", "番茄");
-  day(tomato, fri, "19:00", "23:00", "yes");
-  day(tomato, sat, "14:00", "22:00", "yes");
-
-  const corn = person("corn", "玉米");
-  day(corn, fri, "18:00", "21:00", "no");
-  day(corn, fri, "21:00", "23:00", "maybe");
-  day(corn, sat, "11:00", "15:00", "no");
-  day(corn, sat, "15:00", "22:00", "yes");
-  day(corn, sun, "11:00", "17:00", "yes");
-
-  const eggplant = person("eggplant", "茄子");
-  day(eggplant, fri, "18:00", "23:00", "maybe");
-  day(eggplant, sat, "16:00", "22:00", "yes");
-
-  const pumpkin = person("pumpkin", "南瓜");
-
-  const dates = Object.keys(candidates).sort();
-  return {
-    scenario: "oneoff",
-    title: "虛構的同學會（一次性聚會）",
-    people: [cucumber, tomato, corn, eggplant, pumpkin],
-    roles: {
-      cucumber: "organizer",
-      tomato: "guest",
-      corn: "guest",
-      eggplant: "guest",
-      pumpkin: "guest",
-    },
-    removed: [],
-    from: dates[0],
-    to: dates[dates.length - 1],
-    length: 6,
-    minPeople: 4,
-    required: ["cucumber"],
-    candidates,
-    pick: null,
-  };
-}
-
-/** 「復原上一步」只記填時間的資料：那個人的每週和例外；一次性聚會再加候選格子和它決定的日期範圍。 */
-export interface FillSnapshot {
-  personId: string;
-  weekly: string;
-  overrides: string;
-  candidates?: string;
-  from?: DateStr;
-  to?: DateStr;
-}
-
-export function fillSnapshot(m: Meetup, personId: string): FillSnapshot {
-  const p = m.people.find(x => x.id === personId);
-  const s: FillSnapshot = {
-    personId,
-    weekly: JSON.stringify(p?.weekly ?? {}),
-    overrides: JSON.stringify(p?.overrides ?? {}),
-  };
-  if (m.scenario === "oneoff") {
-    s.candidates = JSON.stringify(m.candidates ?? {});
-    s.from = m.from;
-    s.to = m.to;
-  }
-  return s;
-}
-
-/** 把填時間的資料還原，條件、選定時間、成員名單都不動。回傳新的 Meetup，不改原本的。 */
-export function restoreFill(m: Meetup, s: FillSnapshot): Meetup {
-  const people = m.people.map(p =>
-    p.id === s.personId
-      ? {
-          ...p,
-          weekly: JSON.parse(s.weekly),
-          overrides: JSON.parse(s.overrides),
-        }
-      : p
-  );
-  const next: Meetup = { ...m, people };
-  if (m.scenario === "oneoff" && s.candidates !== undefined) {
-    next.candidates = JSON.parse(s.candidates);
-    if (s.from) next.from = s.from;
-    if (s.to) next.to = s.to;
-  }
-  return next;
 }

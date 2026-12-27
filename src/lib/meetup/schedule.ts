@@ -64,10 +64,6 @@ export function availabilityOn(
   return p.weekly[weeklyKey(weekday(date), slot)] ?? null;
 }
 
-export function isOverridden(p: Person, date: DateStr, slot: number): boolean {
-  return Boolean(p.overrides[date]?.[slot]);
-}
-
 const RANK: Record<Status, number> = { yes: 0, maybe: 1, unset: 2, no: 3 };
 
 /** 一段連續時間的狀態：有一格不行就不行，否則有還沒填就還沒填，否則有勉強就勉強。 */
@@ -101,6 +97,11 @@ export interface Criteria {
   required: string[];
   /** 一次性聚會：只算整段都落在候選格子裡的開始時間。固定的團不用給。 */
   candidates?: CandidateCells;
+  /**
+   * 只從這些開始時間找：日期 → 格子編號（可以超過一天，例如週六的第 48 格是週日 00:00）。
+   * 主揪選的時段跨午夜時，結果仍然算在原本那一天。不給就是範圍裡每一天的每一格。
+   */
+  starts?: Record<DateStr, number[]>;
 }
 
 export interface Option {
@@ -185,9 +186,17 @@ export function allOptions(
   // 範圍有問題（太長、顛倒）就不算，由畫面用 rangeProblem 顯示說明
   if (criteria.length < 1 || rangeProblem(criteria.from, criteria.to))
     return out;
-  for (const date of datesBetween(criteria.from, criteria.to)) {
+  const plan: [DateStr, number[]][] = criteria.starts
+    ? Object.keys(criteria.starts)
+        .sort()
+        .map(d => [d, [...new Set(criteria.starts![d])].sort((a, b) => a - b)])
+    : datesBetween(criteria.from, criteria.to).map(d => [
+        d,
+        Array.from({ length: SLOTS_PER_DAY }, (_, i) => i),
+      ]);
+  for (const [date, starts] of plan) {
     let prev: Option | null = null;
-    for (let start = 0; start < SLOTS_PER_DAY; start++) {
+    for (const start of starts) {
       if (
         criteria.candidates &&
         !inCandidates(criteria.candidates, date, start, criteria.length)
