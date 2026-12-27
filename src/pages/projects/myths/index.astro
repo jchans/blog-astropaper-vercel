@@ -8,6 +8,7 @@ import { aiNote } from "@/utils/authors";
 import { norse } from "@/data/guides/myths/norse";
 import { japan } from "@/data/guides/myths/japan";
 import { greece } from "@/data/guides/myths/greece";
+import { china } from "@/data/guides/myths/china";
 import { pageHref, type Guide } from "@/data/guides/types";
 
 type Branch = { name: string; note: string; guide?: Guide };
@@ -15,7 +16,7 @@ const branches: Branch[] = [
   { name: "北歐", note: norse.tagline, guide: norse },
   { name: "日本", note: japan.tagline, guide: japan },
   { name: "希臘", note: greece.tagline, guide: greece },
-  { name: "中國", note: "《山海經》《楚辭》《淮南子》（製作中）" },
+  { name: "中國", note: china.tagline, guide: china },
   { name: "台灣原住民族", note: "依族別整理（製作中）" },
 ];
 const link = "underline decoration-dashed underline-offset-4 hover:text-accent";

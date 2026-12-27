@@ -1,0 +1,83 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { china } from "@/data/guides/myths/china";
+import { S, ws, zw } from "@/data/guides/myths/china/sources";
+
+type Work = { name: string; when: string; what: string };
+const works: Work[] = [
+  {
+    name: "《山海經》",
+    when: "戰國到漢代陸續編成，不是一時一人的作品",
+    what: "記山川、物產、遠方的國家和怪異的神。分〈山經〉（依山脈分五區）和〈海經〉〈大荒經〉等，篇數的算法有幾種。精衛、夸父、刑天、西王母都出自這裡。現存最早的注本是東晉郭璞注。",
+  },
+  {
+    name: "《楚辭》",
+    when: "戰國楚國的詩，西漢劉向編成",
+    what: "以屈原為代表。〈天問〉是一連串問句，問天地怎麼開始、女媧、羿、鯀等，只有問題沒有答案。東漢王逸的《楚辭章句》是現存最早的注本，很多故事的細節是在注裡才出現。",
+  },
+  {
+    name: "《淮南子》",
+    when: "西漢，前 139 年獻給漢武帝",
+    what: "淮南王劉安和門客編的書，《漢書‧藝文志》歸入雜家。女媧補天、嫦娥奔月在〈覽冥訓〉，共工觸不周山在〈天文訓〉，羿射十日在〈本經訓〉。",
+  },
+  {
+    name: "《尚書‧堯典》",
+    when: "成書年代有爭議，學界多認為不是堯時的文獻",
+    what: "堯派鯀治水九年失敗的記載。寫的是人間君臣，沒有神怪，常拿來和《山海經》的鯀對照。",
+  },
+  {
+    name: "《風俗通義》",
+    when: "東漢末，應劭撰",
+    what: "原書 30 卷，今存 10 卷。女媧摶土造人不在今本，是宋代《太平御覽》卷 78 引用的佚文。",
+  },
+  {
+    name: "徐整《三五曆紀》《五運歷年紀》",
+    when: "三國吳，原書已佚",
+    what: "盤古的故事最早出自這兩本書，靠唐代《藝文類聚》、清代《繹史》等書的引文流傳。",
+  },
+  {
+    name: "《列子》",
+    when: "題戰國列禦寇；今本有魏晉人偽作的說法",
+    what: "〈湯問〉有女媧補天和共工觸山，而且把兩件事接在一起。引用時要注意成書年代的爭議。",
+  },
+  {
+    name: "《搜神記》《述異記》",
+    when: "東晉干寶；南朝梁任昉（作者有唐宋人偽託的說法）",
+    what: "志怪小說。《述異記》稱盤古為「天地萬物之祖」。",
+  },
+];
+const sec = [
+  zw("山海經"),
+  ws("山海經"),
+  zw("楚辭"),
+  zw("楚辭章句"),
+  zw("淮南子"),
+  zw("堯典"),
+  zw("風俗通義"),
+  zw("盤古"),
+  zw("藝文類聚"),
+  zw("繹史"),
+  zw("搜神記"),
+  zw("述異記 (任昉)", "述異記"),
+  zw("太平御覽"),
+  S.lu,
+];
+---
+
+<GuideLayout guide={china} page="texts" sources={sec}>
+  <p class="mt-6 leading-relaxed">
+    中國神話沒有一本「神話書」。下面是主要的來源，大致照年代排；年代多是學者的推定，有爭議的地方寫在年代欄。很多故事今天只能從後代類書（例如唐代《藝文類聚》、宋代《太平御覽》）引用的片段讀到，原書已經失傳。
+  </p>
+
+  <ul class="mt-4 space-y-3">
+    {
+      works.map(w => (
+        <li class="rounded-xl border border-border p-4 text-sm leading-relaxed">
+          <p class="text-base font-semibold text-accent">{w.name}</p>
+          <p class="opacity-90">{w.when}</p>
+          <p class="mt-1">{w.what}</p>
+        </li>
+      ))
+    }
+  </ul>
+</GuideLayout>

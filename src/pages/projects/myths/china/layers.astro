@@ -1,0 +1,140 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { china } from "@/data/guides/myths/china";
+import { S, moe, rel, ws } from "@/data/guides/myths/china/sources";
+
+const sec = {
+  dao: [
+    rel(364, "道教"),
+    rel(309, "老子"),
+    rel(243, "太上老君"),
+    rel(234, "三清道祖"),
+    ws("宋史/卷104", "《宋史》卷 104"),
+    rel(270, "瑤池金母"),
+  ],
+  novel: [moe("西遊記"), S.xiyou, S.yuXiyou, moe("封神演義")],
+  folk: [rel(237, "哪吒"), rel(229, "二郎神"), moe("齊天大聖"), S.ccu],
+};
+const rows: [string, string, string, string][] = [
+  [
+    "上古神話",
+    "戰國到漢代",
+    "《山海經》《楚辭》《淮南子》",
+    "西王母（怪神）、女媧、伏羲、羿、燭龍",
+  ],
+  [
+    "道教神祇",
+    "東漢末以後",
+    "道教經典、朝廷封號",
+    "三清、太上老君、玉皇大帝、瑤池金母",
+  ],
+  [
+    "明代小說",
+    "16 世紀以後",
+    "《西遊記》《封神演義》",
+    "孫悟空、哪吒、二郎神楊戩、姜子牙",
+  ],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+---
+
+<GuideLayout guide={china} page="layers" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    現在說到「中國的神」，常把三種來源混在一起：上古文獻裡的神、道教的神，和明代小說裡的神仙。它們的年代和性質不同，這一頁分開介紹。信仰的部分只寫內政部全國宗教資訊網等官方資料怎麼說。
+  </p>
+
+  <div class="mt-4 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th class={th}>層次</th>
+          <th class={th}>年代</th>
+          <th class={th}>來源</th>
+          <th class={th}>例子</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map(r => (
+            <tr>
+              {r.map(c => (
+                <td class={td}>{c}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-sm opacity-90">
+    這是方便理解的分法；同一位神可能跨好幾層，例如西王母。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="dao"
+      title="道教的神"
+      summary="東漢末以後形成的宗教"
+      open
+      sources={sec.dao}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          全國宗教資訊網說，學界多認為東漢末的五斗米道、太平道是道教教團的開端，比《山海經》等上古文獻晚。
+        </li>
+        <li>
+          太上老君是老子的神格化。朝廷祭祀老子始於東漢桓帝；這個稱號從什麼時候開始，全國宗教資訊網的兩個條目說法不同（東漢或宋代）。
+        </li>
+        <li>
+          三清是元始天尊、靈寶天尊、道德天尊；「三清」在六朝時原本指玉清、上清、太清三個仙境。
+        </li>
+        <li>
+          玉皇大帝的地位在宋代提升：《宋史》記載宋真宗在 1015
+          年上「玉皇大帝」聖號，宋徽宗在 1116 年加上「昊天」。
+        </li>
+        <li>西王母後來被稱為瑤池金母、王母娘娘。</li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="novel"
+      title="明代小說"
+      summary="《西遊記》《封神演義》"
+      sources={sec.novel}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          《西遊記》：一百回。現存明刻本沒有署作者名，胡適、魯迅根據明末《淮安府志》主張是吳承恩，作者一直有爭議。現存最早的世德堂本刊於
+          1592 年。它是在民間長期流傳的唐僧取經故事上寫成的。
+        </li>
+        <li>
+          《封神演義》：明代的神怪小說，作者有許仲琳、陸西星兩說，以《武王伐紂平話》為基礎。
+        </li>
+        <li>
+          暨南大學的文章說，《西遊記》不是一位作家的個人創作，是長期流傳累積成的。書裡人物的來源也很雜，例如哪吒最早出現在佛經、二郎神原本指李冰父子（見下）；這些都不是上古神話本身。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="folk"
+      title="從小說回到信仰"
+      summary="哪吒、二郎神、齊天大聖"
+      sources={sec.folk}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          哪吒：全國宗教資訊網說最早出現在佛經，後來經《西遊記》《封神演義》等小說推廣；在台灣俗稱太子爺、三太子。
+        </li>
+        <li>
+          二郎神：最早指蜀郡守李冰父子，後來被寫進《西遊記》《封神演義》成為楊戩；全國宗教資訊網說台灣奉祀的大多是小說裡的楊戩。
+        </li>
+        <li>
+          齊天大聖：教育部辭典說是《西遊記》裡孫悟空的稱號。中正大學校園電子報報導過嘉義專門供奉齊天大聖的廟。
+        </li>
+      </ul>
+    </GuideSection>
+  </div>
+</GuideLayout>

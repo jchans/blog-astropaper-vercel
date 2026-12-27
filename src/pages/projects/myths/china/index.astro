@@ -1,0 +1,73 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { china } from "@/data/guides/myths/china";
+import { pageHref } from "@/data/guides/types";
+import { photos } from "@/data/guides/myths/china/images";
+import { S, zw } from "@/data/guides/myths/china/sources";
+
+const sources = [S.lu, S.maodun, zw("古史辨派"), S.pediaMyth];
+const facts: [string, string][] = [
+  [
+    "沒有一本經典",
+    "中國沒有一部把神話從頭講到尾的書。故事散在《山海經》《楚辭》《淮南子》等不同年代、不同性質的書裡，很多只剩後代類書引用的片段。",
+  ],
+  [
+    "年代差很多",
+    "常說「盤古開天」在最前面，但盤古在文獻裡要到三國才出現；女媧在戰國的〈天問〉就有了。故事的先後和書的先後不一樣。",
+  ],
+  [
+    "神話變成古史",
+    "很多神話後來被改寫成帝王的歷史。學者常用「神話歷史化」來說明為什麼中國神話只剩片段，例如顧頡剛的「層累地造成的古史」、茅盾的看法。",
+  ],
+  [
+    "分開三個層次",
+    "上古文獻裡的神、東漢以後道教的神、明代小說《西遊記》《封神演義》裡的神，來源和年代都不同，這裡分開介紹。",
+  ],
+];
+const card =
+  "block rounded-xl border border-border p-4 hover:border-accent hover:text-accent";
+---
+
+<GuideLayout guide={china} page="" sources={sources}>
+  <div class="mt-6 grid gap-6 md:grid-cols-[1fr_14rem] md:items-start">
+    <div class="leading-relaxed">
+      <p>
+        中國神話講天地怎麼開始、女媧補天造人、后羿射日、嫦娥奔月、大禹治水這些故事。大家多半從小聽過，但這些故事其實不是出自同一本書：有的出自戰國的詩，有的出自西漢的哲學書，有的只見於唐宋類書引用的佚文。
+      </p>
+      <p class="mt-2">
+        這裡每個故事都寫出最早的出處和年代，不同書說法不同的地方並列出來；上古神話、道教神祇和後世小說分開標示。
+      </p>
+      <p class="mt-2">
+        古籍原文引自中文維基文庫，只引短句。宗教信仰的部分只寫官方資料怎麼說，不評價信仰。
+      </p>
+    </div>
+    <Photo photo={photos.fuxi} base="/projects/myths/china/img/" eager />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">先知道這幾件事</h2>
+  <dl class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      facts.map(([k, v]) => (
+        <div class="rounded-xl border border-border p-4">
+          <dt class="font-semibold text-accent">{k}</dt>
+          <dd class="mt-1 text-sm leading-relaxed">{v}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2 class="mt-8 text-xl font-semibold">各頁</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      china.pages.slice(1).map(p => (
+        <li>
+          <a class={card} href={pageHref(china, p.slug)}>
+            <span class="font-semibold">{p.title}</span>
+            <span class="mt-1 block text-sm opacity-90">{p.summary}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</GuideLayout>

@@ -1,0 +1,150 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import Photo from "@/components/guide/Photo.astro";
+import { china } from "@/data/guides/myths/china";
+import { photos } from "@/data/guides/myths/china/images";
+import { S, moe, ws } from "@/data/guides/myths/china/sources";
+
+const sec = {
+  xwm: [
+    ws("山海經/西山經", "《山海經‧西山經》"),
+    ws("山海經/大荒西經", "《山海經‧大荒西經》"),
+    ws("漢武帝內傳", "《漢武帝內傳》"),
+    moe("西王母"),
+  ],
+  fuxi: [S.sinicaWu, ws("獨異志", "《獨異志》"), moe("女媧"), moe("伏羲")],
+  huang: [
+    ws("山海經/大荒北經", "《山海經‧大荒北經》"),
+    ws("山海經/大荒東經", "《山海經‧大荒東經》"),
+    ws("史記/卷001", "《史記‧五帝本紀》"),
+  ],
+  yan: [
+    ws("史記/卷001", "《史記‧五帝本紀》"),
+    ws("山海經/海內經", "《山海經‧海內經》"),
+    ws("淮南子/天文訓", "《淮南子‧天文訓》"),
+    moe("炎帝"),
+  ],
+  jun: [
+    ws("山海經/大荒南經", "《山海經‧大荒南經》"),
+    ws("山海經/大荒西經", "《山海經‧大荒西經》"),
+    ws("山海經/海內經", "《山海經‧海內經》"),
+  ],
+  zhulong: [
+    ws("山海經/大荒北經", "《山海經‧大荒北經》"),
+    ws("山海經/海外北經", "《山海經‧海外北經》"),
+  ],
+  four: [
+    ws("山海經/海外東經", "《山海經‧海外東經》"),
+    ws("山海經/海外南經", "《山海經‧海外南經》"),
+    ws("山海經/海外西經", "《山海經‧海外西經》"),
+    ws("山海經/海外北經", "《山海經‧海外北經》"),
+    ws("淮南子/天文訓", "《淮南子‧天文訓》"),
+  ],
+};
+const q = "border-l-4 border-accent pl-3";
+---
+
+<GuideLayout guide={china} page="gods" sources={Object.values(sec).flat()}>
+  <p class="mt-6 leading-relaxed">
+    這一頁是先秦到漢代文獻裡的神。它們沒有一個統一的家族譜，不同的書常把同一位神寫成不同的樣子；後來有些被道教吸收，有些被寫成古代帝王（見「三個層次」）。
+  </p>
+
+  <div class="mt-4">
+    <GuideSection
+      id="xiwangmu"
+      title="西王母"
+      summary="從怪神到女仙"
+      open
+      sources={sec.xwm}
+    >
+      <div class="grid gap-4 sm:grid-cols-[1fr_12rem] sm:items-start">
+        <div>
+          <p>
+            《山海經‧西山經》說西王母住在玉山，樣子像人，有豹的尾巴、老虎的牙齒，善於長嘯，掌管天災和刑罰。〈大荒西經〉也說她戴勝、虎齒、有豹尾，住在洞穴。
+          </p>
+          <p class={q}>
+            西王母其狀如人，豹尾虎齒而善嘯
+            <span class="text-sm opacity-80"> ——《山海經‧西山經》</span>
+          </p>
+          <p>
+            到了舊題班固的《漢武帝內傳》（維基文庫收的提要認為是齊梁以前的偽作），她變成三十歲左右、「容顏絕世」的女仙。教育部辭典說她原是掌管災疫和刑罰的怪神，後來成為年老慈祥的女神，也稱王母娘娘、瑤池金母。
+          </p>
+        </div>
+        <Photo photo={photos.xiwangmu} base="/projects/myths/china/img/" />
+      </div>
+    </GuideSection>
+
+    <GuideSection
+      id="fuxi"
+      title="伏羲和女媧"
+      summary="人首蛇身的一對"
+      sources={sec.fuxi}
+    >
+      <p>
+        漢代山東武氏祠的畫像石裡，伏羲和女媧都是人首蛇身、蛇身交纏，女媧拿規、伏羲拿矩，排在古代帝王圖的開頭（中研院歷史文物陳列館）。唐代的絹畫也是這樣的構圖（見「總覽」的圖）。
+      </p>
+      <p>
+        兩人是兄妹還是夫妻？漢代畫像只畫出成對、交纏的樣子，沒有文字說明。明確寫成兄妹成婚的是唐代的《獨異志》：天地剛開時只有「女媧兄妹」二人，在崑崙山上議定結為夫妻；但這段沒有寫出伏羲的名字。現代的教育部辭典寫女媧「與伏羲為兄妹」。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="huangdi"
+      title="黃帝和蚩尤"
+      summary="應龍、旱魃和人間的戰爭"
+      sources={sec.huang}
+    >
+      <p>
+        《山海經‧大荒北經》：蚩尤造兵器攻打黃帝，黃帝派應龍在冀州的原野迎戰。應龍蓄水，蚩尤請風伯雨師颳起大風雨；黃帝降下天女「魃」，雨停了，殺了蚩尤。魃回不了天上，她住的地方就不下雨。
+      </p>
+      <p>
+        同一部書的〈大荒東經〉另說是應龍殺了蚩尤和夸父。《史記‧五帝本紀》則把黃帝寫成人間的帝王，蚩尤作亂、被黃帝擒殺，沒有應龍和魃。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="yandi"
+      title="炎帝"
+      summary="神農、火德之帝"
+      sources={sec.yan}
+    >
+      <p>
+        《史記‧五帝本紀》說黃帝和炎帝在阪泉之野作戰。《山海經‧海內經》列出炎帝的後代，往下傳到祝融、共工。《淮南子‧天文訓》把炎帝配在南方、屬火。教育部辭典說炎帝就是傳說中的神農氏。精衛是炎帝的小女兒（見「故事」）。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="dijun"
+      title="帝俊"
+      summary="幾乎只出現在《山海經》"
+      sources={sec.jun}
+    >
+      <p>
+        帝俊幾乎只出現在《山海經》裡：〈大荒南經〉說他的妻子羲和生了十個太陽，〈大荒西經〉說另一位妻子常羲生了十二個月亮，〈海內經〉說他賜給羿弓箭，讓羿去解救下界。很多國族都說是帝俊的後代。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="zhulong"
+      title="燭龍"
+      summary="睜眼是白天、閉眼是黑夜"
+      sources={sec.zhulong}
+    >
+      <p>
+        《山海經‧大荒北經》說章尾山有一位神，人面蛇身、全身赤紅，閉眼天就黑、睜眼天就亮，叫燭龍。〈海外北經〉的版本叫「燭陰」，是鍾山的神，身長千里。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="four"
+      title="四方的神"
+      summary="句芒、祝融、蓐收、禺彊"
+      sources={sec.four}
+    >
+      <p>
+        《山海經》〈海外〉四經各記一位方位神：東方句芒（鳥身人面）、南方祝融（獸身人面）、西方蓐收（左耳有蛇）、北方禺彊（人面鳥身），都乘著兩條龍。西漢的《淮南子‧天文訓》用五行把五方的帝和輔佐的神配成一套，但南方、北方的輔佐神寫成朱明、玄冥，和《山海經》不同。
+      </p>
+    </GuideSection>
+  </div>
+</GuideLayout>

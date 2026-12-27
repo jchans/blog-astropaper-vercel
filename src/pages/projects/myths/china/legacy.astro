@@ -1,0 +1,106 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { china } from "@/data/guides/myths/china";
+import { S, pedia, rel, zw } from "@/data/guides/myths/china/sources";
+
+const sec = {
+  study: [zw("古史辨派"), S.maodun, S.lu, S.pediaMyth],
+  festival: [pedia("端午節"), pedia("屈原"), pedia("楚辭"), pedia("中秋節")],
+  taiwan: [S.butian, rel(270, "瑤池金母"), S.cihui],
+  moon: [S.nssdc],
+  adapt: [S.nezha, S.wukong],
+};
+---
+
+<GuideLayout guide={china} page="legacy" sources={Object.values(sec).flat()}>
+  <div class="mt-6">
+    <GuideSection
+      id="study"
+      title="神話研究"
+      summary="神話歷史化、層累的古史"
+      open
+      sources={sec.study}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          1923
+          年，顧頡剛提出「層累地造成的中國古史」：時代越後，傳說的古史就越長。這派學者被稱為「古史辨派」，也被批評是拿神話代替歷史。
+        </li>
+        <li>
+          茅盾 1929
+          年出版《中國神話研究ABC》。澎湃新聞的介紹說，在他看來，中國的原始神話在流傳中逐漸被歷史化、文學化，甚至哲學化。
+        </li>
+        <li>
+          呂宗力的文章說，宋代以後的私家上古史把盤古神話歷史化，把盤古當成中國第一位帝王。文章也提到，西方漢學界曾流行「中國沒有創世神話」的看法，有學者認為這個說法本身是迷思。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="festival"
+      title="節日"
+      summary="端午和屈原"
+      sources={sec.festival}
+    >
+      <p>
+        教育部的辭典說，相傳屈原在農曆五月五日投汨羅江，後人為了紀念他而包粽子、划龍舟。屈原是《楚辭》的主要作者，〈天問〉就是他的作品。
+      </p>
+      <p>
+        中秋節和嫦娥的關係常被提到，但教育部辭典的「中秋節」條沒有提嫦娥；這兩者從什麼時候結合，這次沒有查到可靠的來源。
+      </p>
+    </GuideSection>
+
+    <GuideSection
+      id="taiwan"
+      title="台灣的信仰"
+      summary="女媧娘娘、瑤池金母"
+      sources={sec.taiwan}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          文化部國家文化記憶庫說，宜蘭壯圍的大福補天宮是台灣少數以女媧娘娘為主神的廟，1851
+          年集資興建。
+        </li>
+        <li>
+          全國宗教資訊網說瑤池金母也就是西王母；內政部的臺灣宗教文化地圖說，台灣的瑤池金母信仰在
+          1949 年從花蓮興起，以「慈惠堂」為名的廟都主祀瑤池金母。
+        </li>
+      </ul>
+    </GuideSection>
+
+    <GuideSection
+      id="moon"
+      title="探月計畫"
+      summary="嫦娥號"
+      sources={sec.moon}
+    >
+      <p>
+        中國的探月計畫用「嫦娥」命名：NASA 的探月年表記載，嫦娥一號在 2007 年 10
+        月 24 日發射，嫦娥三號在 2013 年 12 月 1 日發射，載著著陸器和月球車。
+      </p>
+    </GuideSection>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">現代的改編</h2>
+  <div class="mt-2">
+    <GuideSection
+      id="adapt"
+      title="電影和遊戲"
+      summary="多半改編自明代小說"
+      sources={sec.adapt}
+    >
+      <ul class="list-disc pl-5">
+        <li>
+          動畫電影《哪吒之魔童鬧海》：Reuters 報導，2025 年 2
+          月成為全球票房最高的動畫片，故事取材自《封神演義》。
+        </li>
+        <li>
+          電玩《黑神話：悟空》：AFP 報導，2024 年 8
+          月上市、三天賣出一千萬套，靈感來自《西遊記》。
+        </li>
+      </ul>
+      <p class="text-sm opacity-90">這兩部改編的都是明代小說，不是上古神話。</p>
+    </GuideSection>
+  </div>
+</GuideLayout>

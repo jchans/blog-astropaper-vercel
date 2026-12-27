@@ -1,0 +1,63 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import { china } from "@/data/guides/myths/china";
+import { moe, rel, ws } from "@/data/guides/myths/china/sources";
+
+const names: [string, string, string][] = [
+  ["伏羲", "伏犧、庖羲、庖犧", "教育部辭典"],
+  [
+    "嫦娥",
+    "姮娥、恒我、常娥",
+    "漢代避漢文帝劉恆的名諱，改「姮」為「嫦」（教育部辭典）",
+  ],
+  ["羿", "后羿", "射日的羿和夏代有窮國的后羿是不是同一人，說法不一"],
+  ["西王母", "王母、王母娘娘、瑤池金母", "後兩個是後來的稱呼"],
+  ["燭龍", "燭陰、燭九陰", "《山海經》〈大荒北經〉〈海外北經〉"],
+  ["少昊", "少皞", "〈西山經〉作少昊"],
+  ["魃", "女魃、旱魃", "《山海經‧大荒北經》"],
+  ["刑天", "形天", "《山海經‧海外西經》的異文"],
+  ["玉皇大帝", "玉帝、玉皇上帝、天公", "教育部辭典、全國宗教資訊網"],
+  ["太上老君", "老君、道德天尊、混元老君", "全國宗教資訊網"],
+];
+const th = "border-b border-border px-2 py-1.5 text-left font-semibold";
+const td = "border-b border-border px-2 py-1.5 align-top";
+const src = [
+  moe("伏羲"),
+  moe("姮娥"),
+  moe("后羿"),
+  moe("西王母"),
+  moe("玉皇大帝"),
+  rel(243, "太上老君"),
+  ws("山海經/大荒北經", "《山海經‧大荒北經》"),
+  ws("山海經/海外西經", "《山海經‧海外西經》"),
+  ws("山海經/西山經", "《山海經‧西山經》"),
+];
+---
+
+<GuideLayout guide={china} page="names" sources={src}>
+  <p class="mt-6 leading-relaxed">
+    中國神話的名字本來就是中文，不用翻譯；但同一位神在不同的書、不同的時代常有不同的寫法。下面列出這個網站用的寫法和常見的異寫。
+  </p>
+  <div class="mt-4 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr>
+          <th class={th}>這裡的寫法</th>
+          <th class={th}>其他寫法</th>
+          <th class={th}>說明</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          names.map(([a, b, c]) => (
+            <tr>
+              <td class={td}>{a}</td>
+              <td class={td}>{b}</td>
+              <td class={td}>{c}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</GuideLayout>
