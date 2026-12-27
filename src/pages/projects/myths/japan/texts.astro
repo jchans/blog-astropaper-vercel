@@ -14,7 +14,7 @@ const sec = {
     S.aichiShinpukuji,
   ],
   shoki: [S.kbShoki, S.kbToneri, S.kokuIssho, S.ndlIssho, S.kokuArticle],
-  diff: [S.kokuKojiki, S.kbKojiki],
+  diff: [S.kokuKojiki, S.kokuArticle, S.kbKojiki],
   other: [S.kbFudoki, S.kbIzumoFudoki, S.kbKogo, S.kbKuji],
 };
 const cmp: [string, string, string][] = [
@@ -79,7 +79,7 @@ const td = "border-b border-border px-2 py-1.5 align-top";
           照序文的說法，天武天皇命稗田阿禮誦習天皇的系譜和古老的傳說，後來元明天皇命太安萬侶撰錄成書。稗田阿禮只出現在序文裡。
         </li>
         <li>
-          國學院大學的文章說，這本書寫出天皇家和各氏族的關係，但完成後沒有廣泛被閱讀的痕跡。
+          國學院大學的文章說，這本書完成後沒有廣泛被閱讀的痕跡；它為什麼而寫有幾種看法，見下面「兩本書為什麼不一樣」。
         </li>
         <li>江戶後期起有人懷疑它是偽書，但學界大多不接受。</li>
         <li>
@@ -113,14 +113,14 @@ const td = "border-b border-border px-2 py-1.5 align-top";
     <GuideSection
       id="diff"
       title="兩本書為什麼不一樣"
-      summary="有說法，但不要當定論"
+      summary="有幾種看法，沒有定論"
       sources={sec.diff}
     >
       <p>
         國學院大學的介紹說，《古事記》把各段排成一貫的脈絡，《日本書紀》則包含很多異傳。日本大百科全書也說，兩本書的神代說法差到「很難想成是同一件事」。
       </p>
       <p>
-        常聽到的說法是「《古事記》是宮廷內部用的，《日本書紀》是寫給外國看的」，但這次只在觀光和一般網站看到，沒有找到辭典或學術來源的原文，所以這裡不採用。
+        國學院大學谷口雅博的文章並列了幾種看法：《日本書紀》仿照中國的史書，用漢文、照時間順序寫，「設想在中國也能讀」；《古事記》用變形的漢文記下日本的古語，是「寫給國內」的文章。《古事記》完成後沒有廣泛被讀的痕跡，有人說是因為它是宮中內部的私人文書；也有人說，它重視氏族的系譜，是為了寫明天皇家和各氏族的關係、確立以天皇為中心的體制。同一篇文章也說，《古事記》編成的用意和性質，還有很多不清楚的地方。
       </p>
       <p>
         具體的差異見「故事」：例如《日本書紀》正文裡伊邪那美沒有死，也沒有黃泉國；因幡白兔、大國主在根之國的考驗，只在《古事記》。
