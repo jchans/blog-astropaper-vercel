@@ -1,0 +1,158 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import CardFigure from "@/components/guide/magic/CardFigure.astro";
+import { magic } from "@/data/guides/magic";
+import { serraAngelDom } from "@/data/guides/magic/cards";
+import { pageHref } from "@/data/guides/types";
+
+const sources = [
+  {
+    label: "維基百科：Magic: The Gathering",
+    url: "https://en.wikipedia.org/wiki/Magic:_The_Gathering",
+  },
+  {
+    label: "維基百科：Richard Garfield",
+    url: "https://en.wikipedia.org/wiki/Richard_Garfield",
+  },
+  {
+    label: "官方：How to Play",
+    url: "https://magic.wizards.com/en/how-to-play",
+  },
+  {
+    label: "官方綜合規則（2026-11-06 生效版）",
+    url: "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt",
+  },
+  {
+    label: "官方繁體中文《基本規則手冊》（2014）",
+    url: "https://media.wizards.com/images/magic/resources/rules/CT_MTGM14_Rulebook_Web.pdf",
+  },
+  {
+    label: "維基百科：Magic: The Gathering Arena",
+    url: "https://en.wikipedia.org/wiki/Magic:_The_Gathering_Arena",
+  },
+  {
+    label: "官方：2024 年產品語言調整",
+    url: "https://magic.wizards.com/en/news/announcements/changes-to-magic-product-languages-in-2024",
+  },
+  {
+    label: "官方：Foundations 新手盒內容",
+    url: "https://magic.wizards.com/en/news/feature/foundations-beginner-box-contents",
+  },
+  {
+    label: "WPN：Friday Night Magic",
+    url: "https://wpn.wizards.com/en/event/friday-night-magic-secrets-of-strixhaven",
+  },
+  { label: "官方店家和賽事查詢", url: "https://locator.wizards.com/" },
+];
+const basics = [
+  {
+    h: "你是一位法師",
+    p: "遊戲裡的玩家是「鵬洛客」（planeswalker），能在不同世界之間旅行的法師。每人一開始有 20 點生命。",
+  },
+  {
+    h: "地是資源",
+    p: "每回合可以下一張「地」，橫置地產生「魔法力」（mana），用來施放生物和咒語。",
+  },
+  {
+    h: "五種顏色",
+    p: "白、藍、黑、紅、綠各有個性和擅長的事。多數牌組選一到兩色。",
+  },
+  {
+    h: "自己組牌",
+    p: "從自己收集的牌裡挑 60 張組成牌組。同一套規則，有很多種玩法（賽制）。",
+  },
+];
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<GuideLayout guide={magic} page="" sources={sources}>
+  <div class="prose mt-6 max-w-3xl">
+    <p>
+      魔法風雲會（<span lang="en">Magic: The Gathering</span
+      >）是一款集換式卡牌遊戲：每個人用自己收集、自己組的牌組對戰。它由數學家
+      Richard Garfield 設計，1993 年由美國的 Wizards of the Coast
+      出版。維基百科稱它是第一款集換式卡牌遊戲。中國大陸叫它「萬智牌」。
+    </p>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">一分鐘看懂</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      basics.map((b, i) => (
+        <li class="rounded-xl border border-border bg-muted/40 p-4">
+          <p class="font-semibold text-accent">
+            {i + 1}. {b.h}
+          </p>
+          <p class="mt-1 text-sm leading-relaxed">{b.p}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-3 text-sm">
+    把對手的生命打到 0 就贏了。另外，對手要抽牌時牌庫已經沒牌、累積 10
+    個中毒指示物，或是牌上寫你贏了，也會分出勝負。
+  </p>
+
+  <div class="mt-8 grid items-start gap-5 sm:grid-cols-[1fr_14rem]">
+    <div class="prose max-w-none">
+      <h2>一張牌長這樣</h2>
+      <p>
+        右邊是「撒拉天使」（<span lang="en">Serra Angel</span
+        >）：五點魔法力（其中兩點要白色）、會飛的 4/4
+        天使。第一版就有這張牌，這是 2018 年重印的版本。
+      </p>
+      <p>
+        名稱、費用、類別、規則文字、力量和防禦力各在哪裡，<a
+          href={pageHref(magic, "play") + "#read-a-card"}>「怎麼玩」</a
+        >一頁有逐項解說。
+      </p>
+    </div>
+    <CardFigure card={serraAngelDom} class="mx-auto w-56" eager />
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">現在怎麼開始</h2>
+  <ul class="mt-3 space-y-3 text-sm leading-relaxed">
+    <li class="rounded-xl border border-border p-4">
+      <p class="font-semibold text-accent">先在電腦或手機上玩：MTG Arena</p>
+      官方的數位版，免費下載（有內購），會一步步教你玩。2019 年 9 月正式推出，2021
+      年 3 月有了手機版。依 2024 年的官方公告，它支援的語言沒有中文。
+    </li>
+    <li class="rounded-xl border border-border p-4">
+      <p class="font-semibold text-accent">買一盒新手盒</p>
+      官方說 2024 年 Foundations 系列的新手盒（<span lang="en"
+        >Beginner Box</span
+      >）就是設計來教人玩的，會一回合一回合帶你打完第一場。繁體中文版實體卡 2022
+      年起停產，台灣買得到的多半是英文版。
+    </li>
+    <li class="rounded-xl border border-border p-4">
+      <p class="font-semibold text-accent">到店家玩</p>
+      很多店家每週五有「Friday Night Magic」聚會，賽制由店家決定。附近的店家和活動可以在官方的<a
+        class={link}
+        href="https://locator.wizards.com/">店家和賽事查詢</a
+      >找。
+    </li>
+  </ul>
+
+  <h2 class="mt-8 text-xl font-semibold">這裡有什麼</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      magic.pages
+        .filter(p => p.slug)
+        .map(p => (
+          <li>
+            <a
+              href={pageHref(magic, p.slug)}
+              class="block h-full rounded-xl border border-border bg-muted/40 p-4 hover:border-accent"
+            >
+              <span class="block font-semibold text-accent">{p.title}</span>
+              <span class="mt-0.5 block text-sm">{p.summary}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+
+  <p class="mt-6 text-sm opacity-80">
+    用詞說明：遊戲用語盡量照官方繁體中文版的譯名（例如「魔法力」「巫術」「先驅賽」），沒有官方譯名的標「常見譯名」。人物、世界的中文名多半是玩家間的常見譯名。
+  </p>
+</GuideLayout>

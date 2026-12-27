@@ -1,0 +1,152 @@
+---
+// 五色輪：點兩個顏色，下方顯示這組雙色的名稱和特色。
+// 顏色是自己畫的色塊加文字，不用官方的法力符號。沒有 JavaScript 時，下方的表格一樣列出全部十組。
+export type WheelColor = {
+  id: string;
+  name: string;
+  en: string;
+  /** 色塊底色和文字顏色 */
+  bg: string;
+  fg: string;
+};
+export type WheelPair = {
+  /** 兩個顏色的 id，照色輪順序，例如 "WU" */
+  key: string;
+  name: string;
+  en: string;
+  desc: string;
+};
+
+export interface Props {
+  colors: WheelColor[];
+  pairs: WheelPair[];
+}
+
+const { colors, pairs } = Astro.props;
+const pos = colors.map((_, i) => {
+  const a = ((-90 + 72 * i) * Math.PI) / 180;
+  return { x: 50 + 38 * Math.cos(a), y: 50 + 38 * Math.sin(a) };
+});
+const lines = colors.flatMap((c, i) =>
+  colors.slice(i + 1).map((d, k) => {
+    const j = i + 1 + k;
+    const ally = j - i === 1 || j - i === 4;
+    return { key: c.id + d.id, a: pos[i], b: pos[j], ally };
+  })
+);
+---
+
+<div data-wheel class="mt-4 rounded-xl border border-border p-4">
+  <div class="relative mx-auto aspect-square w-full max-w-[300px]">
+    <svg
+      viewBox="0 0 100 100"
+      class="absolute inset-0 size-full"
+      aria-hidden="true"
+    >
+      {
+        lines.map(l => (
+          <line
+            data-line={l.key}
+            x1={l.a.x}
+            y1={l.a.y}
+            x2={l.b.x}
+            y2={l.b.y}
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-dasharray={l.ally ? undefined : "2 2"}
+            class="opacity-25 transition-opacity"
+          />
+        ))
+      }
+    </svg>
+    {
+      colors.map((c, i) => (
+        <button
+          type="button"
+          data-color={c.id}
+          aria-pressed="false"
+          class="absolute flex size-16 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-4 border-transparent text-base leading-tight font-bold shadow ring-1 ring-foreground/30 aria-pressed:border-accent aria-pressed:ring-2 aria-pressed:ring-background sm:size-20"
+          style={`left:${pos[i].x}%;top:${pos[i].y}%;background:${c.bg};color:${c.fg}`}
+        >
+          {c.name}
+          <span class="text-[0.65rem] font-normal">{c.en}</span>
+        </button>
+      ))
+    }
+  </div>
+  <p class="mt-2 text-center text-xs opacity-80">
+    實線相連的是相鄰的「友色」，虛線是相對的「敵色」。
+  </p>
+  <div
+    data-out
+    aria-live="polite"
+    class="mt-3 min-h-24 rounded-lg bg-muted/50 p-3 text-sm leading-relaxed"
+  >
+    點兩個顏色，看看它們組合起來是什麼樣子。
+  </div>
+  <script type="application/json" data-pairs set:html={JSON.stringify(pairs)} />
+</div>
+
+<script>
+  type Pair = { key: string; name: string; en: string; desc: string };
+
+  function setup() {
+    document.querySelectorAll<HTMLElement>("[data-wheel]").forEach(root => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = "1";
+      const pairs: Pair[] = JSON.parse(
+        root.querySelector("[data-pairs]")?.textContent ?? "[]"
+      );
+      const buttons = [
+        ...root.querySelectorAll<HTMLButtonElement>("[data-color]"),
+      ];
+      const order = buttons.map(b => b.dataset.color ?? "");
+      const out = root.querySelector<HTMLElement>("[data-out]")!;
+      let picked: string[] = [];
+
+      const render = () => {
+        buttons.forEach(b =>
+          b.setAttribute(
+            "aria-pressed",
+            String(picked.includes(b.dataset.color ?? ""))
+          )
+        );
+        const key = [...picked]
+          .sort((a, b) => order.indexOf(a) - order.indexOf(b))
+          .join("");
+        root.querySelectorAll<SVGLineElement>("[data-line]").forEach(l => {
+          l.classList.toggle("opacity-25", l.dataset.line !== key);
+          l.classList.toggle("opacity-100", l.dataset.line === key);
+        });
+        out.replaceChildren();
+        if (picked.length < 2) {
+          out.textContent =
+            picked.length === 0
+              ? "點兩個顏色，看看它們組合起來是什麼樣子。"
+              : "再點一個顏色。";
+          return;
+        }
+        const p = pairs.find(x => x.key === key);
+        if (!p) return;
+        const h = document.createElement("p");
+        h.className = "font-semibold text-accent";
+        h.textContent = `${p.name}（${p.en}）`;
+        const d = document.createElement("p");
+        d.className = "mt-1";
+        d.textContent = p.desc;
+        out.append(h, d);
+      };
+
+      buttons.forEach(b =>
+        b.addEventListener("click", () => {
+          const id = b.dataset.color ?? "";
+          if (picked.includes(id)) picked = picked.filter(x => x !== id);
+          else picked = [...picked, id].slice(-2);
+          render();
+        })
+      );
+    });
+  }
+
+  document.addEventListener("astro:page-load", setup);
+</script>

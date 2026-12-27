@@ -1,0 +1,188 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { magic } from "@/data/guides/magic";
+
+const zhwiki = {
+  label: "中文維基百科：萬智牌（魔法風雲會）",
+  url: "https://zh.wikipedia.org/zh-tw/%E4%B8%87%E6%99%BA%E7%89%8C",
+};
+const lang2022 = {
+  label: "官方：Changes to Magic Product Languages（2022-07-18）",
+  url: "https://magic.wizards.com/en/news/announcements/changes-to-magic-product-languages",
+};
+const lang2024 = {
+  label: "官方：Changes to Magic Product Languages in 2024",
+  url: "https://magic.wizards.com/en/news/announcements/changes-to-magic-product-languages-in-2024",
+};
+const icv2 = {
+  label: "ICv2：停印三種語言（2022-07-19）",
+  url: "https://icv2.com/articles/news/view/51672/wizards-coast-stops-printing-magic-the-gathering-cards-three-major-languages",
+};
+const yahoo = {
+  label: "Yahoo 新聞：繁中版停產（2022-07-19）",
+  url: "https://tw.news.yahoo.com/magic-the-gathering-023030519.html",
+};
+const kuo = {
+  label: "維基百科：Kuo Tzu-Ching",
+  url: "https://en.wikipedia.org/wiki/Kuo_Tzu-Ching",
+};
+const locator = {
+  label: "官方店家和賽事查詢",
+  url: "https://locator.wizards.com/",
+};
+const fnm = {
+  label: "WPN：Friday Night Magic",
+  url: "https://wpn.wizards.com/en/event/friday-night-magic-secrets-of-strixhaven",
+};
+const box = {
+  label: "官方：Foundations 新手盒內容",
+  url: "https://magic.wizards.com/en/news/feature/foundations-beginner-box-contents",
+};
+const arena = {
+  label: "維基百科：Magic: The Gathering Arena",
+  url: "https://en.wikipedia.org/wiki/Magic:_The_Gathering_Arena",
+};
+const tdr = {
+  label: "Tap Draw Roll：中文產品 2027 年回歸（2026-11-01）",
+  url: "https://tapdrawroll.com/2026/11/01/magic-chinese-returns-2027/",
+};
+
+const timeline = [
+  {
+    y: "1996",
+    t: "第一個繁體中文版系列《第四版》（Fourth Edition），在台灣和香港販售。",
+    s: [zhwiki],
+  },
+  { y: "1998", t: "第一個簡體中文版的核心系列《第五版》。", s: [zhwiki] },
+  {
+    y: "2004 前後",
+    t: "從 Darksteel 系列起不再出繁體中文版，簡體中文成為當時唯一的中文版。",
+    s: [zhwiki],
+  },
+  {
+    y: "2005",
+    t: "2005 年以前台灣由尖端出版代理，之後改由 Wizards of the Coast 直營。",
+    s: [zhwiki],
+  },
+  {
+    y: "2010",
+    t: "7 月的 Magic 2011（核心系列 2011）恢復繁體中文版。",
+    s: [zhwiki],
+  },
+  {
+    y: "2022",
+    t: "Wizards 7 月 18 日宣布，從 9 月的 Dominaria United 起，不再出版繁體中文、俄文、韓文的實體卡。台灣和香港的玩家改買英文版；店家的賽事支援照舊。",
+    s: [lang2022, icv2, yahoo],
+  },
+  {
+    y: "2024",
+    t: "Wizards 宣布簡體中文版也從 Bloomburrow 系列起停產，原因是銷量趕不上成本上漲。",
+    s: [lang2024],
+  },
+  {
+    y: "2026",
+    t: "有媒體報導，10 月底在北京的活動上宣布 2027 年初中文產品回歸，先出簡體中文的新手套牌；報導沒有提到繁體中文。這裡還沒找到官方公告。",
+    s: [tdr],
+  },
+];
+
+const sources = [
+  zhwiki,
+  lang2022,
+  icv2,
+  yahoo,
+  lang2024,
+  tdr,
+  kuo,
+  arena,
+  box,
+  fnm,
+  locator,
+];
+---
+
+<GuideLayout guide={magic} page="taiwan" sources={sources}>
+  <div class="prose mt-6 max-w-3xl">
+    <p>
+      在台灣，這個遊戲叫「魔法風雲會」；中國大陸叫「萬智牌」。繁體中文版斷斷續續出了二十多年，2022
+      年起停產，現在台灣玩家多半玩英文版。
+    </p>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">繁體中文版的出版史</h2>
+  <ol class="mt-3 border-l-2 border-accent/40 pl-4">
+    {
+      timeline.map(e => (
+        <li class="relative pb-4 text-sm leading-relaxed">
+          <span
+            aria-hidden="true"
+            class="absolute top-1.5 -left-[1.4rem] size-3 rounded-full bg-accent"
+          />
+          <p class="font-semibold text-accent">{e.y}</p>
+          <p>{e.t}</p>
+          <p class="text-xs">
+            {e.s.map((s, j) => (
+              <>
+                {j > 0 && "、"}
+                <a
+                  class="underline decoration-dashed underline-offset-4 hover:text-accent"
+                  href={s.url}
+                >
+                  {s.label}
+                </a>
+              </>
+            ))}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="text-xs opacity-80">
+    1996、1998、2004、2010
+    年這幾筆只有維基百科當來源，沒有找到官方公告。也有愛好者網站說繁中版從 1997
+    年的 Visions 開始，跟維基百科不同。
+  </p>
+
+  <h2 class="mt-8 text-xl font-semibold">台灣選手</h2>
+  <GuideSection
+    id="wmc-2012"
+    title="2012 年第一屆世界魔法盃：中華台北隊奪冠"
+    summary="以國家隊為單位的團體賽，第一屆由台灣隊拿下"
+    sources={[kuo]}
+    open
+  >
+    <p>
+      世界魔法盃（World Magic Cup）是各國派隊參加的比賽。據英文維基百科，2012
+      年第一屆由中華台北隊奪冠，隊員包括郭子敬（Kuo Tzu-Ching）。
+    </p>
+    <p>
+      郭子敬是台北出生的職業選手，維基百科寫他 Pro Tour 最好成績是第 10 名、11
+      次打進 Grand Prix 前八強；2015 年在台北開了遊戲店「遊戲平方」（Game
+      Square）。
+    </p>
+    <p class="text-sm opacity-80">
+      其他隊員的中文名和 Wizards 當年的官方報導，這裡沒有查到。
+    </p>
+  </GuideSection>
+
+  <h2 class="mt-8 text-xl font-semibold">在台灣怎麼開始玩</h2>
+  <ul class="mt-3 space-y-3 text-sm leading-relaxed">
+    <li class="rounded-xl border border-border p-4">
+      <p class="font-semibold text-accent">找店家</p>
+      用官方的<a
+        class="underline decoration-dashed underline-offset-4 hover:text-accent"
+        href={locator.url}>店家和賽事查詢</a
+      >，可以找到台灣有登記的店家和活動。很多店每週五有 Friday Night
+      Magic，賽制由店家決定，常是新手第一次去店裡玩的機會。
+    </li>
+    <li class="rounded-xl border border-border p-4">
+      <p class="font-semibold text-accent">英文版新手盒</p>
+      Foundations 新手盒裡有 10 副小套牌、規則說明和遊戲墊，會一回合一回合帶你打完第一場。繁中版停產，台灣買到的多半是英文版。
+    </li>
+    <li class="rounded-xl border border-border p-4">
+      <p class="font-semibold text-accent">MTG Arena</p>
+      免費的數位版，有電腦和手機版。依 2022、2024 年的官方公告，支援的語言沒有中文；最新的語言清單官方客服頁擋自動讀取，這裡沒有直接確認。
+    </li>
+  </ul>
+</GuideLayout>

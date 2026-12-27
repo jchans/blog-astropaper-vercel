@@ -1,0 +1,309 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import CardFigure from "@/components/guide/magic/CardFigure.astro";
+import { magic } from "@/data/guides/magic";
+import { serraAngelDom } from "@/data/guides/magic/cards";
+
+const cr = (r: string) => ({
+  label: `官方綜合規則 ${r}`,
+  url: "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt",
+});
+const rb = {
+  label: "官方繁體中文《基本規則手冊》（2014）",
+  url: "https://media.wizards.com/images/magic/resources/rules/CT_MTGM14_Rulebook_Web.pdf",
+};
+const htp = {
+  label: "官方：How to Play",
+  url: "https://magic.wizards.com/en/how-to-play",
+};
+
+const types = [
+  {
+    zh: "地",
+    en: "Land",
+    perm: true,
+    note: "產生魔法力的資源。每回合通常只能下一張；下地不算施放咒語。",
+  },
+  {
+    zh: "生物",
+    en: "Creature",
+    perm: true,
+    note: "替你攻擊和阻擋。右下角是力量和防禦力。",
+  },
+  {
+    zh: "瞬間",
+    en: "Instant",
+    perm: false,
+    note: "幾乎隨時都能施放，連對手的回合也可以。用完進墳墓場。",
+  },
+  {
+    zh: "巫術",
+    en: "Sorcery",
+    perm: false,
+    note: "只能在自己回合的行動階段施放。用完進墳墓場。",
+  },
+  {
+    zh: "神器",
+    en: "Artifact",
+    perm: true,
+    note: "有魔力的物品，大多沒有顏色。",
+  },
+  {
+    zh: "結界",
+    en: "Enchantment",
+    perm: true,
+    note: "持續存在的魔法。「靈氣」是貼在別的永久物上的結界。",
+  },
+  {
+    zh: "鵬洛客",
+    en: "Planeswalker",
+    perm: true,
+    note: "來幫忙的強力夥伴，帶有忠誠指示物，每回合可以用一次忠誠異能；對手可以攻擊它。",
+  },
+  {
+    zh: "戰役（常見譯名）",
+    en: "Battle",
+    perm: true,
+    note: "2023 年新增。帶防禦指示物，可以被攻擊，打到 0 就離場。",
+  },
+];
+
+const parts = [
+  { n: 1, h: "名稱", p: "左上角：Serra Angel（繁中版叫「撒拉天使」）。" },
+  {
+    n: 2,
+    h: "魔法力費用",
+    p: "右上角：一個寫著 3 的圓，加兩個白色符號。意思是總共要付 5 點魔法力，其中 2 點必須是白色，另外 3 點什麼顏色都可以。",
+  },
+  { n: 3, h: "插圖", p: "畫面對遊戲沒有影響。畫家是 Donato Giancola。" },
+  {
+    n: 4,
+    h: "類別列",
+    p: "插圖下方：Creature — Angel，表示它是生物，副類別是天使。",
+  },
+  {
+    n: 5,
+    h: "系列符號",
+    p: "類別列右邊的小圖示，代表這張牌出自 2018 年的 Dominaria 系列；顏色代表稀有度（黑色普通、銀色非普通、金色稀有、橘紅色秘稀）。",
+  },
+  {
+    n: 6,
+    h: "規則文字",
+    p: "Flying, vigilance：「飛行」只能被有飛行或延勢的生物阻擋；「警戒」讓它攻擊時不必橫置，回合結束前還能拿來阻擋。",
+  },
+  {
+    n: 7,
+    h: "敘述文字",
+    p: "斜體的那段小故事：天使像做夢一樣記得自己的前世。它只是氣氛，不影響遊戲。",
+  },
+  {
+    n: 8,
+    h: "力量／防禦力",
+    p: "右下角的 4/4：戰鬥時造成 4 點傷害；一回合內受到 4 點以上傷害才會死。",
+  },
+  {
+    n: 9,
+    h: "收集編號、畫家和版權",
+    p: "最下面一行：033/269 是收集編號，U 代表非普通，接著是畫家名字和版權聲明。",
+  },
+];
+
+const sources = [
+  cr("100–310、500–514"),
+  rb,
+  htp,
+  { label: "Scryfall：Serra Angel（Dominaria）", url: serraAngelDom.url },
+];
+---
+
+<GuideLayout guide={magic} page="play" sources={sources}>
+  <div class="prose mt-6 max-w-3xl">
+    <p>
+      一場標準的對戰是兩個人，每人帶一副至少 60 張的牌組，一開始有 20 點生命、抽
+      7
+      張牌。輪流進行回合，用地產生的魔法力施放牌，直到有人輸掉。下面是最基本的部分；完整規則是官方的「綜合規則」（Comprehensive
+      Rules），有好幾百頁。
+    </p>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">牌的種類</h2>
+  <p class="mt-1 text-sm opacity-80">
+    「永久物」下場後會留在戰場上；瞬間和巫術用完就進墳墓場。中文照官方繁中版的譯名。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <thead>
+        <tr class="border-b border-border">
+          <th class="py-2 pr-3">類別</th>
+          <th class="py-2 pr-3">留在戰場</th>
+          <th class="py-2">重點</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          types.map(t => (
+            <tr class="border-b border-border/60 align-top">
+              <td class="py-2 pr-3 whitespace-nowrap">
+                {t.zh}
+                <span lang="en" class="block text-xs opacity-70">
+                  {t.en}
+                </span>
+              </td>
+              <td class="py-2 pr-3">{t.perm ? "是" : "否"}</td>
+              <td class="py-2">{t.note}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="read-a-card" class="mt-10 text-xl font-semibold">讀懂一張牌</h2>
+  <div class="mt-3 grid items-start gap-5 sm:grid-cols-[15rem_1fr]">
+    <CardFigure
+      card={serraAngelDom}
+      class="mx-auto w-60 sm:sticky sm:top-4"
+      eager
+    />
+    <ol class="space-y-2 text-sm leading-relaxed">
+      {
+        parts.map(x => (
+          <li class="flex gap-3">
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-background">
+              {x.n}
+            </span>
+            <span>
+              <strong>{x.h}</strong>：{x.p}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <h2 class="mt-10 text-xl font-semibold">一個回合</h2>
+  <p class="mt-1 text-sm opacity-80">
+    每個回合都分成五個階段，照順序進行。點開看細節。
+  </p>
+  <GuideSection
+    id="phase-1"
+    title="1. 開始階段"
+    summary="重置、維持、抽牌"
+    sources={[cr("501–504"), rb]}
+  >
+    <ul>
+      <li><strong>重置</strong>：把自己橫置的牌轉正，可以再用。</li>
+      <li>
+        <strong>維持</strong>：有些牌寫「在你的維持開始時」，在這時候發生。
+      </li>
+      <li>
+        <strong>抽牌</strong
+        >：抽一張牌。兩人對戰時，先手的玩家第一回合不抽，抵銷先手的優勢。
+      </li>
+    </ul>
+  </GuideSection>
+  <GuideSection
+    id="phase-2"
+    title="2. 行動階段"
+    summary="下地、施放生物和巫術"
+    sources={[cr("505"), rb]}
+  >
+    <p>
+      可以下一張地，施放生物、巫術、神器、結界、鵬洛客等等。施放時，對手可以用瞬間回應。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="phase-3"
+    title="3. 戰鬥階段"
+    summary="宣告攻擊、對手宣告阻擋、造成傷害"
+    sources={[cr("506–511"), rb]}
+  >
+    <p>
+      你選哪些生物攻擊（攻擊的生物要橫置，除非有警戒）。對手決定用哪些生物阻擋。沒被擋住的生物對玩家或鵬洛客造成傷害；被擋住的則跟阻擋的生物互相造成傷害。
+    </p>
+    <p>剛下場的生物要等到下一個回合才能攻擊，除非它有「敏捷」。</p>
+  </GuideSection>
+  <GuideSection
+    id="phase-4"
+    title="4. 第二個行動階段"
+    summary="跟第一個行動階段一樣"
+    sources={[cr("505"), rb]}
+  >
+    <p>戰鬥後還能再施放牌；如果這回合還沒下地，也可以這時下。</p>
+  </GuideSection>
+  <GuideSection
+    id="phase-5"
+    title="5. 終結階段"
+    summary="結束、清除"
+    sources={[cr("512–514"), rb]}
+  >
+    <p>
+      「在回合結束時」的效果在這裡發生。手牌超過七張要棄到剩七張；生物身上受到的傷害也在這時候清掉。
+    </p>
+  </GuideSection>
+
+  <h2 class="mt-10 text-xl font-semibold">開局和勝負</h2>
+  <ul class="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+    <li>
+      每人 20 點生命，抽 7 張起手牌。不滿意可以「再調度」：洗回去重抽 7
+      張，然後把跟重抽次數一樣多的牌放到牌庫底。
+    </li>
+    <li>
+      構組賽的牌組至少 60 張；除了基本地，同名的牌最多 4 張；備牌最多 15 張。
+    </li>
+    <li>
+      輸掉的方式：生命降到 0 以下、要抽牌時牌庫已經沒牌、有 10
+      個以上中毒指示物、牌上寫你輸了，或自己投降。
+    </li>
+    <li>
+      指揮官賽另有規定，見<a
+        class="underline decoration-dashed underline-offset-4 hover:text-accent"
+        href="/projects/magic/formats/#commander">賽制</a
+      >。
+    </li>
+  </ul>
+  <p class="mt-3 text-xs opacity-80">
+    依據：官方綜合規則 100.2a、100.4a、103.4、103.5、104.3。2014
+    年繁中手冊寫的再調度規則是舊版，這裡照現行的綜合規則。
+  </p>
+
+  <h2 class="mt-10 text-xl font-semibold">常見用語對照</h2>
+  <p class="mt-1 text-sm opacity-80">
+    繁中版和簡中版的譯名不同，網路上兩種都看得到。例如 mana
+    繁中是「魔法力」、簡中是「法術力」；sorcery 繁中是「巫術」、簡中是「法術」。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full min-w-[28rem] text-left text-sm">
+      <thead>
+        <tr class="border-b border-border">
+          <th class="py-2 pr-3">英文</th>
+          <th class="py-2 pr-3">繁中官方</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          [
+            ["Mana", "魔法力"],
+            ["Spell", "咒語"],
+            ["Tap / Untap", "橫置／重置"],
+            ["Graveyard", "墳墓場"],
+            ["Exile", "放逐區"],
+            ["Battlefield", "戰場"],
+            ["Stack", "堆疊"],
+            ["Mulligan", "再調度"],
+            ["Power / Toughness", "力量／防禦力"],
+            ["Loyalty", "忠誠"],
+          ].map(([en, zh]) => (
+            <tr class="border-b border-border/60">
+              <td lang="en" class="py-1.5 pr-3">
+                {en}
+              </td>
+              <td class="py-1.5 pr-3">{zh}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</GuideLayout>

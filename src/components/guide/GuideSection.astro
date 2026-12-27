@@ -1,0 +1,78 @@
+---
+// 可以展開的一節：收起時看標題和一句摘要，點開看全文和來源。沒有 JavaScript 也能用。
+import type { Source } from "@/data/guides/types";
+
+export interface Props {
+  id: string;
+  title: string;
+  summary?: string;
+  sources?: Source[];
+  open?: boolean;
+  /** 內容透露劇情結局時設 true，標題旁會標出來 */
+  spoiler?: boolean;
+}
+
+const {
+  id,
+  title,
+  summary,
+  sources = [],
+  open = false,
+  spoiler = false,
+} = Astro.props;
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<details
+  id={id}
+  open={open}
+  class="group mt-3 rounded-xl border border-border bg-muted/40 open:bg-transparent"
+>
+  <summary
+    class="flex cursor-pointer list-none items-center gap-3 p-3 sm:p-4 [&::-webkit-details-marker]:hidden"
+  >
+    <span class="min-w-0 flex-1">
+      <span class="block font-semibold text-accent">
+        {title}
+        {
+          spoiler && (
+            <span class="ml-2 rounded border border-accent px-1.5 py-0.5 align-middle text-xs font-normal">
+              有劇情透露
+            </span>
+          )
+        }
+      </span>
+      {
+        summary && (
+          <span class="mt-0.5 block text-sm opacity-90">{summary}</span>
+        )
+      }
+    </span>
+    <span
+      aria-hidden="true"
+      class="shrink-0 text-xl transition-transform group-open:rotate-90"
+    >
+      ›
+    </span>
+  </summary>
+  <div class="px-4 pb-4 sm:px-5">
+    <div class="prose max-w-none">
+      <slot />
+    </div>
+    {
+      sources.length > 0 && (
+        <p class="mt-3 text-sm">
+          來源：
+          {sources.map((s, j) => (
+            <>
+              {j > 0 && "、"}
+              <a class={link} href={s.url}>
+                {s.label}
+              </a>
+            </>
+          ))}
+        </p>
+      )
+    }
+  </div>
+</details>

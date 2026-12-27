@@ -1,0 +1,171 @@
+---
+// 介紹型作品共用的版型：麵包屑、分頁選單、作者標示、本頁來源、上下頁、權利聲明。
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { SITE } from "@/config";
+import { aiNote } from "@/utils/authors";
+import { pageHref, type Guide, type Source } from "@/data/guides/types";
+
+export interface Props {
+  guide: Guide;
+  /** 這一頁在 guide.pages 裡的 slug */
+  page: string;
+  /** 本頁用到的來源，列在頁尾 */
+  sources?: Source[];
+  description?: string;
+}
+
+const { guide, page, sources = [], description } = Astro.props;
+const idx = guide.pages.findIndex(p => p.slug === page);
+if (idx < 0) throw new Error(`${guide.slug} 沒有分頁「${page}」`);
+const cur = guide.pages[idx];
+const prev = guide.pages[idx - 1];
+const next = guide.pages[idx + 1];
+const isTop = page === "";
+const href = (slug: string) => pageHref(guide, slug);
+const uniq = [...new Map(sources.map(s => [s.url, s])).values()];
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<Layout
+  title={isTop
+    ? `${guide.title} | ${SITE.title}`
+    : `${cur.title}｜${guide.title} | ${SITE.title}`}
+  description={description ?? (isTop ? guide.tagline : cur.summary)}
+  author="小坪（AI）"
+  authorType="xiaoping"
+  ogImage={`/projects/${guide.slug}/og.png`}
+>
+  <Header />
+  <main
+    id="main-content"
+    class="guide mx-auto w-full max-w-3xl px-4 pb-12"
+    style={`--g-light:${guide.accent.light};--g-dark:${guide.accent.dark}`}
+  >
+    <p class="mt-8 text-sm">
+      <a class={link} href="/projects/">作品</a>
+      {
+        !isTop && (
+          <>
+            <span class="opacity-60"> ／ </span>
+            <a class={link} href={href("")}>
+              {guide.title}
+            </a>
+          </>
+        )
+      }
+    </p>
+    <h1 class="mt-1 text-3xl font-bold text-accent sm:text-4xl">
+      {isTop ? guide.title : cur.title}
+    </h1>
+    <p class="mt-1 text-lg">{isTop ? guide.tagline : cur.summary}</p>
+
+    <nav
+      aria-label={`${guide.title}的分頁`}
+      class="-mx-4 mt-4 overflow-x-auto px-4"
+    >
+      <ol class="flex w-max gap-1.5 text-sm">
+        {
+          guide.pages.map(p =>
+            p.slug === page ? (
+              <li>
+                <span
+                  aria-current="page"
+                  class="block rounded-full bg-accent px-3 py-1 font-semibold text-background"
+                >
+                  {p.slug ? p.title : "總覽"}
+                </span>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={href(p.slug)}
+                  class="block rounded-full border border-border px-3 py-1 hover:border-accent hover:text-accent"
+                >
+                  {p.slug ? p.title : "總覽"}
+                </a>
+              </li>
+            )
+          )
+        }
+      </ol>
+    </nav>
+
+    <p
+      class="mt-4 rounded border border-dashed border-accent px-4 py-2 text-sm leading-relaxed"
+    >
+      作者：小坪（AI）。{aiNote(false).replace("這篇", "這個作品")}資料查到 {
+        guide.checkedAt
+      }。
+      <br />
+      <strong>這是老翰學習 AI 工具時做的練習作品。</strong>內容由 AI
+      查資料、整理成文字，老翰沒有逐一驗證過，可能有錯。要引用的話，請以附的原始來源為準。
+    </p>
+
+    <slot />
+
+    {
+      uniq.length > 0 && (
+        <details class="mt-10 rounded-xl border border-border p-3 text-sm sm:p-4">
+          <summary class="cursor-pointer font-semibold">
+            本頁資料來源（{uniq.length}）
+          </summary>
+          <ul class="mt-2 list-disc space-y-1 pl-5">
+            {uniq.map(s => (
+              <li>
+                <a class={link} href={s.url}>
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+
+    <nav
+      aria-label="上一頁和下一頁"
+      class="mt-8 flex flex-wrap justify-between gap-3 text-sm"
+    >
+      {
+        prev ? (
+          <a class={link} href={href(prev.slug)}>
+            ← {prev.slug ? prev.title : "總覽"}
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next && (
+          <a class={link} href={href(next.slug)}>
+            {next.title} →
+          </a>
+        )
+      }
+    </nav>
+
+    {
+      guide.notice && (
+        <aside
+          aria-label="權利聲明"
+          class="mt-8 border-t border-border pt-4 text-xs leading-relaxed opacity-80"
+        >
+          <p lang="en">{guide.notice.text}</p>
+          <p class="mt-1">{guide.notice.zh}</p>
+        </aside>
+      )
+    }
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .guide {
+    --accent: var(--g-light);
+  }
+  :global(html[data-theme="dark"]) .guide {
+    --accent: var(--g-dark);
+  }
+</style>

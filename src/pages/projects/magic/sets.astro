@@ -1,0 +1,31 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import SetsTimeline from "@/components/guide/magic/SetsTimeline.astro";
+import { magic } from "@/data/guides/magic";
+import { sets, SETS_LIST } from "@/data/guides/magic/sets";
+
+const sources = [
+  { label: "維基百科：List of Magic: The Gathering sets", url: SETS_LIST },
+  ...new Map(
+    sets.map(s => [s.source, { label: `${s.name}`, url: s.source }])
+  ).values(),
+  {
+    label: "官方：Everything Announced for 2026",
+    url: "https://magic.wizards.com/en/news/announcements/everything-announced-for-magic-the-gathering-in-2026",
+  },
+];
+---
+
+<GuideLayout guide={magic} page="sets" sources={sources}>
+  <div class="prose mt-6 max-w-3xl">
+    <p>
+      魔法風雲會每年推出好幾個新「系列」（set），每個系列有自己的世界、故事和新機制。這裡每年挑一到三個有代表性的，看得出遊戲怎麼一路變過來。年月是實體版全球發售的時間，系列名保留英文。
+    </p>
+    <p class="text-sm">
+      不列跨界聯名的 Universes Beyond 系列（例如 2025 年的 Final
+      Fantasy），這些系列 2025 年起也能用在標準賽，官方說 2026
+      年的七個主要系列裡就有四個是聯名。資料查到 {magic.checkedAt}。
+    </p>
+  </div>
+  <SetsTimeline sets={sets} />
+</GuideLayout>

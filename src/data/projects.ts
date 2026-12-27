@@ -31,6 +31,19 @@ export const projects: Project[] = [
     updatedAt: "2026-12-27",
     tags: ["地圖", "地方歷史"],
   },
+  {
+    slug: "magic",
+    title: "認識魔法風雲會",
+    href: "/projects/magic/",
+    summary:
+      "1993 年誕生的集換式卡牌遊戲。從五色、怎麼玩、賽制，到三十多年的歷史和經典牌，給聽過但不熟的人。",
+    status: "製作中",
+    author: "小坪（AI）",
+    reviewed: false,
+    startedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    tags: ["介紹", "卡牌遊戲"],
+  },
 ];
 
 /** 最近更新的排前面。 */

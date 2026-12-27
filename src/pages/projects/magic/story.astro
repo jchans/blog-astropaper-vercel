@@ -1,0 +1,341 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { magic } from "@/data/guides/magic";
+
+const S = (slug: string, label: string) => ({
+  label: `官方：${label}`,
+  url: `https://magic.wizards.com/en/story/${slug}`,
+});
+const N = (path: string, label: string) => ({
+  label: `官方：${label}`,
+  url: `https://magic.wizards.com/en/news/${path}`,
+});
+const W = (t: string) => ({
+  label: `維基百科：${decodeURIComponent(t).replace(/_/g, " ")}`,
+  url: `https://en.wikipedia.org/wiki/${t}`,
+});
+
+const planes = [
+  {
+    zh: "多明納里亞",
+    en: "Dominaria",
+    text: "最早的故事舞台，地形多變、到處是古蹟，也是克撒和米斯拉兩兄弟的故鄉。",
+    src: S("dominaria-plane", "Dominaria"),
+  },
+  {
+    zh: "拉尼卡",
+    en: "Ravnica",
+    text: "整個世界是一座城市，十個公會各自掌握兩種顏色的魔法，互相爭權。",
+    src: S("ravnica-plane", "Ravnica"),
+  },
+  {
+    zh: "贊迪卡",
+    en: "Zendikar",
+    text: "美麗又危險的冒險世界，地形會變動；曾差點被巨大的奧札奇（Eldrazi）吞掉。",
+    src: S("zendikar-plane", "Zendikar"),
+  },
+  {
+    zh: "依尼翠",
+    en: "Innistrad",
+    text: "哥德恐怖風。天一黑，狼人、吸血鬼和殭屍就出來獵人，人類靠教會自保。",
+    src: S("innistrad-plane", "Innistrad"),
+  },
+  {
+    zh: "神河",
+    en: "Kamigawa",
+    text: "官方說它讓人想起日本的戰國時代，凡人的世界和神靈的世界並存。",
+    src: S("kamigawa-plane", "Kamigawa"),
+  },
+  {
+    zh: "塞洛斯",
+    en: "Theros",
+    text: "希臘神話風，眾神統治世界，凡人住在城邦，荒野有怪物。",
+    src: S("theros-plane", "Theros"),
+  },
+  {
+    zh: "",
+    en: "Kaladesh",
+    text: "以「以太」驅動的發明家世界。官方頁現在用的是它後來改的新名字 Avishkar。",
+    src: S("kaladesh-plane", "Avishkar（Kaladesh）"),
+  },
+  {
+    zh: "新非瑞克西亞",
+    en: "New Phyrexia",
+    text: "原本是金屬世界秘羅地（Mirrodin），被故事最大的反派勢力非瑞克西亞（Phyrexia）佔領、改造後的樣子。",
+    src: S("new-phyrexia-plane", "New Phyrexia"),
+  },
+  {
+    zh: "",
+    en: "Eldraine",
+    text: "亞瑟王傳說加上歐洲童話的世界。",
+    src: N("making-magic/wilds-story-part-1", "Wilds Story, Part 1"),
+  },
+  {
+    zh: "",
+    en: "Arcavios",
+    text: "有一所魔法大學斯翠海文（Strixhaven），五個學院各研究兩種相對的顏色。",
+    src: N(
+      "feature/planeswalkers-guide-strixhaven-2021-04-01",
+      "Planeswalker's Guide to Strixhaven"
+    ),
+  },
+];
+
+const people = [
+  {
+    zh: "傑斯",
+    en: "Jace Beleren",
+    color: "藍",
+    text: "官方說他可能是多重宇宙最有天分的心靈法師：讀心、消除記憶、製造幻象。",
+    src: S("jace-beleren-planeswalker", "Jace Beleren"),
+  },
+  {
+    zh: "莉蓮娜",
+    en: "Liliana Vess",
+    color: "黑",
+    text: "死靈法師，操控死者、利用活人來達成自己的目的。",
+    src: S("liliana-vess-planeswalker", "Liliana Vess"),
+  },
+  {
+    zh: "茜卓",
+    en: "Chandra Nalaar",
+    color: "紅",
+    text: "火焰法師，自由、衝動、力量強大。",
+    src: S("chandra-nalaar-planeswalker", "Chandra Nalaar"),
+  },
+  {
+    zh: "基定",
+    en: "Gideon Jura",
+    color: "白",
+    text: "戰士，能讓自己刀槍不入，保護無辜的人。",
+    src: S("gideon-jura-planeswalker", "Gideon Jura"),
+  },
+  {
+    zh: "妮莎",
+    en: "Nissa Revane",
+    color: "綠",
+    text: "精靈，能喚醒大地一起戰鬥，守護自然。",
+    src: S("nissa-revane-planeswalker", "Nissa Revane"),
+  },
+  {
+    zh: "克撒",
+    en: "Urza",
+    color: "",
+    text: "兄弟之戰裡的哥哥，有近乎神力的工匠，花了幾百年對抗非瑞克西亞。",
+    src: S("urza-planeswalker", "Urza"),
+  },
+  {
+    zh: "泰菲力",
+    en: "Teferi",
+    color: "",
+    text: "活了好幾百年的時間法師。",
+    src: S("teferi-planeswalker", "Teferi"),
+  },
+  {
+    zh: "尼可波拉斯",
+    en: "Nicol Bolas",
+    color: "",
+    text: "古龍鵬洛客，擅長布局幾十年的陰謀，火花之戰的反派。",
+    src: S("nicol-bolas-planeswalker", "Nicol Bolas"),
+  },
+  {
+    zh: "卡恩",
+    en: "Karn",
+    color: "",
+    text: "有自我意識的銀色魔像，精通神器。他創造的世界後來被非瑞克西亞扭曲。",
+    src: S("karn-planeswalker", "Karn"),
+  },
+];
+
+const mending = N(
+  "making-magic/27-things-you-might-not-have-known-about-time-spiral-block-2021-03-08",
+  "27 Things About Time Spiral Block（2021）"
+);
+const first = N(
+  "making-magic/which-came-first-2022-03-14",
+  "Which Came First?（2022）"
+);
+const sources = [
+  W("Magic:_The_Gathering"),
+  mending,
+  first,
+  W("Time_Spiral"),
+  ...planes.map(p => p.src),
+  ...people.map(p => p.src),
+  W("The_Brothers%27_War"),
+  N("feature/the-brothers-war-mechanics", "The Brothers' War Mechanics"),
+  W("War_of_the_Spark"),
+  N(
+    "announcements/a-first-look-at-march-of-the-machine",
+    "A First Look at March of the Machine"
+  ),
+  N(
+    "feature/collecting-march-of-the-machine-the-aftermath",
+    "Collecting March of the Machine: The Aftermath"
+  ),
+  N("magic-story/oath-gatewatch-2016-02-03", "Oath of the Gatewatch（2016）"),
+];
+---
+
+<GuideLayout guide={magic} page="story" sources={sources}>
+  <div class="prose mt-6 max-w-3xl">
+    <p>
+      魔法風雲會的故事發生在「多重宇宙」（Multiverse）：有無數個世界，每一個叫做一個「時空」（plane）。有些人體內有「火花」（spark），能穿越時空之間的虛空，這種人叫「鵬洛客」（planeswalker）。玩家在遊戲裡扮演的就是鵬洛客。
+    </p>
+    <p>
+      每個新系列通常帶大家到一個時空，有新的故事。人物和世界的中文名，取自繁體中文版卡牌上的譯名（在
+      Scryfall 查卡名裡有這個字的繁中牌）；沒查到的保留英文。
+    </p>
+  </div>
+
+  <GuideSection
+    id="mending"
+    title="鵬洛客為什麼變弱了：大修補"
+    summary="2006–2007 年 Time Spiral 系列的故事，改變了鵬洛客的設定"
+    sources={[mending, W("Time_Spiral"), first]}
+    spoiler
+  >
+    <p>
+      早期故事裡的鵬洛客幾乎是神，故事很難寫。設計師 Mark Rosewater
+      說，團隊需要降低他們的力量，於是在 Time Spiral
+      系列（2006–2007）寫了一個多重宇宙快要崩壞、鵬洛客必須犧牲火花來拯救它的故事，後來叫做「大修補」（The
+      Mending）。
+    </p>
+    <p>
+      之後的鵬洛客變成「會跨越世界的法師」，比較接近一般人。2007 年 10 月的
+      Lorwyn 系列，第一次把鵬洛客做成牌。
+    </p>
+  </GuideSection>
+
+  <h2 class="mt-8 text-xl font-semibold">主要的時空</h2>
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {
+      planes.map(p => (
+        <li class="rounded-xl border border-border bg-muted/40 p-4">
+          <p class="font-semibold text-accent">
+            {p.zh || p.en}{" "}
+            {p.zh && (
+              <span lang="en" class="text-sm font-normal opacity-80">
+                {p.en}
+              </span>
+            )}
+          </p>
+          <p class="mt-1 text-sm leading-relaxed">{p.text}</p>
+          <p class="mt-1 text-xs">
+            <a
+              class="underline decoration-dashed underline-offset-4 hover:text-accent"
+              href={p.src.url}
+            >
+              來源
+            </a>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 class="mt-8 text-xl font-semibold">幾位主要的鵬洛客</h2>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <thead>
+        <tr class="border-b border-border">
+          <th class="py-2 pr-3">人物</th>
+          <th class="py-2">介紹</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          people.map(p => (
+            <tr class="border-b border-border/60 align-top">
+              <td class="py-2 pr-3 whitespace-nowrap">
+                {p.zh}
+                <span lang="en" class="block text-xs opacity-70">
+                  {p.en}
+                </span>
+              </td>
+              <td class="py-2">
+                {p.color && `${p.color}色。`}
+                {p.text}
+                <a
+                  class="ml-1 text-xs underline decoration-dashed underline-offset-4 hover:text-accent"
+                  href={p.src.url}
+                >
+                  來源
+                </a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">故事大事</h2>
+  <p class="mt-1 text-sm opacity-80">標「有劇情透露」的會講到結局。</p>
+  <GuideSection
+    id="brothers-war"
+    title="兄弟之戰"
+    summary="克撒和米斯拉，從兄弟到仇敵"
+    sources={[
+      W("The_Brothers%27_War"),
+      N("feature/the-brothers-war-mechanics", "The Brothers' War Mechanics"),
+      S("urza-planeswalker", "Urza"),
+    ]}
+    spoiler
+  >
+    <p>
+      多明納里亞的兩兄弟克撒（Urza）和米斯拉（Mishra）都是工匠，為了兩顆力量之石反目成仇。戰爭打到最後，克撒在
+      Argoth 島引爆了一件古代神器，結束戰爭，也讓世界進入冰河期。1998
+      年有同名小說，2022 年有同名系列。官方說這場戰爭是整個多重宇宙的關鍵衝突。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="gatewatch"
+    title="守護者"
+    summary="基定、傑斯、茜卓、妮莎在贊迪卡立誓"
+    sources={[
+      N(
+        "magic-story/oath-gatewatch-2016-02-03",
+        "Oath of the Gatewatch（2016）"
+      ),
+    ]}
+  >
+    <p>
+      2016
+      年的故事裡，幾位鵬洛客在贊迪卡立誓，要一起守護多重宇宙，組成「守護者」（Gatewatch）。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="war-of-the-spark"
+    title="火花之戰（2019）"
+    summary="古龍尼可波拉斯在拉尼卡收集鵬洛客的火花"
+    sources={[W("War_of_the_Spark")]}
+    spoiler
+  >
+    <p>
+      尼可波拉斯把許多鵬洛客引到拉尼卡，想奪走他們的火花，眾多鵬洛客聯手對抗。基定在這場戰爭中犧牲；系列一次收錄了
+      36 張不同的鵬洛客牌。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="march-of-the-machine"
+    title="機械進軍（2023）"
+    summary="非瑞克西亞同時入侵十幾個時空"
+    sources={[
+      N(
+        "announcements/a-first-look-at-march-of-the-machine",
+        "A First Look at March of the Machine"
+      ),
+      N(
+        "feature/collecting-march-of-the-machine-the-aftermath",
+        "Collecting March of the Machine: The Aftermath"
+      ),
+    ]}
+    spoiler
+  >
+    <p>
+      非瑞克西亞的大軍穿越時空之間的虛空，同時入侵多明納里亞、拉尼卡、贊迪卡、依尼翠、神河等十幾個世界。最後入侵被打退，新非瑞克西亞消失；很多鵬洛客也在這之後失去了穿越時空的能力。
+    </p>
+  </GuideSection>
+</GuideLayout>

@@ -1,0 +1,223 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { magic } from "@/data/guides/magic";
+
+const W = (t: string) => ({
+  label: `維基百科：${decodeURIComponent(t).replace(/_/g, " ")}`,
+  url: `https://en.wikipedia.org/wiki/${t}`,
+});
+const O = (label: string, url: string) => ({ label: `官方：${label}`, url });
+
+type Event = {
+  year: string;
+  title: string;
+  text: string;
+  sources: { label: string; url: string }[];
+};
+const events: Event[] = [
+  {
+    year: "1990",
+    title: "Wizards of the Coast 成立",
+    text: "Peter Adkison 在西雅圖附近成立這家小公司；他當時是波音公司的系統分析師。",
+    sources: [W("Wizards_of_the_Coast"), W("Magic:_The_Gathering")],
+  },
+  {
+    year: "1990 年代初",
+    title: "從一款桌遊說起",
+    text: "數學博士生 Richard Garfield 帶著桌遊 RoboRally 去找 Adkison。Adkison 想要的卻是便宜、玩得快、道具少的遊戲，Garfield 就設計出魔法風雲會，開發時的暫名叫 Manaclash。",
+    sources: [W("Richard_Garfield")],
+  },
+  {
+    year: "1993",
+    title: "第一套牌上市",
+    text: "8 月 5 日全面發售。第一刷（後來叫 Alpha）有 295 張不同的牌，印了 260 萬張，很快賣完；10 月再刷（Beta），12 月推出印量 4000 萬張的 Unlimited。",
+    sources: [
+      W("Magic:_The_Gathering"),
+      W("Limited_Edition_(Magic:_The_Gathering)"),
+      W("Magic:_The_Gathering_core_sets,_1993%E2%80%932007"),
+    ],
+  },
+  {
+    year: "1996",
+    title: "職業賽 Pro Tour 開打",
+    text: "第一屆在紐約，遇上暴風雪，機場都關了；冠軍是美國選手 Michael Loconto。",
+    sources: [
+      O(
+        "Tour, Part 1（2004）",
+        "https://magic.wizards.com/en/news/making-magic/tour-part-1-2004-07-26"
+      ),
+      W("Magic:_The_Gathering_Pro_Tour_season_1996"),
+    ],
+  },
+  {
+    year: "1999",
+    title: "孩之寶買下 Wizards",
+    text: "9 月 30 日完成收購，價格約 3.25 億美元。",
+    sources: [
+      {
+        label: "Hasbro 1999 年第三季財報（美國證管會）",
+        url: "https://www.sec.gov/Archives/edgar/data/0000046080/000004608099000018/0000046080-99-000018.txt",
+      },
+      W("Wizards_of_the_Coast"),
+    ],
+  },
+  {
+    year: "2002",
+    title: "Magic Online",
+    text: "可以在電腦上玩、在線上交易的數位版，6 月 24 日對大眾開放。2022 年起改由 Daybreak 營運。",
+    sources: [W("Magic:_The_Gathering_Online")],
+  },
+  {
+    year: "2003",
+    title: "第一次換卡框",
+    text: "第八版（Eighth Edition）換上重新設計的卡面，外框變窄。",
+    sources: [
+      W("Magic:_The_Gathering_core_sets,_1993%E2%80%932007"),
+      {
+        label: "Card Kingdom：Eighth Edition",
+        url: "https://blog.cardkingdom.com/on-this-date-in-magic-history-eighth-edition/",
+      },
+    ],
+  },
+  {
+    year: "2007",
+    title: "鵬洛客變成牌",
+    text: "Lorwyn 系列推出新的牌類別「鵬洛客」，玩家可以把故事裡的角色叫上戰場。維基百科說這是 Wizards 第一次替遊戲加入新的牌類別。",
+    sources: [
+      W("Lorwyn"),
+      O(
+        "Planeswalking Down Memory Lane（2018）",
+        "https://magic.wizards.com/en/news/making-magic/planeswalking-down-memory-lane-2018-07-23"
+      ),
+    ],
+  },
+  {
+    year: "2011",
+    title: "指揮官成為官方產品",
+    text: "玩家自創的多人玩法 Elder Dragon Highlander（EDH）有了官方預組牌。規則原本由獨立的委員會管理，2024 年 10 月改由 Wizards 成立的小組接手。",
+    sources: [
+      W("Magic:_The_Gathering_Commander"),
+      {
+        label: "ICv2：Magic: The Gathering Commander（2010）",
+        url: "https://icv2.com/articles/games/view/18903/magic-the-gathering-commander",
+      },
+    ],
+  },
+  {
+    year: "2014",
+    title: "現在的卡框",
+    text: "Magic 2015 第二次大改卡框：換上自家字型，稀有牌加上防偽燙印。",
+    sources: [W("Magic:_The_Gathering_core_sets,_2009%E2%80%932015")],
+  },
+  {
+    year: "2018–2019",
+    title: "MTG Arena",
+    text: "新的數位版 2018 年 9 月開放公開測試，2019 年 9 月 26 日正式推出，2021 年 3 月有了手機版。",
+    sources: [
+      W("Magic:_The_Gathering_Arena"),
+      {
+        label: "MMORPG.com：Arena 正式上線（2019）",
+        url: "https://www.mmorpg.com/news/mtg-arena-leaves-open-beta-today-2000101778",
+      },
+    ],
+  },
+  {
+    year: "2020–2025",
+    title: "跨界聯名 Universes Beyond",
+    text: "2020 年先出了《陰屍路》的特別商品，2021 年官方宣布 Universes Beyond 品牌，把其他作品的角色做成牌；當時說這些牌不能用在標準賽。2024 年改口：2025 年起，聯名的補充包系列所有賽制都能用。",
+    sources: [
+      O(
+        "Magic's Voyages into Universes Beyond（2021）",
+        "https://magic.wizards.com/en/news/announcements/magics-voyages-universes-beyond-2021-02-25"
+      ),
+      O(
+        "The Foundations of Magic's Next Era（2024）",
+        "https://magic.wizards.com/en/news/announcements/the-foundations-of-magics-next-era"
+      ),
+    ],
+  },
+  {
+    year: "2024",
+    title: "補充包和基礎系列",
+    text: "從 2 月的 Murders at Karlov Manor 起，輪抽用和收藏用的補充包合併成「Play Booster」。11 月推出給新手的 Foundations，官方說至少留在標準賽到 2029 年。",
+    sources: [
+      {
+        label: "WPN：Introducing Play Boosters（2023）",
+        url: "https://wpn.wizards.com/en/news/introducing-play-boosters-the-best-of-two-worlds-combined",
+      },
+      O(
+        "Announcing Foundations（2024）",
+        "https://magic.wizards.com/en/news/announcements/announcing-magic-the-gathering-foundations"
+      ),
+    ],
+  },
+  {
+    year: "2027（已宣布）",
+    title: "補充包改回原名",
+    text: "官方 2026 年 10 月宣布，從 2027 年第一個系列 Nauctis: The Sunken Realm 起，Play Booster 改叫 Booster Pack。",
+    sources: [
+      O(
+        "Updating Our Boosters in 2027",
+        "https://magic.wizards.com/en/news/announcements/updating-our-boosters-in-2027"
+      ),
+    ],
+  },
+];
+const sources = events.flatMap(e => e.sources);
+---
+
+<GuideLayout guide={magic} page="history" sources={sources}>
+  <div class="prose mt-6 max-w-3xl">
+    <p>
+      魔法風雲會 1993
+      年上市，到現在三十多年，從一家西雅圖的小公司，變成孩之寶旗下的大品牌；從紙牌桌，到電腦和手機。下面挑出重要的轉折，點開看細節和來源。
+    </p>
+  </div>
+
+  <ol class="mt-6 border-l-2 border-accent/40 pl-4">
+    {
+      events.map((e, i) => (
+        <li
+          class="relative pb-1"
+          id={e.year.startsWith("2011") ? "commander" : undefined}
+        >
+          <span
+            aria-hidden="true"
+            class="absolute top-6 -left-[1.4rem] size-3 rounded-full bg-accent"
+          />
+          <GuideSection
+            id={`event-${i + 1}`}
+            title={`${e.year}｜${e.title}`}
+            summary={e.text.split("。")[0] + "。"}
+            sources={e.sources}
+          >
+            <p>{e.text}</p>
+          </GuideSection>
+        </li>
+      ))
+    }
+  </ol>
+
+  <details class="mt-8 rounded-xl border border-border p-3 text-sm sm:p-4">
+    <summary class="cursor-pointer font-semibold">說法分歧與待查</summary>
+    <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed">
+      <li>
+        1993 年在哪裡首次亮相：維基百科的 Wizards 條目說是 7 月達拉斯的 Origins
+        遊戲展，魔法風雲會條目則說是 8 月密爾瓦基的 Gen Con。8 月 5
+        日全面發售這點一致。沒找到官方說法。
+      </li>
+      <li>Beta 的印量：有 730 萬和 780 萬兩種說法。</li>
+      <li>
+        第一屆 Pro Tour 的日期：官方文章寫 1996 年 2 月 16 到 18 日，維基百科寫
+        17 到 18 日。
+      </li>
+      <li>MTG Arena 開放公開測試：2018 年 9 月 27 日或 29 日。</li>
+      <li>
+        「鵬洛客是第一個新的牌類別」：同一個系列也推出了「部族」（Tribal，現稱
+        Kindred），怎麼算各來源不同。
+      </li>
+      <li>Garfield 去找 Wizards 的確切年份，這裡沒有查到可靠的原文。</li>
+    </ul>
+  </details>
+</GuideLayout>

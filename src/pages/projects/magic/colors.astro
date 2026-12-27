@@ -1,0 +1,267 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import ColorWheel from "@/components/guide/magic/ColorWheel.astro";
+import { magic } from "@/data/guides/magic";
+
+const MR = "https://magic.wizards.com/en/news/making-magic/";
+const pie = {
+  label: "Mark Rosewater：Mechanical Color Pie 2021",
+  url: MR + "mechanical-color-pie-2021",
+};
+const rb = {
+  label: "官方繁體中文《基本規則手冊》（2014）第 4 頁",
+  url: "https://media.wizards.com/images/magic/resources/rules/CT_MTGM14_Rulebook_Web.pdf",
+};
+
+// 顏色是自己選的色塊，不是官方的魔法力符號
+const colors = [
+  { id: "W", name: "白", en: "White", bg: "#f6efd6", fg: "#3b3320" },
+  { id: "U", name: "藍", en: "Blue", bg: "#1f5fa6", fg: "#ffffff" },
+  { id: "B", name: "黑", en: "Black", bg: "#2a2630", fg: "#ffffff" },
+  { id: "R", name: "紅", en: "Red", bg: "#c3392d", fg: "#ffffff" },
+  { id: "G", name: "綠", en: "Green", bg: "#2e7a43", fg: "#ffffff" },
+];
+
+const details = [
+  {
+    id: "white",
+    name: "白",
+    wants: "和平",
+    how: "建立秩序和規則",
+    strength: "組織：大家照規矩合作",
+    weakness: "沒有彈性，常常忽略個人",
+    good: "飛行、很多小生物、回復生命、保護、一次清掉所有生物",
+    rb: "白色代表著法治，秩序，以及組織。",
+    src: {
+      label: "Mark Rosewater：The Great White Way Revisited（2015）",
+      url: MR + "great-white-way-revisited-2015-07-13",
+    },
+  },
+  {
+    id: "blue",
+    name: "藍",
+    wants: "完美",
+    how: "知識：先弄清楚，再行動",
+    strength: "把知識當工具",
+    weakness: "太被動",
+    good: "抽牌、反擊咒語、把東西彈回手上、飛行",
+    rb: "藍色魔法力的力量在於計策與操弄",
+    src: {
+      label: "Mark Rosewater：True Blue Revisited（2015）",
+      url: MR + "true-blue-revisited-2015-07-20",
+    },
+  },
+  {
+    id: "black",
+    name: "黑",
+    wants: "力量",
+    how: "不設禁忌，什麼方法都可以用",
+    strength: "為了目的願意付出任何代價",
+    weakness: "最大的敵人往往是自己",
+    good: "消滅生物、讓對手棄牌、把生物從墳墓場叫回來、找出想要的牌；抽牌通常要付出別的代價",
+    rb: "黑色魔法關乎死亡，疾病，不計後果取得力量。",
+    src: {
+      label: "Mark Rosewater：Black Revisited（2015）",
+      url: MR + "black-revisited-2015-07-27",
+    },
+  },
+  {
+    id: "red",
+    name: "紅",
+    wants: "自由",
+    how: "行動，想到就做",
+    strength: "很清楚自己要什麼",
+    weakness: "不做長遠打算",
+    good: "直接造成傷害、敏捷（生物下場當回合就能攻擊）、先攻、短暫的魔法力爆發",
+    rb: "紅色魔法總是包含著火焰，狂熱，巨石和岩漿的風暴。",
+    src: {
+      label: "Mark Rosewater：Seeing Red Revisited（2015）",
+      url: MR + "seeing-red-revisited-2015-08-03",
+    },
+  },
+  {
+    id: "green",
+    name: "綠",
+    wants: "接納：世界本來的樣子就是對的",
+    how: "順應自然",
+    strength: "對自然體系堅定的信念",
+    weakness: "太依賴這套體系：沒有生物就很難解決問題",
+    good: "大生物、踐踏、+1/+1 指示物、加速產生魔法力；除掉對方生物要靠自己的生物去「打架」",
+    rb: "綠色魔法與成長、生命與蠻力息息相關。",
+    src: {
+      label: "Mark Rosewater：It's Not Easy Being Green Revisited（2015）",
+      url: MR + "its-not-easy-being-green-revisited-2015-08-10",
+    },
+  },
+];
+
+// 雙色組合的名稱取自拉尼卡（Ravnica）世界的十個公會；敵色另附斯翠海文（Strixhaven）五個學院的名稱
+const pairs = [
+  {
+    key: "WU",
+    name: "白藍・友色",
+    en: "Azorius 議會",
+    desc: "拉尼卡的立法者，重視法律和維持現狀。",
+  },
+  {
+    key: "UB",
+    name: "藍黑・友色",
+    en: "Dimir 家族",
+    desc: "祕密公會，靠間諜、刺客和情報做事，一般人甚至不確定它還存在。",
+  },
+  {
+    key: "BR",
+    name: "黑紅・友色",
+    en: "Rakdos 教團",
+    desc: "自我、暴力、享樂，喜歡血腥和混亂的表演。",
+  },
+  {
+    key: "RG",
+    name: "紅綠・友色",
+    en: "Gruul 氏族",
+    desc: "分成很多部族，想把文明推倒、回到荒野。",
+  },
+  {
+    key: "WG",
+    name: "綠白・友色",
+    en: "Selesnya 協會",
+    desc: "像修道會，重視群體勝過個人。",
+  },
+  {
+    key: "WB",
+    name: "白黑・敵色",
+    en: "Orzhov 集團；斯翠海文的 Silverquill 學院",
+    desc: "表面是宗教，骨子裡是黑幫式的商業帝國：規矩和權力綁在一起。",
+  },
+  {
+    key: "UR",
+    name: "藍紅・敵色",
+    en: "Izzet 聯盟；斯翠海文的 Prismari 學院",
+    desc: "瘋狂科學家式的發明家，實驗常常炸掉。",
+  },
+  {
+    key: "BG",
+    name: "黑綠・敵色",
+    en: "Golgari 群落；斯翠海文的 Witherbloom 學院",
+    desc: "相信死亡和腐朽也是生命循環的一部分。",
+  },
+  {
+    key: "UG",
+    name: "綠藍・敵色",
+    en: "Simic 聯合；斯翠海文的 Quandrix 學院",
+    desc: "改造生物，創造能在城市裡活下去的新物種。",
+  },
+  {
+    key: "WR",
+    name: "紅白・敵色",
+    en: "Boros 軍團；斯翠海文的 Lorehold 學院",
+    desc: "軍事化的公會，用武力維持秩序。",
+  },
+];
+
+const sources = [
+  {
+    label: "官方綜合規則 105.1（五種顏色）",
+    url: "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt",
+  },
+  {
+    label: "Mark Rosewater：Pie Fights（2016，友色和敵色）",
+    url: MR + "pie-fights-2016-11-14",
+  },
+  ...details.map(d => d.src),
+  pie,
+  rb,
+  {
+    label: "維基百科：Ravnica（十個公會）",
+    url: "https://en.wikipedia.org/wiki/Ravnica_(Magic:_The_Gathering)",
+  },
+  {
+    label: "官方：Planeswalker's Guide to Strixhaven（2021）",
+    url: "https://magic.wizards.com/en/news/feature/planeswalkers-guide-strixhaven-2021-04-01",
+  },
+];
+---
+
+<GuideLayout guide={magic} page="colors" sources={sources}>
+  <div class="prose mt-6 max-w-3xl">
+    <p>
+      魔法風雲會的牌分成五種顏色：白、藍、黑、紅、綠。顏色不只是外觀：每種顏色有自己相信的東西、擅長和不擅長的事。設計師
+      Mark Rosewater 等人把這套分工叫做「color
+      pie」（像把一個派切成五塊），設計新牌時，什麼能力該給哪個顏色，就照這套分工來決定。
+    </p>
+    <p>
+      五色排成一個圈。相鄰的兩色叫「友色」，想法比較接近；隔開的兩色叫「敵色」，價值觀互相衝突。友色、敵色是中文玩家常用的說法，官方繁中手冊沒有這兩個詞。
+    </p>
+  </div>
+
+  <h2 class="mt-8 text-xl font-semibold">點兩個顏色看看</h2>
+  <ColorWheel colors={colors} pairs={pairs} />
+
+  <h2 class="mt-8 text-xl font-semibold">五種顏色</h2>
+  <p class="mt-1 text-sm opacity-80">
+    點標題展開。「想要」「長處」「弱點」整理自 Rosewater 2015
+    年的色彩哲學系列，「擅長」整理自他 2021 年的機制分配文章。
+  </p>
+  {
+    details.map(d => (
+      <GuideSection
+        id={d.id}
+        title={`${d.name}色：想要${d.wants.split("：")[0]}`}
+        summary={d.good.split("、").slice(0, 3).join("、")}
+        sources={[d.src, pie, rb]}
+      >
+        <ul>
+          <li>
+            <strong>想要：</strong>
+            {d.wants}
+          </li>
+          <li>
+            <strong>方法：</strong>
+            {d.how}
+          </li>
+          <li>
+            <strong>長處：</strong>
+            {d.strength}
+          </li>
+          <li>
+            <strong>弱點：</strong>
+            {d.weakness}
+          </li>
+          <li>
+            <strong>擅長：</strong>
+            {d.good}
+          </li>
+        </ul>
+        <p>官方繁中手冊的一句話：「{d.rb}」</p>
+      </GuideSection>
+    ))
+  }
+
+  <h2 class="mt-8 text-xl font-semibold">十種雙色組合</h2>
+  <p class="mt-1 text-sm opacity-80">
+    雙色組合常用拉尼卡（Ravnica）世界十個公會的名字來叫；五組敵色剛好也是斯翠海文（Strixhaven）魔法學院的五個學院。公會的官方中文譯名沒有查到，這裡保留英文。
+  </p>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full min-w-[32rem] text-left text-sm">
+      <thead>
+        <tr class="border-b border-border">
+          <th class="py-2 pr-3">顏色</th>
+          <th class="py-2 pr-3">名稱</th>
+          <th class="py-2">特色</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          pairs.map(p => (
+            <tr class="border-b border-border/60 align-top">
+              <td class="py-2 pr-3 whitespace-nowrap">{p.name}</td>
+              <td class="py-2 pr-3">{p.en}</td>
+              <td class="py-2">{p.desc}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</GuideLayout>

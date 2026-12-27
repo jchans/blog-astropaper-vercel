@@ -29,6 +29,20 @@ export async function generateOgImageForXindian(opts: {
   return svgBufferToPngBuffer(svg);
 }
 
+/** 介紹型作品（src/data/guides）的預覽圖 */
+export async function generateOgImageForGuide(opts: {
+  title: string;
+  subtitle: string;
+  list: string[];
+}) {
+  const svg = await card({
+    kicker: "作品",
+    meta: "作者：小坪（AI）",
+    ...opts,
+  });
+  return svgBufferToPngBuffer(svg);
+}
+
 export async function generateOgImageForProjects() {
   const svg = await projectsOgImage();
   return svgBufferToPngBuffer(svg);

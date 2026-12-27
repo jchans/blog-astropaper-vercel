@@ -1,0 +1,58 @@
+---
+// 一張完整的卡牌圖（不裁切、不加字），旁邊標卡名、畫家、系列和版權。
+import type { CardImage } from "@/data/guides/magic/types";
+
+export interface Props {
+  card: CardImage;
+  /** 圖下面多一句說明 */
+  note?: string;
+  class?: string;
+  /** 頁面一開始就看得到的圖設 true，不延後載入 */
+  eager?: boolean;
+  /** 窄的版面用：說明只留畫家和版權（卡名、系列要寫在旁邊的文字裡） */
+  compact?: boolean;
+}
+
+const {
+  card,
+  note,
+  class: cls = "",
+  eager = false,
+  compact = false,
+} = Astro.props;
+const credit = `《${card.name}》${card.zh ? `（${card.zh}）` : ""}，${card.set}（${card.year}）。畫家：${card.artist}。©Wizards of the Coast，圖：`;
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<figure class={`not-prose ${cls}`}>
+  <img
+    src={`/projects/magic/cards/${card.file}`}
+    alt={`卡牌《${card.name}》${card.zh ? `（${card.zh}）` : ""}`}
+    width="488"
+    height="680"
+    loading={eager ? "eager" : "lazy"}
+    class="h-auto w-full"
+  />
+  {
+    compact ? (
+      <figcaption class="mt-1 text-[0.7rem] leading-snug opacity-80">
+        畫家：{card.artist}
+        <br />
+        ©Wizards of the Coast
+        <br />
+        圖：
+        <a class={link} href={card.url}>
+          Scryfall
+        </a>
+      </figcaption>
+    ) : (
+      <figcaption class="mt-1 text-xs leading-relaxed opacity-80">
+        {note && <span class="block text-sm opacity-100">{note}</span>}
+        {credit}
+        <a class={link} href={card.url}>
+          Scryfall
+        </a>
+      </figcaption>
+    )
+  }
+</figure>

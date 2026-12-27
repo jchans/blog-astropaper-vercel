@@ -1,0 +1,293 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import GuideSection from "@/components/guide/GuideSection.astro";
+import { magic } from "@/data/guides/magic";
+
+const F = "https://magic.wizards.com/en/formats/";
+const off = (slug: string, name: string) => ({
+  label: `官方：${name}`,
+  url: F + slug,
+});
+const cr = {
+  label: "官方綜合規則 100.2、903",
+  url: "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt",
+};
+const wpn = {
+  label: "WPN 繁體中文賽制頁（官方譯名）",
+  url: "https://wpn.wizards.com/zh-Hant/formats",
+};
+
+const formats = [
+  {
+    id: "standard",
+    zh: "標準賽",
+    en: "Standard",
+    pool: "最近約三年的系列，會輪替",
+    deck: "60 張以上，20 點生命，一對一",
+    who: "剛開始收牌、想跟著新系列玩、想參加店家比賽的人",
+  },
+  {
+    id: "pioneer",
+    zh: "先驅賽",
+    en: "Pioneer",
+    pool: "2012 年 Return to Ravnica 以後的系列，不輪替",
+    deck: "60 張以上，一對一",
+    who: "想要牌不會被輪替掉，但牌池又不像近代賽那麼大的人",
+  },
+  {
+    id: "modern",
+    zh: "近代賽",
+    en: "Modern",
+    pool: "大約二十年來的系列，不輪替",
+    deck: "60 張以上，一對一",
+    who: "想長期磨練同一副牌的人",
+  },
+  {
+    id: "legacy",
+    zh: "薪傳賽",
+    en: "Legacy",
+    pool: "所有系列，扣掉禁牌",
+    deck: "60 張以上，一對一",
+    who: "想用歷史上的強力牌的人",
+  },
+  {
+    id: "vintage",
+    zh: "特選賽",
+    en: "Vintage",
+    pool: "所有系列；最強的牌限一張",
+    deck: "60 張以上，一對一",
+    who: "想玩最古老、最強的牌的人",
+  },
+  {
+    id: "pauper",
+    zh: "純普賽（常見譯名）",
+    en: "Pauper",
+    pool: "只能用曾以「普通」稀有度出過的牌",
+    deck: "60 張以上，一對一",
+    who: "預算有限、想玩構組賽的人",
+  },
+  {
+    id: "commander",
+    zh: "指揮官",
+    en: "Commander",
+    pool: "幾乎所有系列，扣掉禁牌",
+    deck: "剛好 100 張、每張只能一張，40 點生命，常見四人混戰",
+    who: "喜歡多人聚會、做主題牌組的人",
+  },
+  {
+    id: "brawl",
+    zh: "爭鋒",
+    en: "Brawl",
+    pool: "MTG Arena 上有的牌",
+    deck: "官方現行頁：1 張指揮官加 99 張，25 點生命，一對一",
+    who: "想在電腦或手機上一對一體驗指揮官玩法的人",
+  },
+  {
+    id: "limited",
+    zh: "限制賽：補充包輪抽、現開賽",
+    en: "Booster Draft / Sealed",
+    pool: "當場打開的補充包",
+    deck: "40 張以上，可以加任意基本地",
+    who: "還沒有收藏、想每次從零開始、玩新系列的人",
+  },
+];
+
+const sources = [
+  { label: "官方：賽制總覽", url: "https://magic.wizards.com/en/formats" },
+  off("standard", "Standard"),
+  off("pioneer", "Pioneer"),
+  off("modern", "Modern"),
+  off("legacy", "Legacy"),
+  off("vintage", "Vintage"),
+  off("pauper", "Pauper"),
+  off("commander", "Commander"),
+  off("brawl", "Brawl"),
+  off("booster-draft", "Booster Draft"),
+  off("sealed-deck", "Sealed Deck"),
+  {
+    label: "官方：Aligning the Universes（2024，標準賽輪替時間）",
+    url: "https://magic.wizards.com/en/news/announcements/aligning-the-universes-making-all-our-sets-legal-in-all-our-formats",
+  },
+  cr,
+  wpn,
+];
+---
+
+<GuideLayout guide={magic} page="formats" sources={sources}>
+  <div class="prose mt-6 max-w-3xl">
+    <p>
+      同一套規則，可以換不同的「賽制」（format）來玩。賽制規定能用哪些牌、牌組幾張、幾個人玩。最大的差別在牌池：只用最近的系列，還是三十多年來的牌都能用；以及是先組好牌再來（構組賽），還是當場開包組牌（限制賽）。
+    </p>
+    <p class="text-sm">
+      中文照 WPN
+      繁中頁的官方譯名；「適合誰」是依官方各賽制頁的介紹整理的。資料查到 {
+        magic.checkedAt
+      }，賽制規定會變，請以官方頁為準。
+    </p>
+  </div>
+
+  <div class="mt-6 overflow-x-auto">
+    <table class="w-full min-w-[36rem] text-left text-sm">
+      <thead>
+        <tr class="border-b border-border">
+          <th class="py-2 pr-3">賽制</th>
+          <th class="py-2 pr-3">能用的牌</th>
+          <th class="py-2">牌組</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          formats.map(f => (
+            <tr class="border-b border-border/60 align-top">
+              <td class="py-2 pr-3">
+                <a
+                  class="underline decoration-dashed underline-offset-4 hover:text-accent"
+                  href={`#${f.id}`}
+                >
+                  {f.zh}
+                </a>
+                <span lang="en" class="block text-xs opacity-70">
+                  {f.en}
+                </span>
+              </td>
+              <td class="py-2 pr-3">{f.pool}</td>
+              <td class="py-2">{f.deck}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mt-10 text-xl font-semibold">各賽制</h2>
+  <GuideSection
+    id="standard"
+    title="標準賽 Standard"
+    summary={`適合：${formats[0].who}`}
+    sources={[off("standard", "Standard"), sources[11], wpn]}
+  >
+    <p>
+      只用最近推出的系列，所以要收的牌比較少，也最常在店家比賽和職業賽出現。
+    </p>
+    <p>
+      <strong>輪替（資料查到 {magic.checkedAt}）：</strong
+      >官方現行規則是每年第一個大型系列的預售會之後，最舊的六個系列離開標準賽，大致維持三年份的系列。2024
+      年官方宣布改成跟著年曆輪替，2026
+      年因此沒有輪替，所以現在的標準賽系列比平常多。下一次輪替的確切日期官方頁還沒寫。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="pioneer"
+    title="先驅賽 Pioneer"
+    summary={`適合：${formats[1].who}`}
+    sources={[off("pioneer", "Pioneer"), wpn]}
+  >
+    <p>
+      從 2012 年的 Return to Ravnica
+      開始的所有系列，新系列加入後舊的也不會離開。網路上有人叫它「先鋒賽」，官方繁中名是「先驅賽」。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="modern"
+    title="近代賽 Modern"
+    summary={`適合：${formats[2].who}`}
+    sources={[off("modern", "Modern"), wpn]}
+  >
+    <p>
+      官方說它包含「過去二十年」的牌和戰術，不輪替。官方頁列出的合法系列，最早的是
+      2003 年的 Mirrodin。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="legacy"
+    title="薪傳賽 Legacy"
+    summary={`適合：${formats[3].who}`}
+    sources={[off("legacy", "Legacy"), wpn]}
+  >
+    <p>魔法風雲會所有系列的牌都能用，只扣掉禁牌表上的牌。</p>
+  </GuideSection>
+  <GuideSection
+    id="vintage"
+    title="特選賽 Vintage"
+    summary={`適合：${formats[4].who}`}
+    sources={[off("vintage", "Vintage"), wpn]}
+  >
+    <p>
+      官方說這是牌池最大、強度最高的賽制。除了禁牌表，它還有「限制表」：太強的牌（例如黑蓮花）不是禁用，而是每副牌只能放一張。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="pauper"
+    title="純普賽 Pauper"
+    summary={`適合：${formats[5].who}`}
+    sources={[off("pauper", "Pauper")]}
+  >
+    <p>
+      只能用曾經以「普通」（common）稀有度出過的牌，牌便宜好找。WPN
+      繁中頁沒有列這個賽制，「純普賽」是玩家常用的叫法。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="commander"
+    title="指揮官 Commander"
+    summary={`適合：${formats[6].who}`}
+    sources={[off("commander", "Commander"), cr, wpn]}
+  >
+    <ul>
+      <li>
+        選一張傳奇生物當「指揮官」，整副牌剛好 100
+        張（含指揮官），除了基本地每張只能放一張。
+      </li>
+      <li>牌組裡的牌，顏色不能超出指揮官身上的顏色（叫「顏色身分」）。</li>
+      <li>每人 40 點生命；被同一個指揮官累積造成 21 點戰鬥傷害也會輸。</li>
+      <li>
+        官方頁寫 3 到 5 人；另外有「分級」（Brackets）1 到
+        5，讓大家開局前先講好想玩多強的牌。
+      </li>
+    </ul>
+    <p>
+      這原本是玩家自創的玩法（Elder Dragon Highlander），2011
+      年起官方推出指揮官產品。維基百科說它是現在最熱門的玩法。歷史見<a
+        href="/projects/magic/history/#commander">歷史</a
+      >。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="brawl"
+    title="爭鋒 Brawl"
+    summary={`適合：${formats[7].who}`}
+    sources={[off("brawl", "Brawl"), wpn]}
+  >
+    <p>
+      官方現行頁說，爭鋒是用一張指揮官（傳奇生物或鵬洛客）加 99 張牌、每人 25
+      點生命，在 MTG Arena 上一對一玩。
+    </p>
+    <p>
+      中文社群有另一種說法：用標準賽的牌、60
+      張。可能是不同時期或不同版本的規則，這裡沒查清楚。
+    </p>
+  </GuideSection>
+  <GuideSection
+    id="limited"
+    title="限制賽：補充包輪抽、現開賽"
+    summary={`適合：${formats[8].who}`}
+    sources={[
+      off("booster-draft", "Booster Draft"),
+      off("sealed-deck", "Sealed Deck"),
+      cr,
+      wpn,
+    ]}
+  >
+    <ul>
+      <li>
+        <strong>補充包輪抽</strong>（Booster Draft）：最多 8
+        人圍一桌，每人開一包、挑一張、把剩下的傳給旁邊的人，一直傳到挑完。開三包，最後每人大約有
+        45 張牌，再組成 40 張以上的牌組對戰。
+      </li>
+      <li>
+        <strong>現開賽</strong
+        >（Sealed）：每人開六包，直接用開到的牌組牌。新系列的預售會常用這種玩法。
+      </li>
+    </ul>
+  </GuideSection>
+</GuideLayout>

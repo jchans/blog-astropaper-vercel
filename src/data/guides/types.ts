@@ -1,0 +1,30 @@
+// 介紹型作品（魔法風雲會、龍與地下城等）共用的型別。
+// 每個作品在 src/data/guides/<slug>/ 放自己的資料，頁面在 src/pages/projects/<slug>/。
+
+export type Source = { label: string; url: string };
+
+export type GuidePage = {
+  /** 網址的最後一段；總覽頁是空字串 */
+  slug: string;
+  /** 分頁標題，也用在分頁選單 */
+  title: string;
+  /** 一句話說明，用在副標和頁面描述 */
+  summary: string;
+};
+
+export type Guide = {
+  slug: string;
+  title: string;
+  /** 總覽頁的副標 */
+  tagline: string;
+  /** 作品自己的強調色：淺色、深色模式各一（要在背景上夠清楚） */
+  accent: { light: string; dark: string };
+  pages: GuidePage[];
+  /** 資料查到哪一天 */
+  checkedAt: string;
+  /** 權利人要求每頁都放的聲明：英文原文照放，旁邊附中文說明 */
+  notice?: { text: string; zh: string };
+};
+
+export const pageHref = (guide: Guide, slug: string) =>
+  slug ? `/projects/${guide.slug}/${slug}/` : `/projects/${guide.slug}/`;

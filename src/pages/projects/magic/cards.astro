@@ -1,0 +1,89 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import CardFigure from "@/components/guide/magic/CardFigure.astro";
+import { magic } from "@/data/guides/magic";
+import { classicCards } from "@/data/guides/magic/cards";
+
+const groups = ["第一版（1993）", "後來的名牌", "鵬洛客"] as const;
+const intro: Record<(typeof groups)[number], string> = {
+  "第一版（1993）":
+    "最早的 Alpha 版。有些牌強到現在被禁或限一張，有些則成了各顏色最基本的樣子。",
+  後來的名牌: "後來推出、在很多賽制都看得到的牌。",
+  鵬洛客: "2007 年起，故事裡的鵬洛客也變成了牌；有幾張強到被禁。",
+};
+const sources = [
+  ...new Map(
+    classicCards.flatMap(c => c.sources).map(s => [s.url, s])
+  ).values(),
+  {
+    label: "Scryfall（卡牌圖片、版本和繁中卡名）",
+    url: "https://scryfall.com/",
+  },
+];
+---
+
+<GuideLayout guide={magic} page="cards" sources={sources}>
+  <div class="prose mt-6 max-w-3xl">
+    <p>
+      這裡挑出 {classicCards.length}
+      張常被提起的牌，講它們為什麼重要。圖是完整的卡面，沒有裁切；繁中卡名是繁體中文版實際印過的名字，沒出過繁中版的就只寫英文。
+    </p>
+    <p class="text-sm">
+      第一版的牌英文寫法跟現在不太一樣（例如 Black Lotus 卡上寫「mana
+      pool」「interrupt」），下面的說明照現在的規則文字。禁限狀態資料查到 {
+        magic.checkedAt
+      }。
+    </p>
+  </div>
+
+  {
+    groups.map(g => (
+      <section class="mt-8 px-0" aria-labelledby={`g-${g}`}>
+        <h2 id={`g-${g}`} class="text-xl font-semibold">
+          {g}
+        </h2>
+        <p class="mt-1 text-sm opacity-80">{intro[g]}</p>
+        <ul class="mt-3 grid gap-4 sm:grid-cols-2">
+          {classicCards
+            .filter(c => c.group === g)
+            .map(c => (
+              <li class="flex gap-3 rounded-xl border border-border p-3">
+                <CardFigure
+                  card={c.card}
+                  class="w-28 shrink-0 sm:w-32"
+                  compact
+                />
+                <div class="min-w-0 text-sm leading-relaxed">
+                  <h3 lang="en" class="font-semibold text-accent">
+                    {c.card.name}
+                  </h3>
+                  <p class="text-xs opacity-80">
+                    {c.card.zh && <>繁中版：{c.card.zh}・</>}
+                    <span lang="en">{c.card.set}</span>（{c.card.year}）
+                  </p>
+                  <p class="mt-1">{c.what}</p>
+                  <p class="mt-1">
+                    <strong>為什麼重要：</strong>
+                    {c.why}
+                  </p>
+                  <p class="mt-1 text-xs">
+                    {c.sources.map((s, j) => (
+                      <>
+                        {j > 0 && "、"}
+                        <a
+                          class="underline decoration-dashed underline-offset-4 hover:text-accent"
+                          href={s.url}
+                        >
+                          {s.label}
+                        </a>
+                      </>
+                    ))}
+                  </p>
+                </div>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))
+  }
+</GuideLayout>
