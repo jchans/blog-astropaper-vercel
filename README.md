@@ -22,13 +22,13 @@
 ```yaml
 ---
 title: "文章標題"
-authorType: laohan  # 必填：laohan／laohan-ai／xiaoping
+authorType: laohan # 必填：laohan／laohan-ai／xiaoping
 pubDatetime: 2025-06-02T12:00:00Z
 description: "一句話說明，會出現在列表和分享預覽"
 tags:
   - "Daily"
-featured: false   # true 會放在首頁的精選
-draft: false      # true 不會出現在網站上
+featured: false # true 會放在首頁的精選
+draft: false # true 不會出現在網站上
 # modDatetime: 2026-12-27T12:00:00Z  # 有大幅修改時填，列表會顯示更新時間
 # reviewed: false # authorType 是 xiaoping 時必填：老翰看過了沒
 ---
@@ -38,18 +38,26 @@ draft: false      # true 不會出現在網站上
 
 網站名稱、簡介、時區這些設定在 `src/config.ts`；頁尾的社群連結在 `src/constants.ts`。
 
+## 放作品
+
+文章以外的作品（例如「走讀舊新店線」）放在 `/projects/` 底下：
+
+1. 頁面放在 `src/pages/projects/<作品名稱>/`，名稱用英文小寫加連字號。
+2. 在 `src/data/projects.ts` 加一筆（標題、網址、簡介、作者、老翰看過了沒）。選單上的「作品」頁和首頁的「作品」區塊會自動列出，首頁只列最近更新的三件。
+3. 作品自己的資料和圖片各放一個資料夾，例如 `src/data/xindian/` 和 `src/assets/xindian/`。
+
 ## 在自己電腦上跑
 
 需要 Node.js 22.23.4 以上和 [pnpm](https://pnpm.io/) 10。
 
-| 指令 | 做什麼 |
-|---|---|
-| `pnpm install` | 安裝套件 |
-| `pnpm run dev` | 開本機預覽，網址是 `http://localhost:4321` |
-| `pnpm run build` | 檢查型別，建置到 `dist/`，產生搜尋索引 |
-| `pnpm run preview` | 預覽建置好的網站 |
-| `pnpm run format` | 用 Prettier 排版 |
-| `pnpm run lint` | 用 ESLint 檢查 |
+| 指令               | 做什麼                                     |
+| ------------------ | ------------------------------------------ |
+| `pnpm install`     | 安裝套件                                   |
+| `pnpm run dev`     | 開本機預覽，網址是 `http://localhost:4321` |
+| `pnpm run build`   | 檢查型別，建置到 `dist/`，產生搜尋索引     |
+| `pnpm run preview` | 預覽建置好的網站                           |
+| `pnpm run format`  | 用 Prettier 排版                           |
+| `pnpm run lint`    | 用 ESLint 檢查                             |
 
 ## 維護方式
 

@@ -1,0 +1,26 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { SITE } from "@/config";
+import { sortedProjects } from "@/data/projects";
+---
+
+<Layout
+  title={`作品 | ${SITE.title}`}
+  description="老翰和小坪（AI）一起做的小作品。"
+>
+  <Header />
+  <main id="main-content" class="mx-auto w-full max-w-3xl px-4 pb-12">
+    <h1 class="mt-8 text-2xl font-semibold sm:text-3xl">作品</h1>
+    <p class="mt-2 mb-6">
+      老翰學 AI
+      工具時做的小作品，大多由老翰出題、小坪（AI）動手。每件作品都會標明作者，以及老翰看過內容了沒。
+    </p>
+    <ul class="space-y-4">
+      {sortedProjects.map(p => <ProjectCard project={p} headingLevel="h2" />)}
+    </ul>
+  </main>
+  <Footer />
+</Layout>

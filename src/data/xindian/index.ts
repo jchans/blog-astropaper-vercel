@@ -7,6 +7,12 @@ import { station as dapinglin } from "./dapinglin";
 import { station as xindian } from "./xindian";
 
 /** 由北往南排列 */
+/** 系列名稱和網址。之後的作品都放在 /projects/<名稱>/ 底下。 */
+export const SERIES = {
+  title: "走讀舊新店線",
+  base: "/projects/xindian-line",
+} as const;
+
 export const stations: Station[] = [
   guting,
   gongguan,

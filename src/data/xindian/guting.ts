@@ -60,7 +60,7 @@ const SRC = {
 export const station: Station = {
   slug: "guting",
   name: "古亭",
-  tagline: "月台變成人行道",
+  tagline: "汀州路上的小招呼站",
   lead: [
     "舊新店線的古亭站不是一開始就有的：它在 1928 年才設，是只載客的小招呼站。有沒有站房，說法不一：萬新鐵路資料庫說只有月台，2021 年受訪的里長則記得是一間磚木平房。站址在今天的<strong>汀州路二段</strong>，和羅斯福路底下的捷運古亭站不在同一處。鐵路拆掉以後，路基成了汀州路。里長說當年的月台就在今天的人行道再加一點路面的位置，維基百科則說月台還在、改成了人行道。",
   ],
@@ -154,7 +154,7 @@ export const station: Station = {
   sections: [
     {
       id: "station",
-      title: "1928 年才有的小站",
+      title: "古亭町乘降場",
       summary: "「古亭町乘降場」：只載客的小站，站房有無兩說。",
       photo: {
         file: "gt-tingzhou.jpg",
@@ -176,7 +176,7 @@ export const station: Station = {
     },
     {
       id: "road",
-      title: "鐵路變成汀州路",
+      title: "鐵道化為汀州路",
       summary: "1965 年停駛，之後陸續拆除，路基改建成今天的汀州路。",
       body: [
         "1965 年 3 月，新店線停駛，中國時報說它是台鐵最早停駛的支線。鐵軌之後陸續拆除，拆除年份各來源寫法不同（見「說法不一」）；萬華到公館這一段的路基改建成今天的<strong>汀州路</strong>。",
@@ -186,7 +186,7 @@ export const station: Station = {
     },
     {
       id: "name",
-      title: "「古亭」這個名字",
+      title: "古亭地名由來",
       summary: "鼓亭、穀倉、漁網……地名由來沒有定論。",
       body: [
         "「古亭」怎麼來的，有好幾種說法。比較多人提的是「鼓亭說」：早年為了防範原住民出草，設了擊鼓示警的亭子，《乾隆臺灣輿圖》上已經有「鼓亭村」；日治時期因為「古」和「鼓」同音，改寫成古亭。",
@@ -196,7 +196,7 @@ export const station: Station = {
     },
     {
       id: "around",
-      title: "車站旁邊的圖書館",
+      title: "站旁的圖書館與紀州庵",
       summary: "王貫英紀念圖書館、紀州庵，和以土地公廟為中心的古亭庄。",
       photo: {
         file: "gt-kishuan.jpg",

@@ -51,7 +51,7 @@ const SRC = {
 export const station: Station = {
   slug: "jingmei",
   name: "景美",
-  tagline: "梘尾的木梘，和變成公路橋的鐵橋",
+  tagline: "從梘尾到景美",
   lead: [
     "景美在日治時期寫作「景尾」，更早叫「<strong>梘尾</strong>」：瑠公圳用木造的水槽（木梘）跨過景美溪，這裡就在木梘的尾端。舊景美站在羅斯福路六段一帶，站前兩側是儲煤場；火車過了車站就要跨過景美溪，那座鐵橋在停駛後改建成了公路橋「北新橋」。",
   ],
@@ -161,7 +161,7 @@ export const station: Station = {
     },
     {
       id: "station",
-      title: "站前的儲煤場",
+      title: "運煤大站景尾驛",
       summary: "木造站房，台車從深坑、石碇運煤過來。",
       body: [
         "景尾驛在 1921 年隨公館到新店段通車設站。文山社大說：木造平房，月台兩列、六組鐵軌，站前兩側是儲煤場（維基百科的車站資料則寫 1 座側式月台、2 股道，見「說法不一」），台車沿景文街往深坑、石碇方向運煤。車站拆除後，原址拓寬成羅斯福路六段；附近的「車前路」，路名就是「車站前」的意思（維基百科）。",
@@ -171,7 +171,7 @@ export const station: Station = {
     },
     {
       id: "bridge",
-      title: "鐵橋變成北新橋",
+      title: "鐵橋改建北新橋",
       summary: "只給火車走的鐵橋，停駛後改建成公路橋。",
       photo: {
         file: "jm-beixin-bridge.jpg",
@@ -190,7 +190,7 @@ export const station: Station = {
     },
     {
       id: "canal",
-      title: "霧裡薛圳和瑠公圳",
+      title: "霧裡薛圳與瑠公圳",
       summary: "比瑠公圳更早的霧裡薛圳，和跨溪的木梘。",
       photo: {
         file: "jm-jingmei-bridge.jpg",

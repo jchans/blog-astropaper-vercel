@@ -71,7 +71,7 @@ const SRC = {
 export const station: Station = {
   slug: "gongguan",
   name: "公館",
-  tagline: "水源地和公館，兩個車站",
+  tagline: "相隔六百公尺的兩座車站",
   lead: [
     "從古亭往南，舊鐵路在公館一帶有兩個站：先到<strong>水源地站</strong>，再到<strong>公館站</strong>。水源地站的名字來自 1907 年起建的臺北水道水源地，也就是今天的自來水園區；公館站則在今天捷運公館站的東南方。兩站都在 1965 年隨新店線停駛廢站。",
   ],
@@ -180,7 +180,7 @@ export const station: Station = {
   sections: [
     {
       id: "stations",
-      title: "兩個車站",
+      title: "水源地站與公館站",
       summary: "水源地站和公館站，一個升級、一個降級。",
       body: [
         "<strong>水源地站</strong>：1921 年 1 月設為乘降場，1945 年升為三等客貨運站，維基百科和萬新鐵路資料庫的說法一致。站址的寫法有兩種：維基百科寫汀州路三段思源街口，萬新鐵路資料庫寫羅斯福路三段 316 巷 20 號門前的廣場。",
@@ -218,7 +218,7 @@ export const station: Station = {
     },
     {
       id: "name",
-      title: "「公館」和瑠公圳",
+      title: "公館地名與瑠公圳",
       summary: "蟾蜍山下收租的「館」，和瑠公圳幹線的終點。",
       body: [
         "比較主流的說法是：清乾隆年間，墾首在蟾蜍山下設「館」，用來收租和跟原住民交易，「公館」因此得名；日治時期設站之後，這個地名的範圍往北移（維基百科）。",
@@ -228,7 +228,7 @@ export const station: Station = {
     },
     {
       id: "hills",
-      title: "山坡上的聚落",
+      title: "依山而建的聚落",
       summary: "寶藏巖和蟾蜍山煥民新村，兩個保存下來的戰後聚落。",
       photo: {
         file: "gg-treasure-hill.jpg",

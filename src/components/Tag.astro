@@ -24,8 +24,10 @@ const { tag, tagName, size = "sm" } = Astro.props;
       { "text-sm": size === "sm" },
     ]}
   >
-    {/* Flex + gap instead of negative margins, so the # never overlaps the
-        tag name whatever font is used */}
+    {
+      /* Flex + gap instead of negative margins, so the # never overlaps the
+        tag name whatever font is used */
+    }
     <IconHash
       class:list={[
         "shrink-0 opacity-80",

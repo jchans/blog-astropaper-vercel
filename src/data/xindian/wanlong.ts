@@ -59,7 +59,7 @@ const SRC = {
 export const station: Station = {
   slug: "wanlong",
   name: "萬隆",
-  tagline: "十五份的煤，和接不上的汀州路",
+  tagline: "運煤小站十五份",
   lead: [
     "萬隆站原本叫「<strong>十五份</strong>」，1955 年才改名萬隆。這個沒有售票亭的小站旁邊是儲煤場，附近煤礦的煤用台車運到這裡上火車。站址在今天羅斯福路六段、景隆街口一帶，維基百科說在捷運萬隆站南方的景隆街口。",
   ],
@@ -165,7 +165,7 @@ export const station: Station = {
   sections: [
     {
       id: "name",
-      title: "十五份和萬隆",
+      title: "十五份改名萬隆",
       summary: "初墾時分成 15 股，所以叫十五份。",
       photo: {
         file: "wl-temple.jpg",
@@ -193,7 +193,7 @@ export const station: Station = {
     },
     {
       id: "coal",
-      title: "運煤的台車",
+      title: "台車運煤到站",
       summary: "附近煤礦的煤，用台車沿景隆街運到車站旁的儲煤場。",
       body: [
         "萬隆站是簡易站，沒有售票亭。站旁有儲煤場：輕便車從景隆街直走，接到今天的興隆路二段一帶，把新益、萬隆等煤礦的煤運到這裡，再用火車運出去（文山社大）。",
@@ -204,7 +204,7 @@ export const station: Station = {
     },
     {
       id: "road",
-      title: "鐵路變成羅斯福路",
+      title: "鐵道併入羅斯福路",
       summary: "公館到萬隆的舊線變成巷子，萬隆以南併進羅斯福路。",
       body: [
         "舊線從汀州路四段 23 巷，經過師大分部前的羅斯福路五段 150 巷，再接到羅斯福路（文山社大）。",
@@ -214,7 +214,7 @@ export const station: Station = {
     },
     {
       id: "tingzhou",
-      title: "接不上的汀州路",
+      title: "汀州路為何沒接通",
       summary: "原本想讓汀州路通到新店，最後沒有接上。（單一來源）",
       body: [
         "萬華到公館的鐵路改成了汀州路，當時有意讓汀州路一路接到新店，當作台北和新店之間的替代道路。",

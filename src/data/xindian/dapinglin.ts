@@ -273,7 +273,7 @@ export const historicLayers: HistoricLayer[] = [
 export const station: Station = {
   slug: "dapinglin",
   name: "大坪林",
-  tagline: "消失的大坪林站",
+  tagline: "大坪林站今何在",
   lead: [
     "舊新店線上有一站叫「大坪林」，今天新店也有捷運大坪林站，但兩個「大坪林站」不在同一個地方。維基百科說，舊的大坪林站在今天捷運<strong>七張站</strong>一帶；今天的捷運大坪林站，反而比較靠近舊鐵路上的二十張站。有一個資料來源甚至說，「大坪林站」在鐵路還在的時候就搬過一次。",
   ],
@@ -298,7 +298,7 @@ export const station: Station = {
         sourceUrl:
           "https://commons.wikimedia.org/wiki/File:%E5%8D%81%E5%9B%9B%E5%BC%B5%E5%8A%89%E6%B0%8F%E5%AE%B6%E5%BB%9F%E5%95%9F%E6%96%87%E5%A0%82.jpg",
       },
-      title: "大坪林是一大片地，不是一個點",
+      title: "大坪林五庄",
       summary: "清代的「大坪林五庄」：七張、十二張、十四張、二十張、寶斗厝。",
       body: [
         "「大坪林」原本指新店溪東岸、景美溪以南的一大片平地。清代開墾後，這裡形成「大坪林五庄」：七張、十二張、十四張、二十張、寶斗厝。今天的七張站、十四張站，名字就是從這些庄頭來的。",
@@ -324,7 +324,7 @@ export const station: Station = {
         sourceUrl:
           "https://commons.wikimedia.org/wiki/File:Dapinglin_Station_20240812.jpg",
       },
-      title: "大坪林站搬過家？",
+      title: "站址的兩種說法",
       summary: "維基百科和萬新鐵路資料庫對「公學校站」的說法不一樣。",
       body: [
         "這一段舊鐵路由北往南有二十張、大坪公學校前、大坪林、七張幾站，都是簡易的招呼站或簡易站。關於大坪林站，兩個來源的說法不一樣：",
@@ -345,7 +345,7 @@ export const station: Station = {
         sourceUrl:
           "https://commons.wikimedia.org/wiki/File:%E7%91%A0%E5%85%AC%E5%9C%B3%E5%BC%95%E6%B0%B4%E7%9F%B3%E7%A1%BF112948.jpg",
       },
-      title: "水圳：大坪林圳和瑠公圳",
+      title: "鑿穿石壁引水來",
       summary: "1760 年鑿通的引水石洞，讓大坪林變成良田。",
       body: [
         "在鐵路之前，讓大坪林變成良田的是水圳。1739 年，郭錫瑠在青潭溪口一帶開圳；1753 年，大坪林五庄的墾首蕭妙興等人另組「金合興」接手。工程最難的一段是在山壁鑿出引水的石洞（石硿），1760 年鑿通，1762 年開始通水。",
@@ -366,7 +366,7 @@ export const station: Station = {
         sourceUrl:
           "https://commons.wikimedia.org/wiki/File:%E5%8D%81%E5%9B%9B%E5%BC%B5%E6%96%AF%E9%A6%A8%E7%A5%A0%EF%BC%88%E8%88%8A%E5%BB%9F%EF%BC%89.jpg",
       },
-      title: "聚落：一間土地祠和五個庄頭",
+      title: "斯馨祠與五庄遶境",
       summary: "1779 年的斯馨祠，和 1929 年開始的放軍遶境。",
       body: [
         "十四張的斯馨祠是 1779 年開墾大坪林的居民建的土地祠，七張、十二張、二十張、寶斗厝的土地祠都是從這裡分香出去的。舊祠在十四張的「店仔街」，因為環狀線機廠的工程拆除。新址在十四張歷史建築園區隔壁（央北二路 206 巷 2 號），2020 年 3 月動土，2021 年取得門牌；是否已經完工安座，還沒查到可靠的來源。",
@@ -393,7 +393,7 @@ export const station: Station = {
         sourceUrl:
           "https://commons.wikimedia.org/wiki/File:Yue_Loong_YLN-704_Front,_Nov_2024.jpg",
       },
-      title: "工廠：裕隆在大坪林",
+      title: "從裕隆工廠到裕隆城",
       summary: "1953 年設廠、1960 年推出青鳥，原址的一部分成了裕隆城。",
       body: [
         "戰後，大坪林從農田變成工業區。裕隆汽車 1953 年在這裡設廠，1960 年推出「青鳥」小轎車，裕隆集團的大事記稱它是台灣第一次自製房車（青鳥是和日產技術合作生產的）。工廠周圍陸續長出住宅和商家；1990 年開闢中興路，把廠區切成兩半。",

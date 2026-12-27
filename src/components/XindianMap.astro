@@ -7,9 +7,11 @@ export interface Props {
   railLine: [number, number][];
   railNote: string;
   layers: HistoricLayer[];
+  /** 地圖的無障礙名稱，例如「景美一帶的互動地圖」。 */
+  label: string;
 }
 
-const { places, railLine, railNote, layers } = Astro.props;
+const { places, railLine, railNote, layers, label } = Astro.props;
 const config = JSON.stringify({ places, railLine, layers });
 ---
 
@@ -46,7 +48,7 @@ const config = JSON.stringify({ places, railLine, layers });
     data-config={config}
     class="h-[420px] w-full overflow-hidden rounded-xl border border-border sm:h-[520px]"
     role="region"
-    aria-label="大坪林一帶的互動地圖"
+    aria-label={label}
   >
     <noscript>
       <p class="p-4">地圖需要 JavaScript。下面的文字和景點清單不受影響。</p>
@@ -197,7 +199,7 @@ const config = JSON.stringify({ places, railLine, layers });
       overlay?.setOpacity(Number(range.value) / 100)
     );
 
-    // Open on the 1957 map: it shows 大坪林 and the railway
+    // Open on the first layer listed for the page
     select.value = cfg.layers[0]?.id ?? "";
     setLayer();
   }

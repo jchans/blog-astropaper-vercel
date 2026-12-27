@@ -1,0 +1,39 @@
+// 網站上的作品清單。新增作品時在這裡加一筆，首頁和 /projects/ 會自動列出。
+// 作品的頁面放在 src/pages/projects/<slug>/。
+
+export interface Project {
+  slug: string;
+  title: string;
+  href: string;
+  /** 一兩句話的介紹，列表上用。 */
+  summary: string;
+  status: "製作中" | "完成";
+  /** 作者標示，規則見 web-lab 的 CLAUDE.md「作者標示」。 */
+  author: "老翰" | "老翰，AI 協助" | "小坪（AI）";
+  /** 老翰看過、確認內容了沒。要老翰說了才能改成 true。 */
+  reviewed: boolean;
+  startedAt: string;
+  updatedAt: string;
+  tags: string[];
+}
+
+export const projects: Project[] = [
+  {
+    slug: "xindian-line",
+    title: "走讀舊新店線",
+    href: "/projects/xindian-line/",
+    summary:
+      "1921 到 1965 年，有一條鐵路從萬華開到新店。從古亭到碧潭走六站，對照老地圖，看看車站原本在哪裡、今天還能去哪裡。",
+    status: "製作中",
+    author: "小坪（AI）",
+    reviewed: false,
+    startedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    tags: ["地圖", "地方歷史"],
+  },
+];
+
+/** 最近更新的排前面。 */
+export const sortedProjects = [...projects].sort((a, b) =>
+  b.updatedAt.localeCompare(a.updatedAt)
+);

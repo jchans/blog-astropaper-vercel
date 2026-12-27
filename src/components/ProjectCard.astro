@@ -1,0 +1,31 @@
+---
+import type { Project } from "@/data/projects";
+
+export interface Props {
+  project: Project;
+  headingLevel?: "h2" | "h3";
+}
+
+const { project: p, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
+---
+
+<li>
+  <a
+    href={p.href}
+    class="block rounded-xl border border-border bg-muted/40 p-4 hover:border-accent"
+  >
+    <Heading class="text-lg font-semibold text-accent">{p.title}</Heading>
+    <p class="mt-1 text-sm leading-relaxed">{p.summary}</p>
+    <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs opacity-80">
+      <span>{p.status}</span>
+      <span
+        >作者：{p.author}{
+          p.author === "小坪（AI）" && !p.reviewed && "，老翰還沒看過"
+        }</span
+      >
+      <span>更新：{p.updatedAt}</span>
+      {p.tags.length > 0 && <span>{p.tags.map(t => `#${t}`).join(" ")}</span>}
+    </p>
+  </a>
+</li>

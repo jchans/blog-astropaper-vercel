@@ -67,7 +67,7 @@ const SRC = {
 export const station: Station = {
   slug: "xindian",
   name: "新店",
-  tagline: "終點站，碧潭到了",
+  tagline: "坐到終點遊碧潭",
   lead: [
     "新店線的終點新店站，站址在今天的<strong>光明街</strong>一帶，日式木造站房，距萬華 10.4 公里。軌道一路延伸到碧潭的堤防邊，也就是今天捷運新店站旁的新店路。假日常有遊客坐火車來碧潭，或轉乘台車往烏來。",
   ],
@@ -150,7 +150,7 @@ export const station: Station = {
   sections: [
     {
       id: "terminal",
-      title: "終點站",
+      title: "終點新店站",
       summary: "光明街上的日式木造站房，1931 年還往前延伸過 300 公尺。",
       body: [
         "新店站（日治時期叫新店驛）是三等站，距萬華 10.4 公里，日式木造站房（新北市捷運局工頭誌）。站址的門牌各來源寫法不同：有的寫光明街 45 號，有的寫 47、49 號，維基百科新店線條目自己就前後不一。這裡寫「光明街 45 到 49 號一帶」。",
@@ -167,7 +167,7 @@ export const station: Station = {
     },
     {
       id: "bitan",
-      title: "碧潭和吊橋",
+      title: "碧潭與吊橋",
       summary: "1927 年列入臺灣八景十二勝，1937 年蓋好吊橋。",
       photo: {
         file: "xd-bridge.jpg",
@@ -187,7 +187,7 @@ export const station: Station = {
     },
     {
       id: "tourists",
-      title: "坐火車去碧潭",
+      title: "搭火車遊碧潭",
       summary: "假日的遊客，和「戀愛線」的暱稱。",
       body: [
         "鐵路通車後，假日常有遊客坐火車到碧潭玩，或轉乘台車往烏來（維基百科、文山社大）。聯合報 udn 時光的文章說，情侶常搭這條線約會：到西門町聽歌舞秀、到螢橋看螢火蟲、到碧潭散步，所以新店線有個暱稱叫「戀愛線」（只有這一個來源）。",
