@@ -39,15 +39,20 @@ const groups = ["門派", "武功", "兵器", "行話"] as const;
       >史實</strong
     >是有史料或文物可查，<strong>傳說</strong>是流傳很久但沒有可靠史料，<strong
       >小說虛構</strong
-    >是作家創造的。大多數詞條只查到維基百科，標記可以當參考。
+    >是作家創造的。標籤標的是詞條本身（例如「峨嵋派」是小說發明的門派，雖然峨眉山是真的），哪些部分是傳說、哪些是小說加的，寫在內文。大多數詞條只查到維基百科，標記可以當參考。
   </p>
-  <div class="mt-4 grid max-w-2xl grid-cols-3 gap-3">
-    <Photo photo={photos.stele} base="/projects/wuxia/img/" eager />
+  <div class="mt-4 grid max-w-2xl gap-3 sm:grid-cols-3">
+    <Photo
+      photo={photos.stele}
+      base="/projects/wuxia/img/"
+      eager
+      class="max-w-[14rem] sm:max-w-none"
+    />
     <Photo
       photo={photos.wudang}
       base="/projects/wuxia/img/"
       eager
-      class="col-span-2"
+      class="sm:col-span-2"
     />
   </div>
 

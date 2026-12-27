@@ -99,11 +99,11 @@ const authors: A[] = [
   {
     id: "wen",
     pen: "溫瑞安",
-    real: "（本名未查到可靠來源）",
+    real: "",
     life: "1954 年生",
     works: "《四大名捕》系列、《神州奇俠》《說英雄，誰是英雄》",
     body: [
-      "馬來亞出生，1973 年以僑生身分來台讀台大，創辦神州詩社。1980 年被警備總部以「為匪宣傳」逮捕，約三個月後遣送出境，後來到香港發展。",
+      "馬來亞出生，1973 年以僑生身分來台讀台大，創辦神州詩社。1980 年被警備總部以「為匪宣傳」逮捕，約三個月後遣送出境，後來到香港發展。本名沒有查到可靠的來源。",
       "遠見雜誌形容他「以武俠入詩」。",
     ],
     sources: [gvmWen, Z("溫瑞安")],
@@ -149,7 +149,7 @@ const sources = [
         <GuideSection
           id={a.id}
           title={a.pen}
-          summary={`${a.life}・本名${a.real}`}
+          summary={a.real ? `${a.life}・本名${a.real}` : a.life}
           sources={a.sources}
           open={i < 1}
         >
