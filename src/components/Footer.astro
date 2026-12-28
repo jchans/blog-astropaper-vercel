@@ -19,6 +19,13 @@ const { noMarginTop = false } = Astro.props;
     <Socials centered />
     <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
       <span>&#169; 2025–{currentYear} 老翰</span>
+      <span class="hidden sm:mx-2 sm:inline" aria-hidden="true">·</span>
+      <a
+        href="/about/#rss-訂閱"
+        class="underline decoration-dashed underline-offset-4 hover:text-accent"
+      >
+        RSS 訂閱
+      </a>
     </div>
   </div>
 </footer>
