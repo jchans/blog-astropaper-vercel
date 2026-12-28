@@ -2,7 +2,7 @@
 
 老翰的網頁實驗場，放學習紀錄、文章，也放和 AI 一起做的小作品。2025-06-02 建立，原名「老翰的學習筆記」，2026-12-27 改名「大坪林玩具箱」。
 
-網站：https://blog-astropaper-vercel.vercel.app/
+網站：https://learn.laohanj.tw/
 
 ## 用了什麼
 
