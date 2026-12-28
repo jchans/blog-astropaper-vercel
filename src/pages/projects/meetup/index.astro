@@ -1,0 +1,68 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { SITE } from "@/config";
+import { aiNote } from "@/utils/authors";
+
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<Layout
+  title={`找聚會時間（樣本） | ${SITE.title}`}
+  description="為了評估「找聚會時間」構想做的試做樣本，留作紀錄：大家填好有空的時間，自動找出最多人能到的時段。不用登入，資料都是虛構的。"
+>
+  <Header />
+  <main id="main-content" class="mx-auto w-full max-w-3xl px-4 pb-12">
+    <p class="mt-8 text-sm">
+      <a class={link} href="/projects/">作品</a>
+    </p>
+    <h1 class="mt-1 text-2xl font-bold text-accent sm:text-4xl">
+      找聚會時間（樣本）
+    </h1>
+    <p class="mt-1 text-xs">
+      {aiNote(false).replace("這篇", "")}
+    </p>
+    <div
+      class="mt-2 rounded border-2 border-dashed border-accent px-3 py-2 text-xs leading-relaxed"
+    >
+      <p>
+        <strong>這是試做的樣本，留作紀錄。</strong>2026-12-28
+        為了評估「找聚會時間」這個構想而做，之後不會再更新；正式版會另外做。
+      </p>
+      <p class="mt-1">
+        資料只存在你的瀏覽器，人名和團都是虛構的，沒有真的登入；「給連結」產生的連結傳給別人打不開。<a
+          class={link}
+          href="#about">說明</a
+        >
+      </p>
+    </div>
+    <div id="meetup-app">
+      <noscript><p class="mt-6">這個樣本需要開啟 JavaScript。</p></noscript>
+    </div>
+    <div
+      id="about"
+      class="mt-12 rounded border border-dashed border-accent px-4 py-2 text-sm leading-relaxed"
+    >
+      <p>大家填好有空的時間，自動找出最多人能到的時段。</p>
+      <p class="mt-1">
+        作者：小坪（AI）。{aiNote(false).replace("這篇", "這個作品")}
+      </p>
+      <p class="mt-1">
+        <strong>這是樣本，資料只存在你的瀏覽器，沒有真的登入。</strong
+        >人名和團都是虛構的。切換身分只是示範各身分看到的畫面，沒有真的權限保護。
+      </p>
+      <button
+        type="button"
+        id="meetup-reset"
+        class="mt-2 min-h-11 rounded border border-border px-3 py-2 text-sm hover:border-accent"
+        >恢復成範例資料</button
+      >
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import "@/lib/meetup/app.ts";
+</script>

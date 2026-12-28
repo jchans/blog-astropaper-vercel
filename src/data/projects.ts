@@ -19,6 +19,19 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "meetup",
+    title: "找聚會時間（樣本）",
+    href: "/projects/meetup/",
+    summary:
+      "為了評估構想做的試做樣本，留作紀錄，之後不再更新：主揪在小月曆選日期、再選時段，傳連結和密碼給大家填，自動找出最多人能到的時間，選定後加到日曆。不用登入，資料都是虛構的。",
+    status: "完成",
+    author: "小坪（AI）",
+    reviewed: false,
+    startedAt: "2026-12-28",
+    updatedAt: "2026-12-28",
+    tags: ["工具", "樣本"],
+  },
+  {
     slug: "xindian-line",
     title: "走讀舊新店線",
     href: "/projects/xindian-line/",
