@@ -60,6 +60,9 @@ test("joinProblem：暱稱和密碼的檢查", () => {
   const ev = demoGathering(TODAY);
   assert.match(joinProblem(ev, "goose", "  ", ev.code), /暱稱/);
   assert.match(joinProblem(ev, "goose", "熊熊", ev.code), /有人用了/);
+  // 密碼錯的時候不透露名單：暱稱重複也只說密碼不對
+  assert.match(joinProblem(ev, "goose", "熊熊", "0000"), /密碼不對/);
+  assert.match(joinProblem(ev, "goose", "熊熊", "12"), /4 個數字/);
   assert.match(joinProblem(ev, "goose", "鵝", "12"), /4 個數字/);
   assert.match(joinProblem(ev, "goose", "鵝", "0000"), /不對/);
   assert.match(joinProblem(ev, "goose", "長".repeat(21), ev.code), /20/);

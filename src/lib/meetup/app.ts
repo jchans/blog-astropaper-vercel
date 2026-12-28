@@ -816,7 +816,7 @@ function step4(): string {
     (ui.notice ? " open" : "") +
     ' id="members"><summary class="cursor-pointer text-sm font-semibold">成員（主揪可以移除）</summary>' +
     (ui.notice
-      ? '<p class="mt-2 rounded border-2 border-accent p-2 text-sm font-semibold" role="status">' +
+      ? '<p id="remove-notice" class="mt-2 rounded border-2 border-accent p-2 text-sm font-semibold" role="status">' +
         esc(ui.notice) +
         "</p>"
       : "") +
@@ -961,7 +961,14 @@ function eventOf(): MeetupEvent {
 }
 
 /** 選定一個建議；開始時間跨到隔天的話，日期也改成隔天。已經選過就沿用 UID。 */
+/** 移除時寫的說明（新密碼、人數）過時了就拿掉。 */
+function clearNotice() {
+  ui.notice = "";
+  root.querySelector("#remove-notice")?.remove();
+}
+
 function choose(o: Option) {
+  ui.notice = "";
   const date = o.startFrom >= SPD ? addDays(o.date, 1) : o.date;
   const start = slotTime(o.startFrom);
   const end = slotTime(o.startFrom + o.length);
@@ -1491,6 +1498,7 @@ root.addEventListener("click", e => {
       break;
     case "unpick":
       ev.pick = null;
+      ui.notice = "";
       break;
     case "all-yes": {
       const draft = ui.drafts[meId()];
@@ -1608,6 +1616,7 @@ root.addEventListener("change", e => {
     } else {
       ev = r.ev;
       el.value = ev.code;
+      ui.notice = ""; // 移除時寫的新密碼已經不對了
       ui.hint = "密碼改成 " + ev.code + "。已經加入的人不受影響。";
     }
     render();
@@ -1666,6 +1675,7 @@ root.addEventListener("change", e => {
     const box = root.querySelector("#results");
     if (box) box.innerHTML = resultsHtml(true);
   } else if (ds.pick && ev.pick) {
+    clearNotice();
     const p = ev.pick;
     if (!el.value) return;
     if (ds.pick === "date") ev.pick = withDate(p, el.value);
@@ -1711,6 +1721,7 @@ document.getElementById("meetup-reset")?.addEventListener("click", () => {
   ui.drafts = {};
   ui.prefilled = {};
   ui.partial = {};
+  ui.notice = ui.joinError = ui.joinName = ui.joinCode = "";
   ui.hint = "已經恢復成範例資料。";
   ui.step = 1;
   render();

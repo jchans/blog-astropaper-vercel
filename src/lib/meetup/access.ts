@@ -28,15 +28,16 @@ export function joinProblem(
   const n = name.trim();
   if (!n) return "請填暱稱。";
   if ([...n].length > NAME_MAX) return "暱稱最多 " + NAME_MAX + " 個字。";
+  const c = cleanCode(code);
+  if (!isCode(c)) return "密碼是 " + CODE_DIGITS + " 個數字。";
+  if (c !== ev.code) return "密碼不對，再跟主揪確認一次。";
+  // 密碼對了才查暱稱重複，不然沒有密碼的人也能試出名單上有誰
   if (
     ev.players.some(
       p => p.id !== id && !ev.removed.includes(p.id) && p.name.trim() === n
     )
   )
     return "這個暱稱有人用了，換一個。";
-  const c = cleanCode(code);
-  if (!isCode(c)) return "密碼是 " + CODE_DIGITS + " 個數字。";
-  if (c !== ev.code) return "密碼不對，再跟主揪確認一次。";
   return null;
 }
 

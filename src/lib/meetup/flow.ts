@@ -261,11 +261,11 @@ function toOverrides(
   return out;
 }
 
-/** 算出席用的名單：主揪選的時段都算可以；其他人只算送出的回答；移除的人不算。 */
 /** 算進結果的人：加入了、沒被移除（主揪一定算）。 */
 export const counted = (ev: Gathering, p: Player) =>
   p.id === ev.organizerId || (p.joined && !ev.removed.includes(p.id));
 
+/** 算出席用的名單：主揪選的時段都算可以；其他人只算送出的回答；還沒加入、移除的人不算。 */
 export function eventPeople(ev: Gathering): Person[] {
   return ev.players
     .filter(p => counted(ev, p))
