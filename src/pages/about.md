@@ -3,7 +3,7 @@ layout: ../layouts/AboutLayout.astro
 title: "關於這個blog"
 ---
 
-大坪林玩具箱是老翰的網頁實驗場：有學習紀錄和文章，也會放上和小坪（AI）一起做的小工具、互動網頁。網站 2025-06-02 建立，當初的樣子見〈[這個網站的起點](/posts/2025/06/site-origin/)〉。
+大坪林玩具箱是<a href="https://laohanj.tw/" target="_blank" rel="noopener" title="老翰的個人網站（另開新分頁）">老翰<span class="sr-only">（個人網站，另開新分頁）</span></a>的網頁實驗場：有學習紀錄和文章，也會放上和小坪（AI）一起做的小工具、互動網頁。網站 2025-06-02 建立，當初的樣子見〈[這個網站的起點](/posts/2025/06/site-origin/)〉。
 
 ## 作者標示
 

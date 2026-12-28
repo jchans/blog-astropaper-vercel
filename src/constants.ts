@@ -1,5 +1,6 @@
 import IconMail from "@/assets/icons/IconMail.svg";
 import IconGitHub from "@/assets/icons/IconGitHub.svg";
+import IconWorld from "@/assets/icons/IconWorld.svg";
 import IconBrandX from "@/assets/icons/IconBrandX.svg";
 import IconLinkedin from "@/assets/icons/IconLinkedin.svg";
 import IconWhatsapp from "@/assets/icons/IconWhatsapp.svg";
@@ -8,6 +9,12 @@ import IconTelegram from "@/assets/icons/IconTelegram.svg";
 import IconPinterest from "@/assets/icons/IconPinterest.svg";
 
 export const SOCIALS = [
+  {
+    name: "Website",
+    href: "https://laohanj.tw/",
+    linkTitle: `老翰的個人網站`,
+    icon: IconWorld,
+  },
   {
     name: "Github",
     href: "https://github.com/jchans",
