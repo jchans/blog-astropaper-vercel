@@ -49,8 +49,11 @@ export function joinStep(
     p => p.id !== selfId && counted(ev, p) && p.name.trim() === n
   );
   if (!other) return { kind: "join" };
-  // 主揪和團員不能用暱稱接回（正式版要登入）
-  if (other.kind !== "guest") return problem("這個暱稱有人用了，換一個。");
+  // 主揪和團員不能用暱稱接回（正式版要登入）；接回也只給非團員用，
+  // 被移除的團員重新加入時撞到別人的暱稱，一律請他換一個
+  const self = ev.players.find(p => p.id === selfId);
+  if (other.kind !== "guest" || (self && self.kind !== "guest"))
+    return problem("這個暱稱有人用了，換一個。");
   return { kind: "reclaim", id: other.id, name: other.name };
 }
 
@@ -64,6 +67,25 @@ export function joinProblem(
   const s = joinStep(ev, id, name, code);
   if (s.kind === "problem") return s.problem;
   if (s.kind === "reclaim") return "這個暱稱有人用了，換一個。";
+  return null;
+}
+
+/**
+ * 加入後在填寫頁改暱稱的檢查：暱稱用來接回，所以不能空白、不能太長、
+ * 不能跟其他算進結果的人（主揪、團員也算）一樣。沒問題回傳 null。
+ */
+export function renameProblem(
+  ev: Gathering,
+  id: string,
+  name: string
+): string | null {
+  const n = name.trim();
+  if (!n) return "暱稱不能空白。";
+  if ([...n].length > NAME_MAX) return "暱稱最多 " + NAME_MAX + " 個字。";
+  if (
+    ev.players.some(p => p.id !== id && counted(ev, p) && p.name.trim() === n)
+  )
+    return "這個暱稱有人用了，換一個。";
   return null;
 }
 

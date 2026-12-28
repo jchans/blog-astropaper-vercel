@@ -9,6 +9,7 @@ import {
   joinProblem,
   joinStep,
   reclaimProblem,
+  renameProblem,
   sanitizeGuestId,
   newCode,
   pickAttending,
@@ -234,4 +235,29 @@ test("sanitizeGuestId：舊存檔沒有這欄就用範例的人", () => {
   assert.equal(sanitizeGuestId("bear", ev, "goose"), "goose"); // 團員不行
   assert.equal(sanitizeGuestId("gone", ev, "goose"), "goose");
   assert.equal(sanitizeGuestId(42, ev, "goose"), "goose");
+});
+
+test("被移除的團員重新加入時撞到非團員的暱稱，不能接回", () => {
+  const r = removePlayer(demoGathering(TODAY), "penguin", () => 0.5);
+  assert.match(joinStep(r.ev, "penguin", "狐狸", r.code).problem, /有人用了/);
+  assert.deepEqual(joinStep(r.ev, "penguin", "企鵝", r.code), { kind: "join" });
+  // 非團員和換了瀏覽器的還是可以
+  assert.equal(joinStep(r.ev, "goose", "狐狸", r.code).kind, "reclaim");
+  assert.equal(joinStep(r.ev, null, "狐狸", r.code).kind, "reclaim");
+});
+
+test("renameProblem：加入後改暱稱也要能接回", () => {
+  const ev = demoGathering(TODAY);
+  assert.equal(renameProblem(ev, "fox", " 小狐 "), null);
+  assert.equal(renameProblem(ev, "fox", "狐狸"), null); // 自己原本的名字
+  assert.match(renameProblem(ev, "fox", "  "), /空白/);
+  assert.match(renameProblem(ev, "fox", "長".repeat(21)), /20/);
+  assert.equal(renameProblem(ev, "fox", "長".repeat(20)), null);
+  assert.match(renameProblem(ev, "fox", "熊熊"), /有人用了/); // 團員
+  assert.match(renameProblem(ev, "fox", "兔兔"), /有人用了/); // 主揪
+  assert.match(renameProblem(ev, "bear", "狐狸"), /有人用了/); // 非團員
+  // 還沒加入、被移除的人不算
+  assert.equal(renameProblem(ev, "fox", "路人鵝"), null);
+  const r = removePlayer(ev, "cat", () => 0.5);
+  assert.equal(renameProblem(r.ev, "fox", "貓貓"), null);
 });

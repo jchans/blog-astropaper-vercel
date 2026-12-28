@@ -69,6 +69,7 @@ import {
   join,
   joinStep,
   reclaimProblem,
+  renameProblem,
   sanitizeGuestId,
   removePlayer,
   setCode,
@@ -1090,7 +1091,9 @@ function playerView(): string {
     hours(ev.length) +
     "。選你可以的日期和時段。</p>";
   h +=
-    '<label class="mt-3 grid max-w-xs gap-1 text-sm">你的暱稱<input type="text" data-nick value="' +
+    '<label class="mt-3 grid max-w-xs gap-1 text-sm">你的暱稱<input type="text" data-nick maxlength="' +
+    NAME_MAX +
+    '" value="' +
     esc(p.name) +
     '" class="' +
     field +
@@ -1512,6 +1515,7 @@ root.addEventListener("click", e => {
     case "role":
       ui.as = v as PlayerKind;
       ui.justSubmitted = false;
+      ui.reclaim = null;
       ui.notice = ui.joinError = ui.joinName = ui.joinCode = "";
       window.scrollTo({ top: 0 });
       break;
@@ -1751,8 +1755,15 @@ root.addEventListener("change", e => {
         : { ...cur, end: Number(el.value) };
     return;
   } else if ("nick" in ds) {
-    const name = el.value.trim().slice(0, 40);
-    if (name) me().name = name;
+    const p = me();
+    const problem = renameProblem(ev, p.id, el.value);
+    if (problem) {
+      el.value = p.name;
+      ui.hint = problem + "改回「" + p.name + "」。";
+      render();
+      return;
+    }
+    p.name = el.value.trim();
   } else if (ds.crit) {
     if (ds.crit === "minPeople")
       ev.minPeople = Math.max(1, Number(el.value) || 1);
