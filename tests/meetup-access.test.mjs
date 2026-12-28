@@ -7,6 +7,9 @@ import {
   isCode,
   join,
   joinProblem,
+  joinStep,
+  reclaimProblem,
+  sanitizeGuestId,
   newCode,
   pickAttending,
   removePlayer,
@@ -171,4 +174,64 @@ test("還沒加入的人不算進結果，加入後才算", () => {
   const j = join(ev, "goose", "鵝", ev.code).ev;
   assert.ok(eventPeople(j).some(p => p.id === "goose"));
   assert.equal(dayCounts(j, sat).unset, before.unset + 1);
+});
+
+test("joinStep：已加入的非團員可以接回，主揪和團員不行", () => {
+  const ev = demoGathering(TODAY);
+  // 換了瀏覽器（selfId 是 null）輸入狐狸 → 問是不是他
+  assert.deepEqual(joinStep(ev, null, " 狐狸 ", ev.code), { kind: "reclaim", id: "fox", name: "狐狸" });
+  // 範例的路人鵝輸入狐狸也一樣（已知的取捨）
+  assert.equal(joinStep(ev, "goose", "狐狸", ev.code).kind, "reclaim");
+  assert.match(joinStep(ev, null, "熊熊", ev.code).problem, /有人用了/);
+  assert.match(joinStep(ev, null, "兔兔", ev.code).problem, /有人用了/);
+  // 密碼錯只說密碼不對
+  assert.match(joinStep(ev, null, "狐狸", "0000").problem, /密碼不對/);
+  assert.match(joinStep(ev, null, "熊熊", "0000").problem, /密碼不對/);
+  // 新暱稱 → 新加入
+  assert.deepEqual(joinStep(ev, null, "小明", ev.code), { kind: "join" });
+  // 還沒加入的路人鵝不算已加入，不能接回
+  assert.deepEqual(joinStep(ev, null, "路人鵝", ev.code), { kind: "join" });
+  // 被移除的人不能接回，照原規則從頭填
+  const r = removePlayer(ev, "fox", () => 0.5);
+  assert.deepEqual(joinStep(r.ev, null, "狐狸", r.code), { kind: "join" });
+});
+
+test("reclaimProblem：確認時再檢查密碼和名單，接回不改資料", () => {
+  const ev = demoGathering(TODAY);
+  const before = JSON.stringify(ev);
+  assert.equal(reclaimProblem(ev, "fox", ev.code), null);
+  assert.equal(JSON.stringify(ev), before);
+  assert.equal(eventPeople(ev).length, eventPeople(demoGathering(TODAY)).length);
+  // 問完之後主揪換了密碼
+  assert.match(reclaimProblem(setCode(ev, "1111").ev, "fox", ev.code), /密碼不對/);
+  // 問完之後被移除了：用新密碼也不能接回
+  const r = removePlayer(ev, "fox", () => 0.5);
+  assert.match(reclaimProblem(r.ev, "fox", r.code), /沒辦法接回/);
+  assert.match(reclaimProblem(ev, "bear", ev.code), /沒辦法接回/);
+  assert.match(reclaimProblem(ev, "goose", ev.code), /沒辦法接回/);
+  assert.match(reclaimProblem(ev, "nobody", ev.code), /沒辦法接回/);
+  // 接回後看得到他之前送出的回答
+  assert.equal(ev.players.find(p => p.id === "fox").submitted, true);
+});
+
+test("換了瀏覽器用新暱稱加入是新的一個人，原本的留在名單上", () => {
+  const ev = demoGathering(TODAY);
+  const n = eventPeople(ev).length;
+  const r = join(ev, "g-new", "小明", ev.code);
+  assert.equal(r.problem, null);
+  assert.equal(eventPeople(r.ev).length, n + 1);
+  assert.ok(eventPeople(r.ev).some(p => p.id === "fox"));
+  assert.equal(r.ev.players.find(p => p.id === "g-new").kind, "guest");
+  // 新的人也可以之後接回
+  assert.equal(joinStep(r.ev, null, "小明", ev.code).kind, "reclaim");
+});
+
+test("sanitizeGuestId：舊存檔沒有這欄就用範例的人", () => {
+  const ev = demoGathering(TODAY);
+  assert.equal(sanitizeGuestId(undefined, ev, "goose"), "goose");
+  assert.equal(sanitizeGuestId(null, ev, "goose"), null);
+  assert.equal(sanitizeGuestId("fox", ev, "goose"), "fox");
+  assert.equal(sanitizeGuestId("bear", ev, "goose"), "goose"); // 團員不行
+  assert.equal(sanitizeGuestId("gone", ev, "goose"), "goose");
+  assert.equal(sanitizeGuestId(42, ev, "goose"), "goose");
 });

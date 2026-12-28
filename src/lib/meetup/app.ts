@@ -67,6 +67,9 @@ import {
   NAME_MAX,
   accessOf,
   join,
+  joinStep,
+  reclaimProblem,
+  sanitizeGuestId,
   removePlayer,
   setCode,
 } from "./access.ts";
@@ -102,6 +105,10 @@ interface Ui {
   joinError: string;
   /** 主揪移除成員後的說明。 */
   notice: string;
+  /** 這個瀏覽器認得的非團員；null 是假裝換了瀏覽器、還沒認出來。 */
+  guestId: string | null;
+  /** 等玩家確認「你是之前加入的某某嗎？」。不存檔，重新整理就回到加入畫面。 */
+  reclaim: { id: string; name: string; code: string } | null;
 }
 
 function taipeiToday(): DateStr {
@@ -120,6 +127,7 @@ function load(): {
   step: Step;
   drafts: Record<string, Answers>;
   prefilled: Record<string, boolean>;
+  guestId: string | null;
 } {
   try {
     const raw = localStorage.getItem(KEY);
@@ -147,7 +155,8 @@ function load(): {
             drafts[p.id] = sanitizeAnswers(rd[p.id], ev.dates);
             prefilled[p.id] = rp[p.id] === true;
           }
-        return { ev, as, step, drafts, prefilled };
+        const guestId = sanitizeGuestId(s.guestId, ev, ACTING.guest);
+        return { ev, as, step, drafts, prefilled, guestId };
       }
     }
   } catch {
@@ -159,6 +168,7 @@ function load(): {
     step: 1,
     drafts: {},
     prefilled: {},
+    guestId: ACTING.guest,
   };
 }
 
@@ -179,6 +189,8 @@ const ui: Ui = {
   joinCode: "",
   joinError: "",
   notice: "",
+  guestId: loaded.guestId,
+  reclaim: null,
 };
 
 function save() {
@@ -191,6 +203,7 @@ function save() {
         step: ui.step,
         drafts: ui.drafts,
         prefilled: ui.prefilled,
+        guestId: ui.guestId,
       })
     );
   } catch {
@@ -206,7 +219,7 @@ const esc = (s: string) =>
         c
       ]!
   );
-const meId = () => ACTING[ui.as];
+const meId = () => (ui.as === "guest" ? (ui.guestId ?? "") : ACTING[ui.as]);
 const me = () => ev.players.find(p => p.id === meId())!;
 const nameOf = (id: string) => ev.players.find(p => p.id === id)?.name ?? id;
 const hours = (slots: number) => {
@@ -280,7 +293,12 @@ function roleBar(): string {
   const roles: [PlayerKind, string][] = [
     ["organizer", "主揪（" + nameOf(ACTING.organizer) + "）"],
     ["member", "玩家・團員（" + nameOf(ACTING.member) + "）"],
-    ["guest", "玩家・非團員（" + nameOf(ACTING.guest) + "）"],
+    [
+      "guest",
+      "玩家・非團員（" +
+        (ui.guestId ? nameOf(ui.guestId) : "換了瀏覽器") +
+        "）",
+    ],
   ];
   const cur = roles.find(([r]) => r === ui.as)![1];
   return (
@@ -1005,7 +1023,19 @@ function ensureDraft(p: Player) {
 
 // 還沒加入或被移除：只看得到這個畫面，聚會名稱、主揪、日期都不顯示
 function joinView(removed: boolean): string {
-  const p = me();
+  const p = me() as Player | undefined;
+  if (ui.reclaim)
+    return (
+      '<h2 class="' +
+      h2 +
+      '" id="join-title" tabindex="-1">你是之前加入的「' +
+      esc(ui.reclaim.name) +
+      '」嗎？</h2><p class="mt-1 text-sm">是的話，接著用他之前送出的回答填。</p><div class="mt-3 grid max-w-xs gap-2"><button type="button" data-act="reclaim-yes" class="' +
+      seg(true) +
+      '">是，接著填</button><button type="button" data-act="reclaim-no" class="' +
+      seg(false) +
+      '">不是，換一個暱稱</button></div>'
+    );
   let h = removed
     ? '<h2 class="' +
       h2 +
@@ -1019,7 +1049,7 @@ function joinView(removed: boolean): string {
     '<form data-form="join" class="mt-3 grid max-w-xs gap-3 text-sm" novalidate><label class="grid gap-1">你的暱稱<input type="text" data-join="name" maxlength="' +
     NAME_MAX +
     '" autocomplete="nickname" value="' +
-    esc(ui.joinName || (removed ? "" : p.name)) +
+    esc(ui.joinName || (removed || !p ? "" : p.name)) +
     '" class="' +
     field +
     '" /></label><label class="grid gap-1">密碼（' +
@@ -1045,7 +1075,8 @@ function joinView(removed: boolean): string {
 }
 
 function playerView(): string {
-  const p = me();
+  const p = me() as Player | undefined;
+  if (!p) return joinView(false);
   const acc = accessOf(ev, p.id);
   if (acc !== "in") return joinView(acc === "removed");
   ensureDraft(p);
@@ -1104,6 +1135,11 @@ function playerView(): string {
       summaryTable() +
       resultsHtml(false) +
       pickSection();
+  if (p.kind === "guest")
+    h +=
+      '<div class="mt-6 rounded border-2 border-dashed border-accent p-3 text-sm"><p>樣本用：換了手機或瀏覽器時，網站認不出你，要再輸入暱稱和聚會密碼接回。還沒送出的不會帶過去。</p><button type="button" data-act="switch-browser" class="' +
+      btn +
+      ' mt-2">假裝換了瀏覽器</button></div>';
   return h;
 }
 
@@ -1369,18 +1405,51 @@ function removeAndTell(id: string) {
   ui.notice = msg;
 }
 
-/** 玩家用暱稱和密碼加入。 */
+/** 玩家用暱稱和密碼加入；暱稱是已加入的非團員就先問是不是他。 */
 function tryJoin(name: string, code: string): boolean {
-  const p = me();
-  const r = join(ev, p.id, name, code);
+  const self = (me() as Player | undefined) ?? null;
   ui.joinName = name;
   ui.joinCode = code;
-  ui.joinError = r.problem ?? "";
-  if (r.problem) return false;
+  const step = joinStep(ev, self?.id ?? null, name, code);
+  ui.joinError = step.kind === "problem" ? step.problem : "";
+  if (step.kind === "problem") return false;
+  if (step.kind === "reclaim") {
+    ui.reclaim = { id: step.id, name: step.name, code };
+    return false;
+  }
+  // 範例裡還沒加入或被移除的那個人就用原本的；換了瀏覽器的是新的一個人
+  const id =
+    self && accessOf(ev, self.id) !== "in"
+      ? self.id
+      : "g" + Date.now().toString(36) + Math.floor(Math.random() * 1e4);
+  const r = join(ev, id, name, code);
+  if (r.problem) {
+    ui.joinError = r.problem;
+    return false;
+  }
   ev = r.ev;
-  delete ui.drafts[p.id];
-  delete ui.prefilled[p.id];
+  if (ui.as === "guest") ui.guestId = id;
+  delete ui.drafts[id];
+  delete ui.prefilled[id];
   ui.joinName = ui.joinCode = "";
+  return true;
+}
+
+/** 確認接回：再檢查一次，通過就換成那個人，帶回已送出的回答。 */
+function confirmReclaim(): boolean {
+  const rc = ui.reclaim;
+  if (!rc) return false;
+  ui.reclaim = null;
+  const problem = reclaimProblem(ev, rc.id, rc.code);
+  if (problem) {
+    ui.joinError = problem;
+    return false;
+  }
+  ui.guestId = rc.id;
+  // 草稿在舊的瀏覽器裡，這裡只有已送出的
+  delete ui.drafts[rc.id];
+  delete ui.prefilled[rc.id];
+  ui.joinName = ui.joinCode = ui.joinError = "";
   return true;
 }
 
@@ -1483,6 +1552,25 @@ root.addEventListener("click", e => {
         d,
         (ev.windows[d] ?? []).filter((_, i) => i !== idx)
       );
+      break;
+    case "reclaim-yes":
+      confirmReclaim();
+      window.scrollTo({ top: 0 });
+      break;
+    case "reclaim-no":
+      ui.reclaim = null;
+      ui.joinName = "";
+      ui.joinError = "";
+      break;
+    case "switch-browser":
+      if (ui.guestId) {
+        delete ui.drafts[ui.guestId];
+        delete ui.prefilled[ui.guestId];
+      }
+      ui.guestId = null;
+      ui.joinName = ui.joinCode = ui.joinError = "";
+      ui.justSubmitted = false;
+      window.scrollTo({ top: 0 });
       break;
     case "remove": {
       const id = el.dataset.id!;
@@ -1722,6 +1810,8 @@ document.getElementById("meetup-reset")?.addEventListener("click", () => {
   ui.prefilled = {};
   ui.partial = {};
   ui.notice = ui.joinError = ui.joinName = ui.joinCode = "";
+  ui.guestId = ACTING.guest;
+  ui.reclaim = null;
   ui.hint = "已經恢復成範例資料。";
   ui.step = 1;
   render();
@@ -1741,10 +1831,17 @@ if (pm && /^\d{4}-\d{2}$/.test(pm)) ui.month = pm;
 const prm = params.get("remove");
 // 玩家的畫面先移除再處理加入（?remove=penguin&joined=1 看重新加入）；主揪的在選定之後
 if (prm && ui.as !== "organizer") removeAndTell(prm);
+// ?switched=1 假裝換了瀏覽器；?name=狐狸 用這個暱稱和目前的密碼試著加入（看確認畫面）
+if (params.get("switched") === "1" && ui.as === "guest") ui.guestId = null;
+const pname = params.get("name");
+if (pname !== null && ui.as !== "organizer") tryJoin(pname, ev.code);
 const pcode = params.get("code");
-if (pcode !== null && ui.as !== "organizer") tryJoin(me().name, pcode);
+const hasMe = () => ev.players.some(p => p.id === meId());
+if (pcode !== null && ui.as !== "organizer")
+  tryJoin(hasMe() ? me().name : "", pcode);
 if (
   ui.as !== "organizer" &&
+  hasMe() &&
   accessOf(ev, me().id) !== "in" &&
   ["joined", "draft", "submitted"].some(k => params.has(k))
 )
@@ -1752,6 +1849,7 @@ if (
 if (
   params.get("draft") === "sample" &&
   ui.as !== "organizer" &&
+  hasMe() &&
   ev.dates.length >= 2
 ) {
   const p = me();
@@ -1767,7 +1865,7 @@ if (
     [d1]: part,
   };
 }
-if (params.get("submitted") === "1" && ui.as !== "organizer") {
+if (params.get("submitted") === "1" && ui.as !== "organizer" && hasMe()) {
   const p = me();
   ensureDraft(p);
   for (const d of ev.dates)

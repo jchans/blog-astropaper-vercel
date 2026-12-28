@@ -2,7 +2,7 @@
 // 沒加入的人連資料都不會送到瀏覽器，猜錯幾次也要暫停。
 import { SLOT_MINUTES, slotOf, statusOver } from "./schedule.ts";
 import { durationMinutes } from "./ics.ts";
-import { eventPeople, type Gathering, type Player } from "./flow.ts";
+import { counted, eventPeople, type Gathering, type Player } from "./flow.ts";
 import { CODE_DIGITS, cleanCode, isCode, newCode } from "./code.ts";
 
 export { CODE_DIGITS, cleanCode, isCode, newCode };
@@ -18,27 +18,87 @@ export function accessOf(ev: Gathering, id: string): Access {
   return ev.players.find(p => p.id === id)?.joined ? "in" : "join";
 }
 
-/** 加入前的檢查；沒問題回傳 null。 */
+/**
+ * 加入畫面按下「加入」之後要做什麼。selfId 是這個瀏覽器認得的人（換了瀏覽器是 null）。
+ * - problem：有問題，顯示訊息。密碼先查，錯了只說密碼不對，不透露名單。
+ * - reclaim：暱稱是已加入的非團員，問「你是之前加入的某某嗎？」。
+ *   輸入的是別的非團員也一樣（知道密碼就能冒充，朋友約聚會可以接受）。
+ * - join：新加入（或被移除的人從頭填）。
+ */
+export type JoinStep =
+  | { kind: "problem"; problem: string }
+  | { kind: "reclaim"; id: string; name: string }
+  | { kind: "join" };
+
+export function joinStep(
+  ev: Gathering,
+  selfId: string | null,
+  name: string,
+  code: string
+): JoinStep {
+  const problem = (p: string): JoinStep => ({ kind: "problem", problem: p });
+  const c = cleanCode(code);
+  if (!isCode(c)) return problem("密碼是 " + CODE_DIGITS + " 個數字。");
+  if (c !== ev.code) return problem("密碼不對，再跟主揪確認一次。");
+  const n = name.trim();
+  if (!n) return problem("請填暱稱。");
+  if ([...n].length > NAME_MAX)
+    return problem("暱稱最多 " + NAME_MAX + " 個字。");
+  // 只比對看得到的人：還沒加入、被移除的不算（被移除的人照原規則從頭填）
+  const other = ev.players.find(
+    p => p.id !== selfId && counted(ev, p) && p.name.trim() === n
+  );
+  if (!other) return { kind: "join" };
+  // 主揪和團員不能用暱稱接回（正式版要登入）
+  if (other.kind !== "guest") return problem("這個暱稱有人用了，換一個。");
+  return { kind: "reclaim", id: other.id, name: other.name };
+}
+
+/** 加入前的檢查（不接回）；沒問題回傳 null。 */
 export function joinProblem(
   ev: Gathering,
   id: string,
   name: string,
   code: string
 ): string | null {
-  const n = name.trim();
-  if (!n) return "請填暱稱。";
-  if ([...n].length > NAME_MAX) return "暱稱最多 " + NAME_MAX + " 個字。";
-  const c = cleanCode(code);
-  if (!isCode(c)) return "密碼是 " + CODE_DIGITS + " 個數字。";
-  if (c !== ev.code) return "密碼不對，再跟主揪確認一次。";
-  // 密碼對了才查暱稱重複，不然沒有密碼的人也能試出名單上有誰
-  if (
-    ev.players.some(
-      p => p.id !== id && !ev.removed.includes(p.id) && p.name.trim() === n
-    )
-  )
-    return "這個暱稱有人用了，換一個。";
+  const s = joinStep(ev, id, name, code);
+  if (s.kind === "problem") return s.problem;
+  if (s.kind === "reclaim") return "這個暱稱有人用了，換一個。";
   return null;
+}
+
+/**
+ * 按「是，接著填」時再檢查一次：問完到按下之間，主揪可能換了密碼或移除了他。
+ * 沒問題回傳 null；接回不改聚會資料（名單人數不變，已送出的回答照舊）。
+ */
+export function reclaimProblem(
+  ev: Gathering,
+  id: string,
+  code: string
+): string | null {
+  if (cleanCode(code) !== ev.code) return "密碼不對，再跟主揪確認一次。";
+  const p = ev.players.find(x => x.id === id);
+  if (!p || p.kind !== "guest" || !counted(ev, p))
+    return "沒辦法接回，請重新輸入暱稱和密碼。";
+  return null;
+}
+
+/**
+ * 讀存檔裡「這個瀏覽器認得的非團員」：null 是假裝換了瀏覽器；
+ * 舊存檔沒有這欄，或那個人已經不在名單上，就用範例的人。
+ */
+export function sanitizeGuestId(
+  raw: unknown,
+  ev: Gathering,
+  fallback: string
+): string | null {
+  if (raw === null) return null;
+  if (
+    typeof raw === "string" &&
+    ev.players.some(p => p.id === raw && p.kind === "guest")
+  )
+    return raw;
+  return fallback;
 }
 
 /** 用暱稱和密碼加入。被移除的人用新密碼可以再加入，從頭開始填。 */
