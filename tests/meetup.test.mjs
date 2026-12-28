@@ -335,7 +335,7 @@ test("改開始時間保持長度，改結束才改長度，改期 SEQUENCE 加�
 
 test("UID 固定格式、不含聚會時間", () => {
   const u = makeUid(Date.UTC(2026, 11, 28), 0.5);
-  assert.match(u, /^meetup-[0-9a-z]+-[0-9a-z]{6}@blog-astropaper-vercel\.vercel\.app$/);
+  assert.match(u, /^meetup-[0-9a-z]+-[0-9a-z]{6}@learn\.laohanj\.tw$/);
   assert.equal(u, makeUid(Date.UTC(2026, 11, 28), 0.5));
   assert.notEqual(u, makeUid(Date.UTC(2026, 11, 28), 0.25));
 });

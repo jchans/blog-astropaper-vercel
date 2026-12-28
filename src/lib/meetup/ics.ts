@@ -147,7 +147,7 @@ export function googleCalendarUrl(ev: MeetupEvent): string {
 export function makeUid(
   now: number,
   rand: number,
-  host = "blog-astropaper-vercel.vercel.app"
+  host = "learn.laohanj.tw"
 ): string {
   const r = Math.floor(rand * 36 ** 6)
     .toString(36)

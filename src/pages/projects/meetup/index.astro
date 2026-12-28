@@ -10,7 +10,7 @@ const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
 
 <Layout
   title={`找聚會時間（樣本） | ${SITE.title}`}
-  description="大家填好有空的時間，自動找出最多人能到的時段。這是不用登入的樣本，資料都是虛構的。"
+  description="為了評估「找聚會時間」構想做的試做樣本，留作紀錄：大家填好有空的時間，自動找出最多人能到的時段。不用登入，資料都是虛構的。"
 >
   <Header />
   <main id="main-content" class="mx-auto w-full max-w-3xl px-4 pb-12">
@@ -23,11 +23,20 @@ const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
     <p class="mt-1 text-xs">
       {aiNote(false).replace("這篇", "")}
     </p>
-    <p class="text-xs font-semibold">
-      樣本：資料只存在你的瀏覽器，沒有真的登入。<a class={link} href="#about"
-        >說明</a
-      >
-    </p>
+    <div
+      class="mt-2 rounded border-2 border-dashed border-accent px-3 py-2 text-xs leading-relaxed"
+    >
+      <p>
+        <strong>這是試做的樣本，留作紀錄。</strong>2026-12-28
+        為了評估「找聚會時間」這個構想而做，之後不會再更新；正式版會另外做。
+      </p>
+      <p class="mt-1">
+        資料只存在你的瀏覽器，人名和團都是虛構的，沒有真的登入；「給連結」產生的連結傳給別人打不開。<a
+          class={link}
+          href="#about">說明</a
+        >
+      </p>
+    </div>
     <div id="meetup-app">
       <noscript><p class="mt-6">這個樣本需要開啟 JavaScript。</p></noscript>
     </div>
