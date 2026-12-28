@@ -1,5 +1,5 @@
 export const SITE = {
-  website: "https://blog-astropaper-vercel.vercel.app/", // replace this with your deployed domain
+  website: "https://learn.laohanj.tw/", // 正式網址；canonical、og:url、RSS、sitemap 都用這個
   author: "老翰",
   profile: "",
   desc: "老翰的網頁實驗場：學習紀錄、文章和小作品",
