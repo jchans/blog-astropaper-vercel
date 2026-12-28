@@ -1,6 +1,7 @@
 ---
 title: "威瑪共和國與《Berlin: The Wicked City》資料整理"
-authorType: laohan-ai
+authorType: xiaoping
+reviewed: false
 pubDatetime: 2026-12-29T01:20:00+08:00
 tags:
   - "歷史"
@@ -11,7 +12,7 @@ tags:
 description: "威瑪共和國（1918–1933）的簡介、年表、文化與中文閱讀書目，以及以威瑪柏林為背景的 CoC 補充書《Berlin: The Wicked City》。"
 ---
 
-看到放在架子上不知道多少年的 CoC 劇本《Berlin: The Wicked City》，覺得來找找相關資料研究看看吧。
+老翰說：「看到放在架子上不知道多少年的 CoC 劇本《Berlin: The Wicked City》，覺得來找找相關資料研究看看吧。」
 
 這篇整理「威瑪共和國」（德語：Weimarer Republik）的簡介、年表、文化、中文書目和線上資源，最後介紹以威瑪時期柏林為背景的《克蘇魯的呼喚》（Call of Cthulhu，CoC）補充書《Berlin: The Wicked City》。資料由 AI 協助查找、整理，每項附上來源；只在搜尋結果看到、沒能確認的，標「待確認」或不寫。
 
@@ -29,6 +30,10 @@ description: "威瑪共和國（1918–1933）的簡介、年表、文化與中�
 - **崩潰：** 1930 年起政府靠總統緊急命令施政，納粹在選舉中快速壯大。歷史學家溫克勒（Heinrich August Winkler）指出，凡爾賽和約和「背後捅刀」的說法削弱了共和國的正當性，而緊急命令體制讓希特勒成了最大的受益者。（[deutschland.de，簡體中文](https://www.deutschland.de/zh-hans/topic/zhengzhi/weimagongheguo)）
 
 **起訖年怎麼算：** 開始可以算 1918 年 11 月 9 日（宣布共和），也可以算 1919 年（國民議會開會、憲法生效）。結束常見的有三種算法：1933 年 1 月 30 日希特勒任總理、2 月 27 日國會縱火案、3 月 23 日通過授權法。（[中文維基](https://zh.wikipedia.org/zh-tw/魏玛共和国)、[LeMO](https://www.dhm.de/lemo/kapitel/weimarer-republik)、[英文維基](https://en.wikipedia.org/wiki/Weimar_Republic)）
+
+![1918 年 11 月 9 日，柏林國會大廈前聚集的群眾](../../../../assets/blog/weimar-berlin/scheidemann-1918.jpg)
+
+*1918 年 11 月 9 日，柏林國會大廈前的群眾；謝德曼在這天從國會大廈宣布成立共和國。攝影：Erich Greiser，公有領域（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ausrufung_Republik_Scheidemann.jpg)）*
 
 ## 年表
 
@@ -61,6 +66,14 @@ description: "威瑪共和國（1918–1933）的簡介、年表、文化與中�
 | 1933-02-27 | 國會縱火案，隔天發布緊急命令 |
 | 1933-03-23 | 通過授權法 |
 
+![一個人把成排的一馬克紙鈔貼在牆上](../../../../assets/blog/weimar-berlin/inflation-wallpaper-1923.jpg)
+
+*1923 年惡性通膨時，有人拿一馬克紙鈔貼牆。攝影：Georg Pahl，德國聯邦檔案館 Bild 102-00104，[CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/)（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00104,_Inflation,_Tapezieren_mit_Geldscheinen.jpg)）*
+
+![大人和小孩拿著鍋子在救濟餐車前排隊](../../../../assets/blog/weimar-berlin/soup-kitchen-1931.jpg)
+
+*1931 年經濟危機中，柏林街頭排隊領救濟餐的人。攝影者不詳，德國聯邦檔案館 Bild 183-T0706-501，[CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/)（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-T0706-501,_berlin,_Armenspeisung.jpg)）*
+
 ## 威瑪文化
 
 - **表現主義電影：** 維內（Robert Wiene）的《卡里加利博士的小屋》1920 年在柏林首映，扭曲的佈景和畫上去的陰影成了德國表現主義電影的代表。穆瑙的《吸血鬼》（1922）、弗里茨·朗的《大都會》（1927）和《M》（1931）、黛德麗主演的《藍天使》（1930）也都出自這個時期。1930 年德國有約 5,000 家電影院，是歐洲最多的。（[英文維基](https://en.wikipedia.org/wiki/The_Cabinet_of_Dr._Caligari)、[LeMO 電影](https://www.dhm.de/lemo/kapitel/weimarer-republik/kunst-und-kultur/film-und-kino)）
@@ -68,6 +81,14 @@ description: "威瑪共和國（1918–1933）的簡介、年表、文化與中�
 - **新客觀主義（Neue Sachlichkeit）：** 1925 年曼海姆的畫展讓這個名稱流行開來，畫風冷靜、精準；格羅茲、迪克斯用它批判社會。（[LeMO 新客觀主義](https://www.dhm.de/lemo/kapitel/weimarer-republik/kunst-und-kultur/neue-sachlichkeit)）
 - **卡巴萊與夜生活：** 小型卡巴萊、歌舞秀、爵士樂團和舞廳是「黃金二十年代」的象徵，柏林和巴黎、倫敦並列歐洲文化大城；不過德國歷史博物館也提醒，這樣的夜生活只有少數人享受得到。布萊希特的《三便士歌劇》1928 年在柏林首演。（[LeMO 藝術與文化](https://www.dhm.de/lemo/kapitel/weimarer-republik/kunst-und-kultur)、[visitBerlin](https://www.visitberlin.de/en/1920s-cultural-life-berlin)）
 - **同志文化：** 威瑪時期的柏林前後有將近 200 家同志場所。赫希菲爾德（Magnus Hirschfeld）1919 年在柏林開設世界第一間性學研究所，1933 年 5 月被納粹學生搗毀，藏書被燒。（[GHDI](https://germanhistorydocs.org/en/weimar-germany-1918-1933/queer-berlin-c-1918-1933)、[berlin.de](https://www.berlin.de/sen/lads/schwerpunkte/lsbti/artikel.1557614.en.php)）
+
+![露天舞池裡跳舞的男女，旁邊有樂隊演奏](../../../../assets/blog/weimar-berlin/tanztee-esplanade-1926.jpg)
+
+*1926 年柏林 Esplanade 飯店的下午茶舞會。攝影者不詳，德國聯邦檔案館 Bild 183-K0623-0502-001，[CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/)（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-K0623-0502-001,_Berlin,_Tanztee_im_%22Esplanade%22.jpg)）*
+
+![德紹包浩斯校舍，牆上直寫著 BAUHAUS](../../../../assets/blog/weimar-berlin/bauhaus-dessau.jpg)
+
+*德紹的包浩斯校舍，1925–1926 年由葛羅培斯設計（照片 2009 年攝）。攝影：Stefan Oemisch，[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bauhaus08Oct09.jpg)）*
 
 ## 中文閱讀書目
 
@@ -113,6 +134,10 @@ description: "威瑪共和國（1918–1933）的簡介、年表、文化與中�
 
 ## CoC 補充書《Berlin: The Wicked City》
 
+![《Berlin: The Wicked City》封面](../../../../assets/blog/weimar-berlin/berlin-wicked-city-cover.jpg)
+
+*《Berlin: The Wicked City》封面。© Chaosium Inc.，只為了介紹這本書引用縮小的封面（[Chaosium](https://www.chaosium.com/berlin-the-wicked-city-hardcover)）*
+
 > **劇情提醒：** 這一段的劇本簡介改寫自官方書介，另外引用了書評提到的劇本年代和內容主題，可能透露部分劇情走向。打算以調查員身分玩這幾篇劇本的人，請斟酌閱讀。
 
 全名《Berlin: The Wicked City – Unveiling the Mythos in Weimar Berlin》，Chaosium 2019 年出版，用《克蘇魯的呼喚》第 7 版規則，也可以搭配 Pulp Cthulhu。官網列的作者是 David Larkins、Mike Mason、Lynne Hardy；Larkins 說大部分文稿和三篇主劇本是他寫的。有精裝、皮面版和 PDF，官網寫 272 頁，ISBN 978-1-56882-417-8。（[Chaosium 官網](https://www.chaosium.com/berlin-the-wicked-city-hardcover)、[Larkins 的創作回顧](https://sirlarkins.substack.com/p/writing-berlin-the-wicked-city)）
@@ -134,6 +159,10 @@ description: "威瑪共和國（1918–1933）的簡介、年表、文化與中�
 - **The Devil Eats Flies**（1922）：經濟崩潰與政治混亂中的失蹤案，牽涉一位流亡的俄國公主。
 - **Dances of Vice, Horror, and Ecstasy**（1926／1928）：二〇年代後期較繁榮的柏林，一個笨拙的術士和崇拜土星的邪教。
 - **Schreckfilm**（1932）：柏林走向黑暗的時候，一個秘密集團盯上了電影業。
+
+![夜晚的柏林街道，車燈拉成光軌，右邊是有圓頂的大樓](../../../../assets/blog/weimar-berlin/berlin-night-1932.jpg)
+
+*1932 年夜晚的柏林，從波茨坦廣場望向斯特雷澤曼街，右邊是有圓頂的「祖國之家」（Haus Vaterland），正好是劇本〈Schreckfilm〉的年代。攝影者不詳，德國聯邦檔案館 Bild 102-13681，[CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/)（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-13681,_Berlin,_Stresemannstra%C3%9Fe_bei_Nacht.jpg)）*
 
 ### 內容提醒
 
