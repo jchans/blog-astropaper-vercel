@@ -259,6 +259,16 @@ const btnOn = "border-accent bg-accent text-background font-semibold";
 const seg = (on: boolean) => btn + (on ? " " + btnOn : "");
 const h2 = "mt-8 text-xl font-bold text-accent";
 const field = "rounded border border-border bg-background px-2 py-2";
+/** 並排的選單：窄螢幕可以縮，兩個一樣寬。 */
+const selBase =
+  field + " min-w-0 px-1 text-[13px] min-[360px]:px-1.5 min-[360px]:text-sm";
+const sel = selBase + " flex-1";
+/** 主揪選時段的開始、結束：開始沒有「隔天」，結束給寬一點，「隔天 01:00」才放得下。 */
+const selStart = selBase + " flex-[4]";
+const selEnd = selBase + " flex-[5]";
+/** 日期、時間欄位：iPhone Safari 的原生樣式常會超出格子。 */
+const dt =
+  field + " block min-h-11 w-full max-w-full min-w-0 appearance-none text-left";
 
 function startOptions(sel: number): string {
   return Array.from(
@@ -476,7 +486,7 @@ function calendar(): string {
       (d + 1) +
       "</span>" +
       (on
-        ? '<span class="text-xs leading-none" aria-hidden="true">✓</span>'
+        ? '<span class="absolute top-0.5 right-1 text-[10px] leading-none" aria-hidden="true">✓</span>'
         : isToday
           ? '<span class="text-[10px] leading-none">今天</span>'
           : "") +
@@ -517,7 +527,7 @@ function step1(): string {
 
 function rangeEditor(d: DateStr, r: Range, i: number): string {
   return (
-    '<li class="flex flex-wrap items-center gap-2"><select data-r="start" data-date="' +
+    '<li class="flex items-center gap-1 min-[360px]:gap-1.5"><select data-r="start" data-date="' +
     d +
     '" data-idx="' +
     i +
@@ -526,10 +536,10 @@ function rangeEditor(d: DateStr, r: Range, i: number): string {
     " 第 " +
     (i + 1) +
     ' 段開始" class="' +
-    field +
+    selStart +
     '">' +
     startOptions(r.start) +
-    '</select><span>到</span><select data-r="end" data-date="' +
+    '</select><span class="shrink-0">到</span><select data-r="end" data-date="' +
     d +
     '" data-idx="' +
     i +
@@ -538,16 +548,20 @@ function rangeEditor(d: DateStr, r: Range, i: number): string {
     " 第 " +
     (i + 1) +
     ' 段結束" class="' +
-    field +
+    selEnd +
     '">' +
     endOptions(r.start, r.end) +
     '</select><button type="button" data-act="del-range" data-date="' +
     d +
     '" data-idx="' +
     i +
-    '" class="' +
+    '" aria-label="刪除 ' +
+    shortDate(d) +
+    " 第 " +
+    (i + 1) +
+    ' 段" class="' +
     btn +
-    '">刪除</button></li>'
+    ' w-10 shrink-0 px-0 min-[360px]:w-11"><span aria-hidden="true">✕</span></button></li>'
   );
 }
 
@@ -587,19 +601,19 @@ function step2(): string {
       .join("") +
     "</select></label></div>";
   h +=
-    '<div class="mt-4 rounded border border-border p-3 text-sm"><p class="font-semibold">先設一段，套用到全部日期</p><div class="mt-2 flex flex-wrap items-center gap-2"><select data-all="start" aria-label="開始" class="' +
-    field +
+    '<div class="mt-4 rounded border border-border p-3 text-sm"><p class="font-semibold">先設一段，套用到全部日期</p><div class="mt-2 flex items-center gap-1 min-[360px]:gap-1.5"><select data-all="start" aria-label="開始" class="' +
+    selStart +
     '">' +
     startOptions(ui.all.start) +
-    '</select><span>到</span><select data-all="end" aria-label="結束" class="' +
-    field +
+    '</select><span class="shrink-0">到</span><select data-all="end" aria-label="結束" class="' +
+    selEnd +
     '">' +
     endOptions(ui.all.start, ui.all.end) +
-    '</select><button type="button" data-act="apply-all" class="' +
+    '</select></div><button type="button" data-act="apply-all" class="' +
     seg(true) +
-    '">套用到全部 ' +
+    ' mt-2">套用到全部 ' +
     ev.dates.length +
-    ' 天</button></div><p class="mt-1 text-xs">結束可以直接選「隔天」的時間，例如 19:00 到隔天 01:00。套用會換掉下面每天原本的時段。</p></div>';
+    ' 天</button><p class="mt-1 text-xs">結束可以直接選「隔天」的時間，例如 19:00 到隔天 01:00。套用會換掉下面每天原本的時段。</p></div>';
   h +=
     '<p class="mt-4 text-sm font-semibold">再個別調整</p><div class="mt-2 grid gap-3">';
   for (const d of ev.dates) {
@@ -883,20 +897,20 @@ function pickSection(): string {
   h += '<div id="pick-text">' + pickText() + "</div>";
   if (org)
     h +=
-      '<div class="mt-3 grid gap-3 text-sm sm:grid-cols-3"><label class="grid gap-1">日期<input type="date" data-pick="date" value="' +
+      '<div class="mt-3 grid gap-3 text-sm sm:grid-cols-3"><label class="grid min-w-0 gap-1">日期<input type="date" data-pick="date" value="' +
       p.date +
       '" class="' +
-      field +
+      dt +
       '" /></label>' +
-      '<label class="grid gap-1">開始（結束跟著移）<input type="time" step="1800" data-pick="start" value="' +
+      '<label class="grid min-w-0 gap-1">開始（結束跟著移）<input type="time" step="1800" data-pick="start" value="' +
       p.start +
       '" class="' +
-      field +
+      dt +
       '" /></label>' +
-      '<label class="grid gap-1">結束<input type="time" step="1800" data-pick="end" value="' +
+      '<label class="grid min-w-0 gap-1">結束<input type="time" step="1800" data-pick="end" value="' +
       p.end +
       '" class="' +
-      field +
+      dt +
       '" /></label></div>';
   h +=
     '<div id="pick-actions" class="mt-3 flex flex-wrap gap-2"><a id="gcal" class="' +
@@ -1216,9 +1230,13 @@ function dayCard(d: DateStr, a: DayAnswer | undefined): string {
     (mode === v) +
     '" class="' +
     seg(mode === v) +
-    ' min-h-12 px-1">' +
-    label +
-    "</button>";
+    ' flex min-h-12 min-w-0 flex-col items-center justify-center px-1 leading-tight">' +
+    // 符號一行、文字一行；文字不從中間斷開（窄螢幕字小一點）
+    '<span aria-hidden="true">' +
+    label.split(" ")[0] +
+    '</span><span class="text-xs break-keep whitespace-nowrap min-[360px]:text-sm">' +
+    label.split(" ")[1] +
+    "</span></button>";
   let h =
     '<div role="group" class="rounded border-2 ' +
     (state.kind !== "unset"
@@ -1251,10 +1269,10 @@ function dayCard(d: DateStr, a: DayAnswer | undefined): string {
       h +=
         '<div class="mt-3 text-sm"><p>' +
         rangeLabel(r) +
-        ' 裡，可以的時間：</p><div class="mt-1 flex flex-wrap items-center gap-2"><select data-pr="start" data-key="' +
+        ' 裡，可以的時間：</p><div class="mt-1 flex items-center gap-1 min-[360px]:gap-1.5"><select data-pr="start" data-key="' +
         k +
         '" aria-label="可以的開始" class="' +
-        field +
+        sel +
         '">' +
         Array.from({ length: r.end - r.start }, (_, j) => r.start + j)
           .map(
@@ -1268,10 +1286,10 @@ function dayCard(d: DateStr, a: DayAnswer | undefined): string {
               "</option>"
           )
           .join("") +
-        '</select><span>到</span><select data-pr="end" data-key="' +
+        '</select><span class="shrink-0">到</span><select data-pr="end" data-key="' +
         k +
         '" aria-label="可以的結束" class="' +
-        field +
+        sel +
         '">' +
         Array.from({ length: r.end - r.start }, (_, j) => r.start + j + 1)
           .map(
@@ -1285,13 +1303,13 @@ function dayCard(d: DateStr, a: DayAnswer | undefined): string {
               "</option>"
           )
           .join("") +
-        '</select><button type="button" data-act="partial-range" data-date="' +
+        '</select></div><button type="button" data-act="partial-range" data-date="' +
         d +
         '" data-idx="' +
         i +
         '" class="' +
         btn +
-        '">只有這段可以</button></div></div>';
+        ' mt-2">只有這段可以</button></div>';
     });
     h +=
       '<p class="mt-3 text-xs">或逐格調整：點一下在「可以 → 勉強 → 不行」之間換。</p><div class="mt-1 grid grid-cols-3 gap-1 sm:grid-cols-6">';
