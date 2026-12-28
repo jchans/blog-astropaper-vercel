@@ -113,6 +113,12 @@ const structuredData = {
       title={SITE.title}
       href={new URL("rss.xml", Astro.site)}
     />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.title}：老翰寫的文章`}
+      href={new URL("rss-laohan.xml", Astro.site)}
+    />
 
     <meta name="theme-color" content="" />
 
