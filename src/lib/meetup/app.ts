@@ -39,6 +39,7 @@ import {
   normalizeAnswer,
   sanitizeAnswers,
   startPartial,
+  counted,
   cycleAvail,
   dayCounts,
   endLabel,
@@ -61,6 +62,14 @@ import {
   type Range,
 } from "./flow.ts";
 import { ACTING, demoGathering } from "./demo.ts";
+import {
+  CODE_DIGITS,
+  NAME_MAX,
+  accessOf,
+  join,
+  removePlayer,
+  setCode,
+} from "./access.ts";
 
 const KEY = "meetup-demo-v6";
 /** 月曆從星期幾開始：0 是週一，6 是週日（跟 dates.ts 的 weekday 一樣）。 */
@@ -87,6 +96,12 @@ interface Ui {
   justSubmitted: boolean;
   /** 換步驟後把畫面捲到步驟列、焦點放到標題。 */
   focusStep: boolean;
+  /** 加入畫面：輸入中的暱稱、密碼和錯誤訊息。 */
+  joinName: string;
+  joinCode: string;
+  joinError: string;
+  /** 主揪移除成員後的說明。 */
+  notice: string;
 }
 
 function taipeiToday(): DateStr {
@@ -160,6 +175,10 @@ const ui: Ui = {
   partial: {},
   justSubmitted: false,
   focusStep: false,
+  joinName: "",
+  joinCode: "",
+  joinError: "",
+  notice: "",
 };
 
 function save() {
@@ -597,15 +616,25 @@ function step3(): string {
     esc(url) +
     '" aria-label="邀請連結" class="' +
     field +
-    ' min-w-0 flex-1 text-sm" /><button type="button" data-act="copy" class="' +
+    ' min-w-0 flex-1 text-sm" /></div>' +
+    '<div class="mt-3 flex flex-wrap items-end gap-2"><label class="grid gap-1 text-sm">加入密碼<input id="share-code" type="text" data-code inputmode="numeric" autocomplete="off" maxlength="' +
+    CODE_DIGITS +
+    '" value="' +
+    esc(ev.code) +
+    '" class="' +
+    field +
+    ' w-28 text-lg font-semibold tracking-widest" /></label><button type="button" data-act="copy" class="' +
     seg(true) +
-    '">複製</button></div>' +
+    '">複製連結和密碼</button></div>' +
+    '<p class="mt-1 text-sm">打開連結要輸入暱稱和這組密碼。想換可以直接改；移除成員時會自動換一組。</p>' +
     '<p class="mt-2 rounded border-2 border-dashed border-accent p-2 text-sm">這是樣本，沒有伺服器：這個連結別人打開看不到你的聚會。想看玩家看到的畫面，按下面的按鈕。</p>' +
     '<div class="mt-3 flex flex-wrap gap-2"><button type="button" data-act="role" data-v="member" class="' +
     btn +
     '">假裝成玩家打開（團員）</button><button type="button" data-act="role" data-v="guest" class="' +
     btn +
-    '">假裝成玩家打開（非團員）</button></div>';
+    '">假裝成玩家打開（非團員）</button></div><p class="mt-1 text-sm">非團員要輸入密碼：<b class="tracking-widest">' +
+    esc(ev.code) +
+    "</b></p>";
   h +=
     '<p class="mt-4 text-sm font-semibold">玩家會看到：' +
     esc(ev.title) +
@@ -750,7 +779,8 @@ function optionCard(
 }
 
 function step4(): string {
-  const active = ev.players.filter(p => !ev.removed.includes(p.id));
+  // 還沒加入的人主揪看不到（真的系統裡他還不在名單上）
+  const active = ev.players.filter(p => counted(ev, p));
   let h =
     '<h2 class="' +
     h2 +
@@ -782,29 +812,37 @@ function step4(): string {
     "</div></fieldset>";
   h += '<div id="results">' + resultsHtml(true) + "</div>";
   h +=
-    '<details class="mt-6 rounded border border-border p-3"><summary class="cursor-pointer text-sm font-semibold">成員（主揪可以移除）</summary><ul class="mt-2 grid gap-2 text-sm">' +
+    '<details class="mt-6 rounded border border-border p-3"' +
+    (ui.notice ? " open" : "") +
+    ' id="members"><summary class="cursor-pointer text-sm font-semibold">成員（主揪可以移除）</summary>' +
+    (ui.notice
+      ? '<p class="mt-2 rounded border-2 border-accent p-2 text-sm font-semibold" role="status">' +
+        esc(ui.notice) +
+        "</p>"
+      : "") +
+    '<p class="mt-2 text-sm">移除的人馬上看不到這場聚會，回答也不算；密碼會自動換一組。</p><ul class="mt-2 grid gap-2 text-sm">' +
     ev.players
-      .filter(p => p.id !== ev.organizerId)
+      .filter(p => p.id !== ev.organizerId && accessOf(ev, p.id) !== "join")
       .map(p => {
-        const gone = ev.removed.includes(p.id);
+        const acc = accessOf(ev, p.id);
+        const state =
+          acc === "removed" ? "已移除" : p.submitted ? "已送出" : "還沒送出";
         return (
-          '<li class="flex items-center justify-between gap-2"><span>' +
+          '<li class="flex min-h-11 items-center justify-between gap-2"><span>' +
           esc(p.name) +
           "（" +
           (p.kind === "member" ? "團員" : "非團員") +
           "，" +
-          (p.submitted ? "已送出" : "還沒送出") +
-          "）" +
-          (gone ? "：已移除，不列入計算" : "") +
-          '</span><button type="button" data-act="' +
-          (gone ? "readd" : "remove") +
-          '" data-id="' +
-          p.id +
-          '" class="' +
-          btn +
-          '">' +
-          (gone ? "加回來" : "移除") +
-          "</button></li>"
+          state +
+          "）</span>" +
+          (acc === "removed"
+            ? ""
+            : '<button type="button" data-act="remove" data-id="' +
+              p.id +
+              '" class="' +
+              btn +
+              '">移除</button>') +
+          "</li>"
         );
       })
       .join("") +
@@ -958,8 +996,51 @@ function ensureDraft(p: Player) {
   } else ui.drafts[p.id] = {};
 }
 
+// 還沒加入或被移除：只看得到這個畫面，聚會名稱、主揪、日期都不顯示
+function joinView(removed: boolean): string {
+  const p = me();
+  let h = removed
+    ? '<h2 class="' +
+      h2 +
+      '" id="join-title" tabindex="-1">你目前不能看這場聚會</h2><p class="mt-1 text-sm">有新的密碼的話，可以重新加入。</p>'
+    : '<h2 class="' +
+      h2 +
+      '" id="join-title" tabindex="-1">加入聚會</h2><p class="mt-1 text-sm">輸入暱稱和主揪給你的 ' +
+      CODE_DIGITS +
+      " 碼密碼，就能開始填時間。</p>";
+  h +=
+    '<form data-form="join" class="mt-3 grid max-w-xs gap-3 text-sm" novalidate><label class="grid gap-1">你的暱稱<input type="text" data-join="name" maxlength="' +
+    NAME_MAX +
+    '" autocomplete="nickname" value="' +
+    esc(ui.joinName || (removed ? "" : p.name)) +
+    '" class="' +
+    field +
+    '" /></label><label class="grid gap-1">密碼（' +
+    CODE_DIGITS +
+    ' 個數字）<input type="text" data-join="code" inputmode="numeric" autocomplete="off" maxlength="' +
+    CODE_DIGITS +
+    '" value="' +
+    esc(ui.joinCode) +
+    '" class="' +
+    field +
+    ' tracking-widest" /></label>' +
+    (ui.joinError
+      ? '<p class="font-semibold text-accent" role="alert">' +
+        esc(ui.joinError) +
+        "</p>"
+      : "") +
+    '<button type="submit" class="' +
+    seg(true) +
+    '">加入</button></form>';
+  h +=
+    '<p class="mt-4 max-w-md rounded border-2 border-dashed border-accent p-2 text-sm">樣本：密碼在主揪的「3. 給連結」看得到（切換成主揪）。這裡沒有真的保護，資料其實都在你的瀏覽器裡。</p>';
+  return h;
+}
+
 function playerView(): string {
   const p = me();
+  const acc = accessOf(ev, p.id);
+  if (acc !== "in") return joinView(acc === "removed");
   ensureDraft(p);
   const draft = ui.drafts[p.id];
   const org = nameOf(ev.organizerId);
@@ -1198,7 +1279,7 @@ function dayCard(d: DateStr, a: DayAnswer | undefined): string {
 
 const root = document.getElementById("meetup-app")!;
 const FOCUSABLE =
-  "[data-act],[data-crit],[data-pick],[data-ev],[data-nick],[data-r],[data-all],[data-pr],[data-usual]";
+  "[data-act],[data-crit],[data-pick],[data-ev],[data-nick],[data-r],[data-all],[data-pr],[data-usual],[data-code]";
 
 function focusKey(el: HTMLElement): string {
   const d = el.dataset;
@@ -1219,6 +1300,7 @@ function focusKey(el: HTMLElement): string {
     d.key,
     d.usual,
     "nick" in d ? "nick" : "",
+    "code" in d ? "code" : "",
   ].join("|");
 }
 
@@ -1256,6 +1338,58 @@ function setRanges(d: DateStr, rs: Range[]) {
   ev.windows[d] = rs;
 }
 
+/** 主揪移除一個人，換密碼，留一段說明給主揪看。 */
+function removeAndTell(id: string) {
+  const name = nameOf(id);
+  const r = removePlayer(ev, id);
+  if (!r) return;
+  ev = r.ev;
+  delete ui.drafts[id];
+  delete ui.prefilled[id];
+  let msg =
+    "已移除「" +
+    name +
+    "」。密碼換成 " +
+    r.code +
+    "，還沒加入的人要用新密碼；已經加入的人不用重新輸入。";
+  if (r.pick && r.pick.before !== r.pick.after)
+    msg +=
+      "選定的時間能到的人從 " +
+      r.pick.before +
+      " 人變成 " +
+      r.pick.after +
+      " 人，記得跟大家說一聲。";
+  ui.notice = msg;
+}
+
+/** 玩家用暱稱和密碼加入。 */
+function tryJoin(name: string, code: string): boolean {
+  const p = me();
+  const r = join(ev, p.id, name, code);
+  ui.joinName = name;
+  ui.joinCode = code;
+  ui.joinError = r.problem ?? "";
+  if (r.problem) return false;
+  ev = r.ev;
+  delete ui.drafts[p.id];
+  delete ui.prefilled[p.id];
+  ui.joinName = ui.joinCode = "";
+  return true;
+}
+
+root.addEventListener("submit", e => {
+  const form = e.target as HTMLFormElement;
+  if (form.dataset.form !== "join") return;
+  e.preventDefault();
+  const val = (k: string) =>
+    form.querySelector<HTMLInputElement>('[data-join="' + k + '"]')?.value ??
+    "";
+  const ok = tryJoin(val("name"), val("code"));
+  render();
+  if (ok) window.scrollTo({ top: 0 });
+  else root.querySelector<HTMLElement>('[data-join="code"]')?.focus();
+});
+
 root.addEventListener("click", e => {
   const el = (e.target as HTMLElement).closest(
     "[data-act]"
@@ -1279,15 +1413,17 @@ root.addEventListener("click", e => {
   if (act === "copy") {
     const input = root.querySelector<HTMLInputElement>("#share-url")!;
     const done = () => {
-      ui.hint = "已複製連結（樣本，別人打不開）。";
+      ui.hint = "已複製連結和密碼（樣本，別人打不開）。";
       render();
     };
     if (navigator.clipboard)
-      navigator.clipboard.writeText(input.value).then(done, () => {
-        input.select();
-        ui.hint = "請手動複製。";
-        render();
-      });
+      navigator.clipboard
+        .writeText(input.value + "\n加入密碼：" + ev.code)
+        .then(done, () => {
+          input.select();
+          ui.hint = "請手動複製。";
+          render();
+        });
     else {
       input.select();
       ui.hint = "請手動複製。";
@@ -1300,6 +1436,7 @@ root.addEventListener("click", e => {
     case "role":
       ui.as = v as PlayerKind;
       ui.justSubmitted = false;
+      ui.notice = ui.joinError = ui.joinName = ui.joinCode = "";
       window.scrollTo({ top: 0 });
       break;
     case "step":
@@ -1340,13 +1477,15 @@ root.addEventListener("click", e => {
         (ev.windows[d] ?? []).filter((_, i) => i !== idx)
       );
       break;
-    case "remove":
-      ev.removed.push(el.dataset.id!);
-      ev.required = ev.required.filter(id => id !== el.dataset.id);
+    case "remove": {
+      const id = el.dataset.id!;
+      if (
+        !confirm("移除「" + nameOf(id) + "」？他會看不到這場聚會，回答也不算。")
+      )
+        return;
+      removeAndTell(id);
       break;
-    case "readd":
-      ev.removed = ev.removed.filter(id => id !== el.dataset.id);
-      break;
+    }
     case "choose":
       choose(lastResults[Number(el.dataset.i)]);
       break;
@@ -1461,6 +1600,19 @@ root.addEventListener("click", e => {
 root.addEventListener("change", e => {
   const el = e.target as HTMLInputElement;
   const ds = el.dataset;
+  if ("code" in ds) {
+    const r = setCode(ev, el.value);
+    if (r.problem) {
+      ui.hint = r.problem;
+      el.value = ev.code;
+    } else {
+      ev = r.ev;
+      el.value = ev.code;
+      ui.hint = "密碼改成 " + ev.code + "。已經加入的人不受影響。";
+    }
+    render();
+    return;
+  }
   if (ds.ev === "title") ev.title = el.value.slice(0, 100);
   else if (ds.ev === "length") {
     ev.length = Number(el.value);
@@ -1566,7 +1718,8 @@ document.getElementById("meetup-reset")?.addEventListener("click", () => {
 
 // 網址參數（截圖、看各種狀態用）：?as=organizer|member|guest、?step=1–4、?month=YYYY-MM、
 // ?pick=1 直接選第一個建議、?draft=sample 玩家先填好一部分、?submitted=1 玩家已送出、
-// ?changed=1 玩家送出後主揪把第一天的時段拉長
+// ?changed=1 玩家送出後主揪把第一天的時段拉長、?joined=1 玩家已加入（draft、submitted 也算）、
+// ?code=1234 玩家用這組密碼試著加入、?remove=id 主揪移除這個人（在 pick 之後）
 const params = new URLSearchParams(location.search);
 const pa = params.get("as");
 if (pa === "organizer" || pa === "member" || pa === "guest") ui.as = pa;
@@ -1574,6 +1727,17 @@ const pst = Number(params.get("step"));
 if ([1, 2, 3, 4].includes(pst)) ui.step = pst as Step;
 const pm = params.get("month");
 if (pm && /^\d{4}-\d{2}$/.test(pm)) ui.month = pm;
+const prm = params.get("remove");
+// 玩家的畫面先移除再處理加入（?remove=penguin&joined=1 看重新加入）；主揪的在選定之後
+if (prm && ui.as !== "organizer") removeAndTell(prm);
+const pcode = params.get("code");
+if (pcode !== null && ui.as !== "organizer") tryJoin(me().name, pcode);
+if (
+  ui.as !== "organizer" &&
+  accessOf(ev, me().id) !== "in" &&
+  ["joined", "draft", "submitted"].some(k => params.has(k))
+)
+  tryJoin(me().name, ev.code);
 if (
   params.get("draft") === "sample" &&
   ui.as !== "organizer" &&
@@ -1613,5 +1777,9 @@ if (params.get("changed") === "1" && ev.dates[0]) {
 render();
 if (params.get("pick") === "1" && !ev.pick && lastResults[0]) {
   choose(lastResults[0]);
+  render();
+}
+if (prm && ui.as === "organizer") {
+  removeAndTell(prm);
   render();
 }

@@ -359,13 +359,14 @@ function gathering(over = {}) {
     organizerId: "boss",
     players: [boss],
     removed: [],
+    code: "0000",
     minPeople: 1,
     required: ["boss"],
     pick: null,
     ...over,
   };
 }
-const member = (id, answers, submitted = true) => ({ id, name: id, kind: "member", answers, submitted });
+const member = (id, answers, submitted = true) => ({ id, name: id, kind: "member", answers, submitted, joined: true });
 
 test("時段：顯示、合併、跨午夜", () => {
   assert.equal(rangeLabel(R("19:00", "+01:00")), "19:00–隔天 01:00");

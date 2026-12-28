@@ -62,6 +62,8 @@ const player = (
   kind,
   answers: {},
   submitted: false,
+  // 主揪和團員一開始就在；非團員要輸入密碼，範例裡送出過的算加入了
+  joined: kind !== "guest" || extra.submitted === true,
   ...extra,
 });
 
@@ -132,6 +134,7 @@ export function demoGathering(today: DateStr): Gathering {
       player("goose", "路人鵝", "guest"),
     ],
     removed: [],
+    code: "2468",
     minPeople: 4,
     required: ["rabbit"],
     pick: null,

@@ -16,6 +16,7 @@ import {
   type Criteria,
   type Person,
 } from "./schedule.ts";
+import { isCode, newCode } from "./code.ts";
 
 /** 一段時間，從那天 00:00 起算的格子：含 start、不含 end。end 可以超過一天（跨到隔天凌晨），最長 24 小時。 */
 export interface Range {
@@ -44,6 +45,8 @@ export interface Player {
   /** 送出的回答。 */
   answers: Answers;
   submitted: boolean;
+  /** 加入了沒（輸入過密碼；主揪和團員一開始就是）。 */
+  joined: boolean;
   /** 團員平常有空的時間（每週），key 是 weeklyKey。只用來帶入，不直接算。 */
   usual?: Record<string, Avail>;
 }
@@ -67,6 +70,8 @@ export interface Gathering {
   organizerId: string;
   players: Player[];
   removed: string[];
+  /** 4 碼加入密碼，當文字存。 */
+  code: string;
   minPeople: number;
   required: string[];
   pick: Pick | null;
@@ -257,9 +262,13 @@ function toOverrides(
 }
 
 /** 算出席用的名單：主揪選的時段都算可以；其他人只算送出的回答；移除的人不算。 */
+/** 算進結果的人：加入了、沒被移除（主揪一定算）。 */
+export const counted = (ev: Gathering, p: Player) =>
+  p.id === ev.organizerId || (p.joined && !ev.removed.includes(p.id));
+
 export function eventPeople(ev: Gathering): Person[] {
   return ev.players
-    .filter(p => !ev.removed.includes(p.id))
+    .filter(p => counted(ev, p))
     .map(p => {
       const byDate: Record<DateStr, Record<number, Avail>> = {};
       for (const d of ev.dates) {
@@ -369,7 +378,7 @@ export function dayCounts(ev: Gathering, date: DateStr) {
   const c = { all: 0, partial: 0, none: 0, unset: 0 };
   const rs = ev.windows[date] ?? [];
   for (const p of ev.players) {
-    if (ev.removed.includes(p.id)) continue;
+    if (!counted(ev, p)) continue;
     const a =
       p.id === ev.organizerId
         ? answerAll(rs)
@@ -424,7 +433,10 @@ export function sanitizeAnswers(
 }
 
 /** 讀到已存的資料時檢查一遍；看不懂或範圍有問題就回傳 null，改用範例資料。 */
-export function sanitizeGathering(raw: unknown): Gathering | null {
+export function sanitizeGathering(
+  raw: unknown,
+  rand: () => number = Math.random
+): Gathering | null {
   if (!isObj(raw) || !Array.isArray(raw.dates) || !Array.isArray(raw.players))
     return null;
   const dates = [
@@ -457,12 +469,18 @@ export function sanitizeGathering(raw: unknown): Gathering | null {
     if (isObj(p.usual))
       for (const [k, v] of Object.entries(p.usual))
         if (AVAILS.includes(v as string)) usual[k] = v as Avail;
+    // 舊存檔沒有 joined：主揪和團員算加入了，非團員送出過才算
+    const joined =
+      typeof p.joined === "boolean"
+        ? p.joined
+        : p.kind !== "guest" || p.submitted === true;
     players.push({
       id: p.id,
       name: p.name.slice(0, 40),
       kind: p.kind,
       answers,
       submitted: p.submitted === true,
+      joined,
       ...(isObj(p.usual) ? { usual } : {}),
     });
   }
@@ -487,6 +505,14 @@ export function sanitizeGathering(raw: unknown): Gathering | null {
     TIME.test(String(rp.end))
       ? (rp as unknown as Pick)
       : null;
+  const removed = strs(raw.removed);
+  // 被移除的人看不到、也不算：回答拿掉，要用新密碼重新加入
+  for (const p of players)
+    if (removed.includes(p.id) && p.id !== raw.organizerId) {
+      p.joined = false;
+      p.answers = {};
+      p.submitted = false;
+    }
   return {
     title: typeof raw.title === "string" ? raw.title.slice(0, 100) : "聚會",
     length,
@@ -494,7 +520,8 @@ export function sanitizeGathering(raw: unknown): Gathering | null {
     windows,
     organizerId: raw.organizerId,
     players,
-    removed: strs(raw.removed),
+    removed: removed.filter(id => id !== raw.organizerId),
+    code: isCode(raw.code) ? raw.code : newCode(rand),
     minPeople: Math.max(
       1,
       Math.min(players.length, Number(raw.minPeople) || 1)
