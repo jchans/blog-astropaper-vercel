@@ -9,14 +9,15 @@ tags:
   - "美國"
   - "時事"
   - "閱讀參考"
-description: "整理 2026 年 12 月 28 日美國空襲古巴哈瓦那的經過、美古雙方說法、背景、法律爭議、各方反應和推薦閱讀，資料到 12 月 29 日為止。"
+description: "整理 2026 年 12 月 28 日美國空襲古巴哈瓦那的經過、美古雙方說法、背景、法律爭議、各方和產業的反應、後續發展和推薦閱讀，資料到 12 月 31 日為止。"
 ---
 
 > 老翰說：「最近覺得也許可以用 AI 工具整理一些時事的參考資料，貼在部落格上的目的不是表示這些資料是正確的，只是記錄一下這個時間我注意到這件事，以後如果想到可以回頭來看，或者增加新資料。」
 
 這篇整理 2026 年 12 月 28 日美國對古巴哈瓦那的軍事打擊：事件經過、雙方說法、背景、各方反應和推薦閱讀，作為之後閱讀的參考。
 
-- **資料整理到 2026 年 12 月 29 日下午（台北時間）為止。** 事件還在發展，聯合國安理會的緊急會議在整理時還沒召開，細節可能會變。
+- **第一版資料整理到 2026 年 12 月 29 日下午（台北時間）；12 月 31 日補上之後的發展**，包括安理會緊急會議的結果、美古雙方的新說法、美國國會的動向、各國和國際組織的新反應，以及航空、觀光、能源和市場的反應（見第三節和第六節）。事件還在發展，細節可能會變。
+- 12 月 31 日補充的部分，來源後面標 ※ 的，整理時只讀到搜尋結果的摘要，沒有打開原文確認，引用前請自行查證。
 - 每一項都附來源。各家媒體說法不一致的地方會並列，不替讀者選。
 - 美聯社（AP）、路透社、BBC 等網站不開放自動讀取，這些通訊社的內容是透過其他媒體的轉載稿確認的。
 - 引述的英文、西班牙文原話保留原文；中文是整理時的意譯。
@@ -30,6 +31,7 @@ description: "整理 2026 年 12 月 28 日美國空襲古巴哈瓦那的經過�
 3. 美方公開的證據很少，專家和國會議員質疑威脅是否存在；美國政府也還沒公布法律依據。古巴方面的說法同樣無法獨立查證。
 4. 國際反應分歧：聯合國秘書長、中國、俄國、墨西哥、巴西等批評，歐盟、加拿大要求克制，哥倫比亞、阿根廷支持。
 5. 古巴國內的聲音有害怕、抵抗、期待改變，也有擔心被鎮壓：打擊後有異議人士被拘留。海外古巴人的反應也很分歧，邁阿密以慶祝為主，其他地方的意見更多元。
+6. **（12 月 31 日補充）** 安理會 12 月 29 日開了緊急會議，多數發言國批評美方，但沒有決議案也沒有表決。到 12 月 31 日沒有第二波打擊；川普說「America's patience with the Cuban dictatorship is not unlimited」，美方說和古巴每天聯絡，古巴說沒有任何談判。美國眾院民主黨領袖說，限制對古巴動武的決議案預定 1 月 5 日表決。航空公司大多停飛或繞道到 1 月初，油價和股市的反應不大。
 
 ## 名詞
 
@@ -103,11 +105,36 @@ description: "整理 2026 年 12 月 28 日美國空襲古巴哈瓦那的經過�
 
 ## 三、12 月 28 日之後
 
-- **第二波攻擊：** 到 12 月 29 日沒有報導。
+- **第二波攻擊：** 到 12 月 31 日沒有找到報導。美方的說法不一：除了第二節寫到的「沒有計畫進一步打擊」和 12 月 28 日的「we're not finished」，川普 12 月 29 日又說「America's patience with the Cuban dictatorship is not unlimited」。（[CBS 即時報導](https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/)）
+- **美軍：** 法新社 12 月 30 日的報導說，航班追蹤網站 Flightradar24 顯示美軍飛機持續在古巴附近巡邏。到 12 月 31 日，沒有找到打擊後新增部署的正式公告。（[法新社稿，RTÉ 轉載](https://www.rte.ie/news/us/2026/1230/1604291-trump-cuba-world/)）
+- **古巴的軍事動作：** 狄亞士－卡奈爾 12 月 28 日宣布全軍進入全面戰備。法新社 12 月 30 日的報導說，哈瓦那街頭沒有明顯的特別軍警部署，居民緊張，但街上仍有人下棋、放音樂。到 12 月 31 日沒有軍事報復的報導。（[Telemundo 即時報導](https://www.telemundo.com/noticias/noticias-telemundo/internacional/live-blog/cuba-ataque-eeuu-lo-ultimo-rcna616714)、[法新社稿，RTÉ 轉載](https://www.rte.ie/news/us/2026/1230/1604291-trump-cuba-world/)）
 - **撤僑：** 美國大使館要美國人就地避難，暫停一般領務到 1 月 1 日；大使館目前沒有撤離，但有撤離計畫。（[NBC 即時報導](https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709)、[CNBC](https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html)）
 - **航班：** 美國聯邦航空總署（FAA）限制美國航空器進入古巴空域，限制時間先後延長到 12 月 29 日上午（美東時間）。美國航空取消往返古巴的航班，停飛到 1 月 1 日。歐洲航空安全局建議 1 月 4 日前避開古巴空域。（[NBC 即時報導](https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709)、[Il Sole 24 Ore](https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC)）
-- **聯合國：** 古巴 12 月 28 日去函要求安理會開緊急會議（文件 S/2026/1040），中國和俄國隨後也提出要求。會議預定在美東時間 12 月 29 日上午 10 點（台北時間 29 日晚上 11 點）召開，整理時還沒有結果。（[Security Council Report](https://www.securitycouncilreport.org/whatsinblue/2026/12/emergency-meeting-on-us-strikes-in-cuba.php)、[Times of Israel](https://www.timesofisrael.com/liveblog_entry/un-security-council-to-hold-emergency-meeting-on-cuba-tomorrow-russian-mission/)）
+- **聯合國安理會（12 月 29 日，美東）：** 緊急會議由古巴提出，中國和俄國也提出要求，以公開簡報的形式召開；古巴、巴西、伊朗、墨西哥、辛巴威列席。會中沒有決議案，也沒有表決，散會時沒有採取任何行動；美國是常任理事國，有否決權。簡報人之一、哥倫比亞大學的 Jeffrey Sachs 呼籲表決一項要求停止攻擊、燃料封鎖和單邊制裁的決議，沒有付諸表決。（[Security Council Report](https://www.securitycouncilreport.org/whatsinblue/2026/12/emergency-meeting-on-us-strikes-in-cuba.php)、[Al Jazeera](https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law)、[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)）
+  - **古特瑞斯：** 「I condemn these strikes as a violation of international law」，並說「all concerned must step back from further military action」。（[CBS 即時報導](https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/)、[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)）他的任期在 12 月 31 日結束，AP 報導由蓋亞那籍的 Catherine Pollard 代理秘書長兩個月。
+  - **美國（大使 Mike Waltz）：** 說川普「did his duty as commander in chief」，這是「a pretty limited military operation」，並說「literally zero civilian or Cuban military casualties」。他說「The threat was building」，但沒有說威脅迫在眉睫。（[CBS 即時報導](https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/)、[NBC 即時報導](https://www.nbcnews.com/world/latin-america/live-blog/live-updates-trump-cuba-attack-scrutiny-congress-world-havana-strikes-rcna616873)）
+  - **古巴（Ernesto Soberón Guzmán）：** 說美國是侵略者，「We do not like to be threatened. We do not like to be intimidated」，並說攻擊前後都沒有和美方談判。（[NBC 即時報導](https://www.nbcnews.com/world/latin-america/live-blog/live-updates-trump-cuba-attack-scrutiny-congress-world-havana-strikes-rcna616873)）
+  - **中國（傅聰）：** 說美方指中國在古巴從事情報活動「entirely without factual basis and utterly groundless」，要美方「immediately cease」。**俄國（Nebenzia）：** 說攻擊沒有正當理由，古巴不構成威脅。（[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)、[UN News](https://news.un.org/en/story/2026/12/1169085)）
+  - **英國（Sarah MacIntosh）：** 說沒有看到能在國際法上正當化這次行動的證據，英國「cannot support」，但沒有用「譴責」。**法國：** 表示「deplored」。**丹麥：** 說這「sets a dangerous precedent」，也說古巴政府需要改革。**巴西：** 說美方的說法「strikes us, to say the least, as fiction」。伊朗、納米比亞、烏拉圭、越南大致譴責。（[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)）巴拿馬大使 Eloy Alfaro de Alba 警告經濟上的連鎖影響，主張對話。（[Al Jazeera](https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law)）
+  - **哥倫比亞：** 支持美方，大使說「The sound of freedom is approaching.」（同上）
+  - 一位古巴異議人士、前政治犯也在會中發言，談家人受到壓迫和流亡的經歷。（[UN News](https://news.un.org/en/story/2026/12/1169085)）
+  - 聯合國人權高級專員 Türk 說，人權「must not be used as a pretext to justify the unlawful use of force」。古巴也要求聯合國大會開緊急會議，到 12 月 31 日沒有找到開會的消息。（[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)、[Security Council Report](https://www.securitycouncilreport.org/whatsinblue/2026/12/emergency-meeting-on-us-strikes-in-cuba.php)）
+- **美古之間的接觸（雙方說法相反）：**
+  - 川普 12 月 29 日說盧比歐被派去「deliver our terms」，雙方「on a daily basis, an hourly basis」聯絡，是「extremely good talks」。盧比歐沒有公開說明聯絡的對象和條件。（[CBS 即時報導](https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/)、[CNBC](https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html)）
+  - 《紐約時報》報導、USA Today 引知情人士證實，12 月 28 日盧比歐和勞爾．卡斯楚的孫子 Raúl Guillermo Rodríguez Castro 短暫通話；盧比歐表示美方仍想達成協議，也警告沒有進展可能還有軍事行動。（[USA Today 稿，AOL 轉載](https://www.aol.com/articles/rubio-tells-castros-grandson-us-232027000.html)）
+  - 古巴駐聯合國大使對 AP 說，攻擊前後都沒有談判。（[CNBC](https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html)）
+- **斡旋：** 教宗良十四世 12 月 30 日在週三公開接見時，呼籲華府和哈瓦那「sincere and constructive dialogue」，說古巴人民的福祉「must be at the center of every consideration」。（[Aleteia](https://aleteia.org/2026/12/30/leo-xiv-urges-washington-and-havana-to-resume-dialogue/)）巴拿馬表示願意主辦美古對談。（[AS-COA](https://www.as-coa.org/articles/global-reactions-us-cuba-strikes-divide-washington-americas-and-beyond)）到 12 月 31 日，沒有找到正式斡旋的公告。
+- **古巴的新說法：** 狄亞士－卡奈爾 12 月 30 日接受古巴電台 Radio Rebelde 訪問，說無人機威脅的說法「completely ridiculous」，那些無人機「many of which are commercial」，被炸的是組裝「kitchen appliances and household goods」的工廠，這次打擊是「an expression of geopolitical domination」。同一篇報導中，荷蘭和平組織 PAX 的專家 Wim Zwijnenburg 說，美方公開的照片裡是「one can buy for $200 online」的無人機；報導沒有寫他對是否構成軍事威脅的判斷。（[Al Jazeera](https://www.aljazeera.com/news/2026/12/30/cuban-president-says-us-claims-of-drone-threat-completely-ridiculous)）
+- **美方的說法和證據：** 國家情報總監 Jay Clayton 說情報機關事先注意到古巴「procurement from around the globe」，但沒有公布供應來源或文件。（[Nextgov](https://www.nextgov.com/defense/2026/12/us-intelligence-flagged-cubas-drone-program-havana-strike-dni-says/417999/)）川普被問到時說：「Did we find a statement somewhere along going, 'They will be attacking'? No」。12 月 29 日晚間，美國官員說擔心的是小型爆裂海上無人艇。（[NBC 即時報導](https://www.nbcnews.com/world/latin-america/live-blog/live-updates-trump-cuba-attack-scrutiny-congress-world-havana-strikes-rcna616873)）
+- **法律依據：** 川普說這是依「our renewed and strengthened Monroe Doctrine」處理「a direct threat to our homeland」。美國憲法中心 12 月 28 日的文章寫，川普還沒有依《戰爭權力決議》向國會提交 48 小時報告。到 12 月 31 日，沒有找到提交報告的消息。（[National Constitution Center](https://constitutioncenter.org/blog/united-states-military-action-in-cuba-raises-familiar-constitutional-questions)）
+- **斷交的執行：** 到 12 月 29 日，美國國務院官員說古巴還沒有給美國外交人員離境期限，大使館說人員「safe and accounted for」。到 12 月 31 日，沒有找到古巴公布具體期限或使館關閉的消息。古巴暫停接收遣返班機，移民律師說受影響的有「thousands」人；國土安全部說會繼續「the largest deportation operation in history」，沒有說無法送回古巴的人要怎麼處理。（[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)、[WFLX](https://www.wflx.com/2026/12/29/thousands-cuban-migrants-face-deportation-uncertainty-cuba-halts-return-flights-amid-us-tensions/)）
+- **異議人士：** 異議人士 Manuel Cuesta Morúa 12 月 28 日清晨在家中被拘留；12 月 29 日，邁阿密的反對派領袖說，古巴反對派團體「Movimiento Democracia」又有一名成員被捕。到 12 月 31 日沒有找到獲釋的消息。（[NBC 即時報導](https://www.nbcnews.com/world/latin-america/live-blog/live-updates-trump-cuba-attack-scrutiny-congress-world-havana-strikes-rcna616873)）
+- **傷亡：** 到 12 月 31 日，沒有找到更新的數字。
 - **美國國會：** 1 月 5 日情報首長向參議院情報委員會簡報；赫格塞斯被要求 1 月 12 日出席參議院軍事委員會，盧比歐預計 1 月 27 日作證。（[NBC](https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710)、[NBC 即時報導](https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709)）
+  - 12 月 28 日，盧比歐、赫格塞斯、CIA 局長 Ratcliffe、國家情報總監 Clayton 和國會領袖開了一小時的電話簡報。下屆參院情報委員會主席 Warner 說：「I have seen no intelligence indicating that Cuba posed an imminent threat to the United States」。（[New Republic](https://newrepublic.com/post/219400/members-congress-democrats-infuriated-rubio-cuba-briefing)）
+  - 眾院民主黨的 Meeks（預定接任外委會主席）說，限制對古巴動武的戰爭權力決議案「next Tuesday」（1 月 5 日）在眾院表決；他和參議員 Coons 合寫的參院版本，他說也是「January the 5」。他說「we will pass it」，預期川普會否決。到 12 月 31 日還沒有任何表決。（[The Hill 稿，Yahoo 轉載](https://www.yahoo.com/news/politics/articles/house-vote-next-week-cuba-193748657.html)）
+  - 共和黨參議員 John Curtis 說：「We owe the American people serious reforms to the War Powers Act」。（[KOMO](https://komonews.com/news/nation-world/sen-john-curtis-urges-congress-to-reassert-war-powers-following-us-strike-on-cuba)）
+- **美洲盟友：** 12 月 29 日川普在 Mar-a-Lago 主辦「Shield of the Americas」會議，參加的有 14 國，會中發表聯合宣言，承認美方的安全關切；阿根廷總統米雷伊、薩爾瓦多總統布格磊在場表態支持。（[CNBC](https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html)）
 
 ## 四、背景：2026 年美古關係怎麼走到這一步
 
@@ -249,7 +276,7 @@ description: "整理 2026 年 12 月 28 日美國空襲古巴哈瓦那的經過�
   - 眾議長強生（Mike Johnson）要求政府向全體議員簡報。（[PBS](https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba)）
   - 參議員李（Mike Lee）質疑政府為何沒有向國會尋求動武授權。
   - 佛州古巴裔議員表態支持。（[CBS 即時報導](https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/)）
-- **民調：** YouGov 12 月 28 日調查 3,891 名美國成年人，支持 26%、反對 52%、不確定 22%。（[YouGov](https://yougov.com/en-us/daily-results/20261228-f83b5-1)）
+- **民調：** YouGov 12 月 28 日調查 3,891 名美國成年人，支持 26%、反對 52%、不確定 22%。（[YouGov](https://yougov.com/en-us/daily-results/20261228-f83b5-1)）《華盛頓郵報》12 月 28 日訪問 1,019 名成年人（誤差 ±3.3 個百分點），支持 27%、反對 58%、未決定 15%；22% 認為美國因此更安全，40% 認為更不安全。（[HuffPost 稿，Yahoo 轉載](https://www.yahoo.com/news/politics/articles/polls-show-widespread-public-disapproval-182157694.html)）
 
 ### 國際
 
@@ -265,11 +292,63 @@ description: "整理 2026 年 12 月 28 日美國空襲古巴哈瓦那的經過�
 - **加拿大：** 表示「deeply concerned」。
 - **拉丁美洲：** 立場分歧。墨西哥、巴西、烏拉圭譴責；哥倫比亞總統、阿根廷總統米雷伊表態支持。（[Buenos Aires Herald](https://buenosairesherald.com/world/us-attack-on-cuba-draws-mixed-reactions-among-latin-american-presidents)）
 
+#### 12 月 28 日深夜到 31 日的新反應
+
+安理會上的發言見第三節。12 月 30 到 31 日，幾乎沒有找到新的國際表態。
+
+- **英國：** 從「沒有參與」改為「不能支持」。外交大臣 Ed Miliband 說：「We haven't seen the evidence that would justify this military action in international law」；首相 Andy Burnham 也說他「can't support」。（[NBC 即時報導](https://www.nbcnews.com/world/latin-america/live-blog/live-updates-trump-cuba-attack-scrutiny-congress-world-havana-strikes-rcna616873)、[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)）
+- **歐盟：** 26 國發出聯合聲明，「urges all parties to exercise maximum restraint, avoid further military action and de-escalate tensions」，並再次要求「immediate and unconditional release of all political prisoners」。斯洛伐克總理 Fico 擋下 27 國共識，所以這份聲明不算歐盟的正式立場；報導沒有說明他的理由。一位外交官說，有些國家顧慮美國對烏克蘭防衛的重要性，聲明的措辭因此不重。（[Euronews](https://euronews.com/2026/12/29/slovakia-blocks-eu27-statement-calling-for-restraint-in-cuba)）
+- **法國：** 馬克宏說「We deplore this」、「We hope the United States will exercise restraint」。（[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)）
+- **西班牙：**
+  - 看守政府的代理衛生部長 Mónica García 在 X 上代表政府「最堅決」譴責，稱攻擊嚴重違反國際法。這是烏克蘭《歐洲真理報》的轉述，沒有看到西文原文。（[Європейська правда](https://www.eurointegration.com.ua/news/2026/12/28/7252923/index.amp)）
+  - 人民黨（PP）黨魁費喬（Feijóo）批評古巴政府，但反對美國單方面動武；Vox 黨魁 Abascal 支持攻擊。（[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)、[AS-COA](https://www.as-coa.org/articles/global-reactions-us-cuba-strikes-divide-washington-americas-and-beyond)）
+  - 沒有找到西班牙外交部的正式聲明。
+- **俄國、中國：** 普丁在和狄亞士－卡奈爾的通話中表達「firm solidarity」，克里姆林宮說川普事前沒有通知普丁。中國外長王毅說「We oppose the United States' arbitrary use of force against Cuba」。到 12 月 31 日，沒有找到兩國提供軍事支援、援助或制裁等實質行動的報導。（[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)、[NBC 即時報導](https://www.nbcnews.com/world/latin-america/live-blog/live-updates-trump-cuba-attack-scrutiny-congress-world-havana-strikes-rcna616873)）
+- **加拿大、巴西、墨西哥：** 12 月 28 日發聯合聲明，要求停止軍事行動，並寫道「Cabe ao povo cubano decidir livremente seu próprio futuro, em paz, de acordo com suas aspirações e sem ingerências externas」（古巴人民應自由決定自己的未來，不受外來干預）。（[Metrópoles](https://www.metropoles.com/mundo/em-nota-conjunta-brasil-canada-e-mexico-pedem-fim-de-ataques-a-cuba)）
+- **墨西哥：** 總統雪恩鮑姆 12 月 30 日的記者會說「there was no risk to the United States」，呼籲以人道理由讓燃料送進古巴，並主張改革安理會的否決權。（《La Jornada》報導，[Mexico Solidarity Media 英譯](https://mexicosolidarity.com/sheinbaum-cuba-un-2/)）她也說會繼續對古巴的人道援助，到 12 月 31 日沒有找到攻擊後新派援助船的報導。（[Vanguardia](https://vanguardia.com.mx/noticias/mexico/nada-puede-resolverse-con-la-fuerza-sheinbaum-mantendra-ayuda-humanitaria-a-cuba-IG25769643) ※）
+- **其他拉美國家：** 智利呼籲降溫、尊重國際法，同時批評古巴的人權紀錄；秘魯說「The Cuban regime must embrace serious negotiations」；玻利維亞總統 Paz 以平民安全和對話為優先；蓋亞那總統 Ali 呼籲節制，並在考慮是否和古巴斷交。（[AS-COA](https://www.as-coa.org/articles/global-reactions-us-cuba-strikes-divide-washington-americas-and-beyond)）
+- **委內瑞拉：** 到 12 月 31 日，沒有找到臨時總統 Delcy Rodríguez 或委內瑞拉政府的表態。前總統馬杜羅的兒子 Maduro Guerra 說「Siempre será mejor conversar, dialogar y acordar que imponer, amenazar o destruir」（對話協商總比強加、威脅、摧毀好）；反對派則慶祝。（[EFE 稿，Swissinfo 轉載](https://www.swissinfo.ch/spa/el-gobierno-venezolano-guarda-silencio-tras-el-ataque-de-estados-unidos-a-cuba/92606879)）
+- **美洲國家組織（OAS）：** 秘書長 Ramdin「deeply regrets the emergence of tensions between two founding Member States」，說攻擊行動應「based on solid evidence and undertaken in accordance with international principles」；同時呼籲古巴領導層擴大民主和公民空間、釋放政治犯，並要各方「exercise restraint in both action and reaction」。聲明沒有寫日期，也沒有點名 12 月 28 日的攻擊。（[Mirage News](https://www.miragenews.com/oas-chief-comments-on-us-cuba-relations-1800643/)）
+- **加勒比共同體（CARICOM）：** 12 月 28 日的聲明「notes with grave concern and deeply regrets」，表示願意促成對話；蓋亞那保留立場，千里達及托巴哥表示不參與。（[CGTN](https://news.cgtn.com/news/2026-12-28/CARICOM-voices-grave-concern-over-US-strike-on-Cuba-urges-restraint-1TfB2dS4gKY/share_amp.html) ※、[Rio Times](https://www.riotimesonline.com/caricom-condemns-us-strike-on-cuba-trinidad-and-tobago-dissociates/) ※）
+- **非洲聯盟：** 執委會 12 月 28 日說「The Commission calls for immediate de-escalation and the utmost restraint to prevent any further military action」。（[安納托利亞通訊社](https://aa.com.tr/en/world/african-union-voices-concern-over-us-military-strikes-on-cuba/4174009)）
+- **亞洲：**
+  - 日本外相茂木敏充說「crucial that both sides avoid further escalation」，以國民安全為優先。（[NBC 即時報導](https://www.nbcnews.com/world/latin-america/live-blog/live-updates-trump-cuba-attack-scrutiny-congress-world-havana-strikes-rcna616873)）
+  - 南韓外交部把古巴全境的旅遊警示升到第三級（四級中第二高），沒有僑民受傷；報導沒有提到南韓對攻擊是否合法的立場。（[Korea Times](https://www.koreatimes.co.kr/foreignaffairs/20261229/no-korean-casualties-reported-in-cuba-after-us-strikes-concerns-grow-over-possible-price-hikes)）
+  - 印度外交部發言人說「deeply concerning... serious implications for peace and stability in the region」，呼籲克制、尊重主權，透過對話解決。（[ThePrint](https://theprint.in/india/india-expresses-concern-over-us-military-strike-on-cuba-calls-for-restraint/3138567/) ※）
+- **人權和人道組織：** 國際特赦組織稱攻擊「likely unlawful」；樂施會譴責攻擊，警告人道危機加劇。（[Amnesty USA](https://www.amnestyusa.org/press-releases/global-likely-unlawful-us-military-attack-threatens-to-further-deteriorate-the-rights-of-the-cuban-people/) ※、[EFE 稿，Swissinfo 轉載](https://www.swissinfo.ch/spa/oxfam-condena-el-ataque-de-ee%2euu%2e-contra-cuba-y-alerta-de-una-mayor-crisis-humanitaria/92607630) ※）到 12 月 31 日，沒有找到國際紅十字會、聯合國人道事務協調廳或聯合國兒童基金會的聲明或援助行動。
+- **示威：** 東京有兩場示威：約 100 人在美國大使館附近，另一場工會和和平團體的示威，主辦方說約 250 人；倫敦、首爾、羅馬、新德里、波哥大、西雅圖也有示威。馬德里太陽門有數百名古巴流亡者集會，支持美國介入。（[AP 稿，PBS 轉載](https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba)、[NBC 即時報導](https://www.nbcnews.com/world/latin-america/live-blog/live-updates-trump-cuba-attack-scrutiny-congress-world-havana-strikes-rcna616873)）
+- 到 12 月 31 日，沒有找到拉美及加勒比國家共同體（CELAC）、金磚國家、G7 的集體聲明，也沒有找到澳洲政府的表態。
+
+### 產業與經濟（12 月 31 日補充）
+
+**要先說明的背景：** 很多產業在這次打擊之前就已經退出古巴，原因是 2026 年 1 月起美國的燃料封鎖和 5 月的制裁行政命令，不是這次打擊造成的。下面分開寫。
+
+- **航空**
+  - 12 月 28 日，美國航空、Southwest、Delta、Viva、Aeroméxico 取消當天所有往返古巴的航班；哈瓦那機場預定抵達的航班取消超過八成。（[AP 稿，ABC News 轉載](https://abcnews.com/Travel/wireStory/travel-disruptions-deepen-caribbean-after-us-attacks-cuba-139213969)）
+  - 不只古巴：12 月初平均每天有 863 班飛越古巴上空，牙買加觀光部長 Edmund Bartlett 說，牙買加 92% 的航空交通要飛越古巴。往委內瑞拉、牙買加、墨西哥等地的航線也受到影響，部分改道。（[IBTimes UK](https://www.ibtimes.co.uk/us-strikes-havana-disrupt-flights-cuban-airspace-1841866)、[路透稿，Al Jazeera 轉載](https://www.aljazeera.com/economy/2026/12/28/major-airlines-halt-flights-to-cuba-after-us-air-strikes)）
+  - 到 12 月 30 日：美國航空停飛古巴到 1 月 1 日；Southwest 的坦帕－哈瓦那航線預計 1 月 2 日復飛；Delta 的邁阿密－哈瓦那取消到 12 月 31 日；漢莎集團暫停飛越哈瓦那空域到 2027 年 1 月 4 日。（[FlightGlobal](https://www.flightglobal.com/airlines/2026/12/cuban-and-other-caribbean-flights-remain-disrupted-as-faa-scales-back-restrictions/)）Air Europa 取消 12 月 28、29 日的馬德里－哈瓦那航班。（[路透稿，Al Jazeera 轉載](https://www.aljazeera.com/economy/2026/12/28/major-airlines-halt-flights-to-cuba-after-us-air-strikes)）
+  - 美國聯邦航空總署 12 月 29 日把限制縮小到古巴東部（聖地牙哥、關塔那摩一帶），哈瓦那重新開放；有報導說東部的限制又延長到 1 月 1 日，這點只見於一家媒體，沒有看到 FAA 原件。歐洲航空安全局建議到 1 月 4 日前避開整個哈瓦那飛航情報區。（[Air Journal](https://www.air-journal.fr/en/2026-12-30-cuba-the-faa-reopens-its-airspace-to-us-airlines-except-in-the-east-whilst-easa-maintains-its-alert-5286312.html)、[Antigua News](https://antigua.news/2026/12/30/faa-extends-eastern-cuba-flight-restrictions-1-january)）
+  - 加拿大運輸部建議加拿大業者不要進入哈瓦那飛航情報區（建議，不是禁令），Air Canada、WestJet、Porter 改道繞過古巴，飛往牙買加的航班多飛約一小時。（[AeroCorner](https://aerocorner.com/news/canadian-airlines-cuba-airspace-reroutes-caribbean/)）
+- **觀光**
+  - 古巴觀光在打擊之前就已大幅萎縮：2026 年 1 到 11 月的國際旅客 537,828 人，比去年同期少 67%；2025 年全國飯店住房率是 18.9%。西班牙的 Meliá、Iberostar 2026 年年中已撤出古巴的飯店管理。到 12 月 31 日，沒有找到這些飯店集團針對打擊的新聲明。（[Spain in English](https://www.spainenglish.com/2026/12/29/us-strike-on-cuba-clouds-prospects-for-spanish-hotel-chains-return/)）
+  - 旅遊媒體 Skift 12 月 28 日寫：「Tourism to Cuba has collapsed.」（[Skift](https://skift.com/2026/12/28/u-s-strikes-on-cuba-disrupt-flights-to-jamaica-mexico-and-venezuela/)）
+  - 到 12 月 31 日，沒有找到郵輪公司針對古巴取消或改航的聲明。
+- **能源**
+  - 油價的反應不大。12 月 28 日布蘭特原油一度超過每桶 91 美元，幾小時內跌回 90 美元以下；報導分析，市場的焦點在荷莫茲海峽。（[Al-Monitor](https://al-monitor.com/originals/2026/12/oil-shrugs-cuba-strikes-despite-risk-hormuz-replay)、[路透稿，Baird Maritime 轉載](https://www.bairdmaritime.com/shipping/tankers/oil-prices-drop-despite-brief-spike-after-us-strike-on-cuba)）
+  - 古巴不是產油國。據能源數據公司 Kpler，古巴的原油進口今年大幅減少，3 月有一批俄國原油運到；1 月時古巴的原油有 88% 來自委內瑞拉。Kpler 的分析師說，哈瓦那手上的牌「extremely weak」。聯合國預估古巴經濟今年萎縮超過 10%。（[CNBC](https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html)）
+  - 到 12 月 31 日，沒有找到加勒比海航運戰爭險保費調整的報導。
+- **市場**
+  - 12 月 28 日開盤後，郵輪股跌幅最大：Norwegian 跌 4.5%、Royal Caribbean 跌 4.0%、Carnival 跌 3.0%；航空股跌 1% 到 3%。各家報導的跌幅不一。（[StockAnalysis 引路透](https://stockanalysis.com/news/cruise-airline-stocks-fall-cuba-strike/)）
+  - ING 經濟學家 Carsten Brzeski 說：「Cuba is a small, isolated economy already in deep recession. It isn't an oil exporter.」（[CNBC](https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html)）
+  - 加拿大礦業公司 Sherritt（在古巴有鎳鈷礦合資）12 月 29 日股價大漲，報導說市場預期美國可能放寬制裁。（[Mining.com](https://www.mining.com/sherritt-shares-nearly-double-after-us-strikes-cuba/) ※）
+- 到 12 月 31 日，沒有找到匯款業者、佛州業者、美國農產品出口商針對打擊的反應。
+
 ### 台灣
 
 - 背景：古巴 1960 年和中華人民共和國建交，是第一個和北京建交的拉美國家，和台灣沒有邦交。台灣在古巴沒有設館，業務由「駐哥倫比亞台北商務辦事處」兼轄。（[中國外交部](https://www.mfa.gov.cn/mfa_eng/zy/jj/zggcddwjw100ggs/jszgddzg/202406/t20240606_11377956.html)、[外交部領事事務局](https://www.boca.gov.tw/sp-foof-countrycp-02-200-b9999-1.html)）
 - 外交部把古巴的旅遊警示提高到最高的「紅色第四級：儘速離境」。
 - 外交部表示目前在古巴沒有我國國民、僑民，對打擊本身沒有表示支持或譴責。（[Yahoo 新聞](https://tw.news.yahoo.com/%E7%BE%8E%E5%9C%8B%E8%BB%8D%E4%BA%8B%E6%89%93%E6%93%8A%E5%8F%A4%E5%B7%B4-%E5%A4%96%E4%BA%A4%E9%83%A8%E7%99%BC%E5%B8%83%E7%B4%85%E8%89%B2%E6%97%85%E8%AD%A6-034632884.html)）
+- （12 月 31 日補充）到 12 月 31 日，領事事務局的旅遊警示仍是 12 月 28 日發布的紅色第四級；沒有找到外交部、政府或立委的新表態。（[領事事務局](https://www.boca.gov.tw/sp-trwa-content-2422-e18dd-1.html)）《天下》、關鍵評論網有分析文章，整理時打不開，沒有讀到內容。（[天下](https://www.cw.com.tw/article/5145989) ※、[關鍵評論網](https://www.thenewslens.com/article/271985) ※）
 
 ## 七、推薦閱讀
 
@@ -302,3 +381,4 @@ description: "整理 2026 年 12 月 28 日美國空襲古巴哈瓦那的經過�
 ## 更新紀錄
 
 - 2026-12-29：第一版，資料整理到 12 月 29 日下午（台北時間）。
+- 2026-12-31：補上 12 月 29 到 31 日的後續：安理會緊急會議的結果、第二波攻擊和美古接觸的說法、古巴的新說法、美方的證據和法律依據、斷交的執行、異議人士、美國國會的動向和新民調（第三節）；各國和國際組織的新反應、航空、觀光、能源和市場的反應、台灣的現況（第六節）。
