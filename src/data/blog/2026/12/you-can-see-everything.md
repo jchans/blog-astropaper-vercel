@@ -12,6 +12,10 @@ description: "整理 2026 年紀錄片《You Can See Everything》（台灣片�
 
 這篇整理 2026 年的紀錄片《You Can See Everything》（台灣片名《袒裎相見》）：影片的基本資料、怎麼拍出來的、片中人物、Theranos 案的背景、票房和獎項、專業影評和社群的反應、受 Theranos 案影響的人怎麼看，以及台灣的上映情形，作為之後閱讀的參考。
 
+![《You Can See Everything》海報：一位女性的臉部特寫，中間寫著片名](../../../../assets/blog/you-can-see-everything/poster.jpg)
+
+*《You Can See Everything》正式海報。© A24，只為了介紹這部片引用縮小的海報（[A24](https://a24films.com/films/you-can-see-everything)）*
+
 - **資料整理到 2026 年 12 月 30 日為止。** 評分、票房、獎項一直在變；Elizabeth Holmes 的法律程序也還在進行，細節可能會變。
 - 每一項都附來源。說法不一致的地方並列，不替讀者選。
 - 來源後面標 ※ 的，整理時只讀到搜尋結果的摘要或維基百科的轉述，沒有打開原文確認，引用前請自行查證。
