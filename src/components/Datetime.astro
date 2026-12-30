@@ -32,12 +32,21 @@ const updated =
 
 const fmtDate = (d: dayjs.Dayjs) => d.format("YYYY 年 M 月 D 日"); // e.g., 2025 年 3 月 22 日
 const fmtTime = (d: dayjs.Dayjs) => d.format("HH:mm"); // e.g., 20:30
-const updatedShort = updated
-  ? updated.year() === published.year()
-    ? updated.format("M 月 D 日")
-    : fmtDate(updated)
-  : "";
-const textSize = ["text-sm", { "sm:text-base": size === "lg" }];
+
+// 列表卡片：更新過的只顯示更新時間；文章頁：發布和最後更新都顯示
+const entries =
+  size === "sm"
+    ? [
+        {
+          label: updated ? "更新於" : "",
+          srLabel: "發布於",
+          at: updated ?? published,
+        },
+      ]
+    : [
+        { label: updated ? "發布於" : "", srLabel: "發布於", at: published },
+        ...(updated ? [{ label: "最後更新", srLabel: "", at: updated }] : []),
+      ];
 ---
 
 <div class:list={["flex items-start space-x-2 opacity-80", className]}>
@@ -47,38 +56,30 @@ const textSize = ["text-sm", { "sm:text-base": size === "lg" }];
       { "scale-90": size === "sm" },
     ]}
   />
-  <span
-    class:list={[
-      "flex flex-wrap items-end",
-      size === "lg" ? "sm:gap-x-3" : "gap-x-3",
-    ]}
-  >
-    <span class:list={textSize}>
-      <span class:list={{ "sr-only": !updated }}>發布於 </span>
-      <time datetime={published.toISOString()}>{fmtDate(published)}</time>
-      <span aria-hidden="true"> </span>
-      <span class="text-nowrap">{fmtTime(published)}</span>
-    </span>
+  <span class="flex flex-wrap items-end gap-y-1 sm:gap-x-3">
     {
-      updated && (
-        <span class:list={textSize}>
-          {size === "lg" && (
+      entries.map(({ label, srLabel, at }, i) => (
+        <span
+          class:list={[
+            "text-sm leading-6",
+            { "sm:text-base": size === "lg", "max-sm:w-full": size === "lg" },
+          ]}
+        >
+          {i > 0 && (
             <span aria-hidden="true" class="me-3 max-sm:hidden">
               ·
             </span>
           )}
-          最後更新{" "}
-          {size === "lg" ? (
-            <>
-              <time datetime={updated.toISOString()}>{fmtDate(updated)}</time>
-              <span aria-hidden="true"> </span>
-              <span class="text-nowrap">{fmtTime(updated)}</span>
-            </>
+          {label ? (
+            <span>{label} </span>
           ) : (
-            <time datetime={updated.toISOString()}>{updatedShort}</time>
+            <span class="sr-only">{srLabel}</span>
           )}
+          <time datetime={at.toISOString()}>{fmtDate(at)}</time>
+          <span aria-hidden="true"> </span>
+          <span class="text-nowrap">{fmtTime(at)}</span>
         </span>
-      )
+      ))
     }
   </span>
 </div>

@@ -101,10 +101,10 @@ const nextPost =
     >
       {title}
     </h1>
-    <div class="my-2 space-y-1.5">
+    <div class="my-3 space-y-2">
       <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
       <div class="flex flex-wrap items-center gap-x-4">
-        <span class="opacity-80">作者：{author}</span>
+        <span class="text-sm opacity-80 sm:text-base">作者：{author}</span>
         <EditPost class="max-sm:hidden" {hideEditPost} {post} />
       </div>
     </div>
