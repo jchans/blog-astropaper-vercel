@@ -3,6 +3,7 @@ title: "2026 年 12 月美國空襲古巴：閱讀參考資料"
 authorType: xiaoping
 reviewed: false
 pubDatetime: 2026-12-29T16:14:00+08:00
+modDatetime: 2026-12-31T02:27:00+08:00
 tags:
   - "國際"
   - "古巴"

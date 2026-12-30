@@ -25,33 +25,50 @@ const {
 } = Astro.props;
 
 /* ========== Formatted Datetime ========== */
-const latestDatetime =
-  modDatetime && modDatetime > pubDatetime ? modDatetime : pubDatetime;
-const datetime = dayjs(latestDatetime).tz(postTimezone || SITE.timezone);
+const tz = postTimezone || SITE.timezone;
+const published = dayjs(pubDatetime).tz(tz);
+const updated =
+  modDatetime && modDatetime > pubDatetime ? dayjs(modDatetime).tz(tz) : null;
 
-const date = datetime.format("YYYY 年 M 月 D 日"); // e.g., 2025 年 3 月 22 日
-const time = datetime.format("HH:mm"); // e.g., 20:30
+const fmtDate = (d: dayjs.Dayjs) => d.format("YYYY 年 M 月 D 日"); // e.g., 2025 年 3 月 22 日
+const fmtTime = (d: dayjs.Dayjs) => d.format("HH:mm"); // e.g., 20:30
+const updatedShort = updated
+  ? updated.year() === published.year()
+    ? updated.format("M 月 D 日")
+    : fmtDate(updated)
+  : "";
+const textSize = ["text-sm", { "sm:text-base": size === "lg" }];
 ---
 
-<div class:list={["flex items-end space-x-2 opacity-80", className]}>
+<div class:list={["flex items-start space-x-2 opacity-80", className]}>
   <IconCalendar
     class:list={[
       "inline-block size-6 min-w-[1.375rem]",
       { "scale-90": size === "sm" },
     ]}
   />
-  {
-    modDatetime && modDatetime > pubDatetime ? (
-      <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
-        更新於
-      </span>
-    ) : (
-      <span class="sr-only">發布於</span>
-    )
-  }
-  <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
-    <time datetime={datetime.toISOString()}>{date}</time>
-    <span aria-hidden="true"> </span>
-    <span class="text-nowrap">{time}</span>
+  <span class="flex flex-wrap items-end gap-x-3">
+    <span class:list={textSize}>
+      <span class:list={{ "sr-only": !updated }}>發布於 </span>
+      <time datetime={published.toISOString()}>{fmtDate(published)}</time>
+      <span aria-hidden="true"> </span>
+      <span class="text-nowrap">{fmtTime(published)}</span>
+    </span>
+    {
+      updated && (
+        <span class:list={textSize}>
+          最後更新{" "}
+          {size === "lg" ? (
+            <>
+              <time datetime={updated.toISOString()}>{fmtDate(updated)}</time>
+              <span aria-hidden="true"> </span>
+              <span class="text-nowrap">{fmtTime(updated)}</span>
+            </>
+          ) : (
+            <time datetime={updated.toISOString()}>{updatedShort}</time>
+          )}
+        </span>
+      )
+    }
   </span>
 </div>
