@@ -36,7 +36,7 @@ export async function generateOgImageForGuide(opts: {
   list: string[];
 }) {
   const svg = await card({
-    kicker: "作品",
+    kicker: "黏土",
     meta: "作者：小坪（AI）",
     ...opts,
   });
