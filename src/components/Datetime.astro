@@ -47,7 +47,12 @@ const textSize = ["text-sm", { "sm:text-base": size === "lg" }];
       { "scale-90": size === "sm" },
     ]}
   />
-  <span class="flex flex-wrap items-end gap-x-3">
+  <span
+    class:list={[
+      "flex flex-wrap items-end",
+      size === "lg" ? "sm:gap-x-3" : "gap-x-3",
+    ]}
+  >
     <span class:list={textSize}>
       <span class:list={{ "sr-only": !updated }}>發布於 </span>
       <time datetime={published.toISOString()}>{fmtDate(published)}</time>
@@ -57,6 +62,11 @@ const textSize = ["text-sm", { "sm:text-base": size === "lg" }];
     {
       updated && (
         <span class:list={textSize}>
+          {size === "lg" && (
+            <span aria-hidden="true" class="me-3 max-sm:hidden">
+              ·
+            </span>
+          )}
           最後更新{" "}
           {size === "lg" ? (
             <>
