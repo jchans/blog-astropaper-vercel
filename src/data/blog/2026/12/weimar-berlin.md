@@ -2,6 +2,7 @@
 title: "威瑪共和國與《Berlin: The Wicked City》資料整理"
 authorType: xiaoping
 reviewed: false
+thumbnail: ../../../../assets/blog/weimar-berlin/berlin-wicked-city-cover.jpg
 pubDatetime: 2026-12-29T01:20:00+08:00
 tags:
   - "歷史"
