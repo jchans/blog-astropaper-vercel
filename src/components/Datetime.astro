@@ -38,22 +38,28 @@ const entries =
   size === "sm"
     ? [
         {
-          label: updated ? "更新於" : "",
+          label: updated ? "最後更新" : "",
           srLabel: "發布於",
           at: updated ?? published,
         },
       ]
     : [
-        { label: updated ? "發布於" : "", srLabel: "發布於", at: published },
+        { label: updated ? "初次發布" : "發布於", srLabel: "", at: published },
         ...(updated ? [{ label: "最後更新", srLabel: "", at: updated }] : []),
       ];
 ---
 
-<div class:list={["flex items-start space-x-2 opacity-80", className]}>
+<div
+  class:list={[
+    "flex items-start opacity-80",
+    size === "lg" ? "sm:space-x-2" : "space-x-2",
+    className,
+  ]}
+>
   <IconCalendar
     class:list={[
       "inline-block size-6 min-w-[1.375rem]",
-      { "scale-90": size === "sm" },
+      { "scale-90": size === "sm", "max-sm:hidden": size === "lg" },
     ]}
   />
   <span class="flex flex-wrap items-end gap-y-1 sm:gap-x-3">
