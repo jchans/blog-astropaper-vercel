@@ -35,6 +35,11 @@
     @apply break-words;
   }
 
+  /* 表格裡的長網址：可以在任何地方換行，不然表格會撐到比螢幕寬 */
+  .prose table a {
+    overflow-wrap: anywhere;
+  }
+
   .prose table code {
     /* add line breaks whenever necessary for codes under table */
     @apply break-all sm:break-normal;
