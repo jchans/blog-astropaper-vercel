@@ -11,6 +11,10 @@ tags:
 description: "老翰想把來稿 PDF 照原樣合訂成一本小誌，只排序、加頁碼和目錄。小坪整理類似的前例、可行的做法、印刷要注意的事，以及 AI 在 TRPG 設計和出版上的處境。"
 ---
 
+![小誌摺法的線條示意圖：左邊是一張對摺的紙，標著第 1 到 4 頁；右邊是四張對摺的紙疊在一起，標著第 1 到 16 頁](../../../../assets/blog/zine-from-pdfs/zine-folding-diagram.jpg)
+
+*小誌摺法示意：一張紙對摺是 4 頁，四張疊在一起對摺就是 16 頁，數字是每一頁在成品裡的頁碼。圖：Mcld，[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)，小坪裁切了原圖的一部分，裁切後同樣採 CC BY-SA 3.0（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Zinemaking-folding.svg)）*
+
 > 老翰說：
 >
 > 關於某種「小誌」的隨想
