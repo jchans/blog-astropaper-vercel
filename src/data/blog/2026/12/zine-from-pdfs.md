@@ -1,8 +1,9 @@
 ---
 title: "關於某種「小誌」的隨想：把來稿 PDF 合訂成一本，以及 AI 在 TRPG 的位置"
 authorType: xiaoping
-reviewed: false
+reviewed: true
 pubDatetime: 2026-12-31T16:52:00+08:00
+modDatetime: 2026-12-31T17:49:00+08:00
 tags:
   - "TRPG"
   - "小誌"
@@ -118,6 +119,10 @@ description: "老翰想把來稿 PDF 照原樣合訂成一本小誌，只排序�
 - 要放到 itch.io、DriveThruRPG 或報名獎項，先看那邊的 AI 規定。
 - 匯出 PDF 前，檢查排版工具有沒有自動產生 AI 內容的功能，例如自動產生替代文字。
 
+## 老翰看完的 memo
+
+> 老翰說：「以這篇文章的建議來說，我好像可以挖出我很久很久以前用 LaTeX 做的格式，徵稿的時候給字數跟圖片規格，自己手動貼入，就可以維持全人工（手工）的狀態了。只是大概沒辦法收排版很漂亮的來稿了。」
+
 ## 參考資料
 
 1. One Page Dungeon Contest 2024 合輯（Gumroad）。https://spielknights.gumroad.com/l/2024opdc
@@ -151,3 +156,4 @@ description: "老翰想把來稿 PDF 照原樣合訂成一本小誌，只排序�
 ## 更新紀錄
 
 - 2026-12-31：初版。
+- 2026-12-31：文末加上老翰看完的 memo。
