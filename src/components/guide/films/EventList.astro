@@ -1,0 +1,77 @@
+---
+// 影展和頒獎：依日期排。有 JavaScript 時，已經結束的收到最後、標「已結束」。
+import type { FilmEvent } from "@/data/guides/films-2027/events";
+
+type Props = { events: FilmEvent[]; compact?: boolean };
+const { events, compact = false } = Astro.props;
+const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start));
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<ol data-ev class="mt-3 space-y-2">
+  {
+    sorted.map(e => (
+      <li
+        data-ev-end={e.end ?? e.start}
+        data-ev-announced={e.announced ? "1" : ""}
+        class="rounded-xl border border-border p-3 text-sm"
+      >
+        <p>
+          <span class="font-semibold text-accent">{e.name}</span>
+          <span
+            data-ev-past
+            hidden
+            class="ms-2 rounded border border-border px-1.5 text-xs opacity-70"
+          >
+            已結束
+          </span>
+          {!e.announced && (
+            <span class="ms-2 rounded border border-dashed border-accent px-1.5 text-xs">
+              日期未公布
+            </span>
+          )}
+        </p>
+        <p class="mt-0.5 text-xs leading-relaxed opacity-80">
+          {e.when}｜{e.where}
+        </p>
+        {!compact && e.note && (
+          <p class="mt-1 text-xs leading-relaxed">{e.note}</p>
+        )}
+        {!compact && (
+          <p class="mt-1 text-xs opacity-80">
+            來源：
+            {e.sources.map((s, i) => (
+              <>
+                {i > 0 && "、"}
+                <a class={link} href={s.url}>
+                  {s.label}
+                </a>
+              </>
+            ))}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<script>
+  function setup() {
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    document.querySelectorAll<HTMLElement>("[data-ev]").forEach(ol => {
+      if (ol.dataset.ready) return;
+      ol.dataset.ready = "1";
+      const past = [
+        ...ol.querySelectorAll<HTMLElement>("li[data-ev-end]"),
+      ].filter(li => li.dataset.evAnnounced && li.dataset.evEnd! < today);
+      past.forEach(li => {
+        li.querySelector<HTMLElement>("[data-ev-past]")!.hidden = false;
+        li.classList.add("opacity-60");
+        ol.append(li);
+      });
+    });
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

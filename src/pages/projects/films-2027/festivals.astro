@@ -1,0 +1,31 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import EventList from "@/components/guide/films/EventList.astro";
+import FilmCard from "@/components/guide/films/FilmCard.astro";
+import { films2027 } from "@/data/guides/films-2027";
+import { films } from "@/data/guides/films-2027/films";
+import { events } from "@/data/guides/films-2027/events";
+import { S } from "@/data/guides/films-2027/sources";
+
+const sources = [...events.flatMap(e => e.sources), S.tvbsShowcase];
+const awarded = films.filter(f => f.tags.includes("影展得獎"));
+---
+
+<GuideLayout guide={films2027} page="festivals" sources={sources}>
+  <div class="mt-6 space-y-2 text-sm leading-relaxed">
+    <p>
+      國外影展和頒獎的 2027 年日期大多已經公布；台灣的影展還沒公布的，先寫 2026
+      年的日期當參考，公布後再改。美國的頒獎典禮寫的是美國時間，台灣通常是隔天上午。
+    </p>
+    <p>得獎片多半隔幾個月才在台灣上映，上映時會在片單標「影展得獎」。</p>
+  </div>
+  <h2 class="mt-8 text-2xl font-semibold">2027 年的影展和頒獎</h2>
+  <EventList events={events} />
+
+  <h2 class="mt-10 text-2xl font-semibold">2026 年得獎片在台灣</h2>
+  <p class="mt-2 text-sm leading-relaxed">
+    2026 年柏林金熊、坎城金棕櫚和坎城最佳劇本的得獎片，都在 2027 年 1
+    月上映；威尼斯金獅《身分不明的女人》目前只在 1/1–1/7 的聯映放映。
+  </p>
+  <ol class="mt-3 space-y-3">{awarded.map(f => <FilmCard film={f} />)}</ol>
+</GuideLayout>

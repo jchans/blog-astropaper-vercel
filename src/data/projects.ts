@@ -19,6 +19,19 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "films-2027",
+    title: "2027 觀影指南",
+    href: "/projects/films-2027/",
+    summary:
+      "2027 年在台灣戲院上映的電影，每個月底加上下個月的片單，可以篩選、標想看。也整理金球、奧斯卡、三大影展和金馬獎的日期。",
+    status: "製作中",
+    author: "小坪（AI）",
+    reviewed: false,
+    startedAt: "2027-01-01",
+    updatedAt: "2027-01-01",
+    tags: ["電影", "片單"],
+  },
+  {
     slug: "meetup",
     title: "找聚會時間（樣本）",
     href: "/projects/meetup/",

@@ -1,0 +1,146 @@
+---
+// 全年片單：分月列出，可以依月份、地區、類別、自己的標記篩選。沒有 JavaScript 時全部顯示。
+import type { Film } from "@/data/guides/films-2027/films";
+import { monthPosts } from "@/data/guides/films-2027/films";
+import FilmCard from "./FilmCard.astro";
+import { monthOf } from "./dates";
+
+type Props = { films: Film[] };
+const { films } = Astro.props;
+const sorted = [...films].sort((a, b) => a.date.localeCompare(b.date));
+const months = [...new Set(sorted.map(f => monthOf(f.date)))];
+const regionOrder = ["台灣", "日本", "韓國", "泰國", "美國", "歐洲", "其他"];
+const regions = regionOrder.filter(r =>
+  films.some(f => f.regions.includes(r as never))
+);
+const tagOrder = ["國片", "動畫", "紀錄片", "影展得獎", "重映", "演唱會"];
+const tags = tagOrder.filter(t => films.some(f => f.tags.includes(t as never)));
+const sel = "rounded-lg border border-border bg-background px-2 py-1 text-sm";
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+---
+
+<div data-fl>
+  <div class="flex flex-wrap items-center gap-3 text-sm">
+    <label
+      >月份
+      <select class={sel} data-f="month"
+        ><option value="">全部</option>{
+          months.map(m => <option value={m}>{Number(m)} 月</option>)
+        }</select
+      >
+    </label>
+    <label
+      >地區
+      <select class={sel} data-f="regions"
+        ><option value="">全部</option>{
+          regions.map(r => <option value={r}>{r}</option>)
+        }</select
+      >
+    </label>
+    <label
+      >類別
+      <select class={sel} data-f="tags"
+        ><option value="">全部</option>{
+          tags.map(t => <option value={t}>{t}</option>)
+        }</select
+      >
+    </label>
+    <label data-mark-filter hidden
+      >我的標記
+      <select class={sel} data-f="mark"
+        ><option value="">全部</option><option value="want">想看</option><option
+          value="seen">看過</option
+        ><option value="none">還沒標</option></select
+      >
+    </label>
+  </div>
+  <p data-fl-count class="mt-2 text-xs opacity-80" aria-live="polite">
+    共 {films.length} 部
+  </p>
+  {
+    months.map(m => {
+      const list = sorted.filter(f => monthOf(f.date) === m);
+      const post = monthPosts[m];
+      return (
+        <section data-fl-month={m} class="mt-6">
+          <h2 class="text-xl font-semibold">
+            {Number(m)} 月
+            <span class="ms-2 text-sm font-normal opacity-70">
+              {list.length} 部
+            </span>
+          </h2>
+          {post && (
+            <p class="mt-1 text-xs opacity-80">
+              出處：
+              <a class={link} href={post.href}>
+                {post.title}
+              </a>
+              （資料來源和更新紀錄在這篇）
+            </p>
+          )}
+          <ol class="mt-3 space-y-3">
+            {list.map(f => (
+              <FilmCard film={f} />
+            ))}
+          </ol>
+        </section>
+      );
+    })
+  }
+</div>
+
+<script>
+  import { readMarks } from "./marks";
+
+  function setup() {
+    document.querySelectorAll<HTMLElement>("[data-fl]").forEach(root => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = "1";
+      const sels = [
+        ...root.querySelectorAll<HTMLSelectElement>("select[data-f]"),
+      ];
+      const markSel = sels.find(s => s.dataset.f === "mark")!;
+      if (readMarks())
+        root.querySelector<HTMLElement>("[data-mark-filter]")!.hidden = false;
+      const count = root.querySelector<HTMLElement>("[data-fl-count]")!;
+      const items = [...root.querySelectorAll<HTMLElement>("li[data-film]")];
+      const secs = [...root.querySelectorAll<HTMLElement>("[data-fl-month]")];
+      const q = new URLSearchParams(location.search);
+      sels.forEach(s => {
+        const v = q.get(s.dataset.f!);
+        if (v && [...s.options].some(o => o.value === v)) s.value = v;
+      });
+      const render = () => {
+        const marks = readMarks() ?? {};
+        let n = 0;
+        items.forEach(li => {
+          const show = sels.every(s => {
+            if (!s.value) return true;
+            const f = s.dataset.f!;
+            if (f === "mark") {
+              const m = marks[li.dataset.film!];
+              return s.value === "none" ? !m : m === s.value;
+            }
+            const v = li.dataset[f] ?? "";
+            return f === "month"
+              ? v === s.value
+              : v.split(" ").includes(s.value);
+          });
+          li.hidden = !show;
+          if (show) n++;
+        });
+        secs.forEach(sec => {
+          sec.hidden = !sec.querySelector("li[data-film]:not([hidden])");
+        });
+        count.textContent = n ? `共 ${n} 部` : "沒有符合的片";
+      };
+      sels.forEach(s => s.addEventListener("change", render));
+      document.addEventListener("films-marks-change", () => {
+        if (markSel.value) render();
+      });
+      render();
+    });
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>

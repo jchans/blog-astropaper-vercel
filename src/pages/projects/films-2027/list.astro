@@ -1,0 +1,23 @@
+---
+import GuideLayout from "@/components/guide/GuideLayout.astro";
+import FilmList from "@/components/guide/films/FilmList.astro";
+import { films2027 } from "@/data/guides/films-2027";
+import { films } from "@/data/guides/films-2027/films";
+import { S } from "@/data/guides/films-2027/sources";
+
+const sources = [S.atmovies, S.lineToday, S.ambassador, S.tvbsShowcase];
+---
+
+<GuideLayout guide={films2027} page="list" sources={sources}>
+  <div class="mt-6 space-y-2 text-sm leading-relaxed">
+    <p>
+      2027
+      年在台灣戲院上映的電影，依上映日排。每個月底加上下個月的片單；片名、日期、簡介和備註照每月的片單文章寫，詳細的來源在各月的文章裡。
+    </p>
+    <p>
+      「地區」是為了篩選粗分的，合拍片會列在好幾區；實際國別看每部片的說明。「類別」只標國片、動畫、紀錄片、影展得獎、重映、演唱會，其他片不標。標
+      ※ 的是月片單文章裡只看到搜尋摘要或轉述、還沒打開原文確認的資料。
+    </p>
+  </div>
+  <div class="mt-4"><FilmList films={films} /></div>
+</GuideLayout>

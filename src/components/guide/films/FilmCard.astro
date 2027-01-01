@@ -1,0 +1,121 @@
+---
+// 一部片：片名、日期、基本資料、簡介、預告，和「想看／看過」按鈕（存在瀏覽器裡）。
+import type { Film } from "@/data/guides/films-2027/films";
+import { fmtDay, monthOf } from "./dates";
+
+type Props = { film: Film; headingLevel?: "h3" | "h4" };
+const { film: f, headingLevel = "h3" } = Astro.props;
+const H = headingLevel;
+const link = "underline decoration-dashed underline-offset-4 hover:text-accent";
+const btn =
+  "rounded-full border border-border px-3 py-0.5 text-xs hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:font-semibold aria-pressed:text-background";
+---
+
+<li
+  id={f.id}
+  data-film={f.id}
+  data-month={monthOf(f.date)}
+  data-regions={f.regions.join(" ")}
+  data-tags={f.tags.join(" ")}
+  class="scroll-mt-20 rounded-xl border border-border p-3 text-sm sm:p-4"
+>
+  <H class="text-base leading-snug font-semibold text-accent">
+    {f.title}
+    {
+      f.en && (
+        <span lang="en" class="ms-1 text-sm font-normal opacity-70">
+          {f.en}
+        </span>
+      )
+    }
+  </H>
+  <p class="mt-1 text-xs leading-relaxed opacity-80">
+    <span class="font-semibold">{f.dateText ?? fmtDay(f.date)}</span>｜{
+      f.country
+    }
+    {f.credits.map(c => <>｜{c}</>)}
+  </p>
+  {
+    f.tags.length > 0 && (
+      <p class="mt-1 flex flex-wrap gap-1">
+        {f.tags.map(t => (
+          <span class="rounded border border-accent px-1.5 text-xs">{t}</span>
+        ))}
+      </p>
+    )
+  }
+  <p class="mt-2 leading-relaxed">{f.summary}</p>
+  {
+    f.note && (
+      <p class="mt-1 text-xs leading-relaxed opacity-80">備註：{f.note}</p>
+    )
+  }
+  {
+    f.laohan && (
+      <div class="mt-2 border-s-4 border-accent ps-3">
+        <p class="text-xs font-semibold">老翰說（{f.laohan.date}）</p>
+        <p class="mt-0.5 leading-relaxed">{f.laohan.text}</p>
+      </div>
+    )
+  }
+  <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+    {
+      f.trailer ? (
+        <span class="text-xs">
+          <a class={link} href={f.trailer.url}>
+            官方預告
+          </a>
+          <span class="opacity-70">（{f.trailer.label}）</span>
+        </span>
+      ) : (
+        <span class="text-xs opacity-70">沒找到官方預告</span>
+      )
+    }
+    <span data-marks hidden class="flex gap-2">
+      <button type="button" class={btn} data-mark="want" aria-pressed="false">
+        想看
+      </button>
+      <button type="button" class={btn} data-mark="seen" aria-pressed="false">
+        看過
+      </button>
+    </span>
+  </div>
+</li>
+
+<script>
+  import { readMarks, saveMarks } from "./marks";
+
+  function setup() {
+    const marks = readMarks();
+    if (!marks) return; // 瀏覽器不讓存，就不顯示按鈕
+    const paint = (id: string) => {
+      document
+        .querySelectorAll<HTMLElement>(
+          `[data-film="${CSS.escape(id)}"] [data-mark]`
+        )
+        .forEach(b =>
+          b.setAttribute("aria-pressed", String(marks[id] === b.dataset.mark))
+        );
+    };
+    document.querySelectorAll<HTMLElement>("[data-film]").forEach(li => {
+      const id = li.dataset.film!;
+      const box = li.querySelector<HTMLElement>("[data-marks]");
+      if (!box || box.dataset.ready) return;
+      box.dataset.ready = "1";
+      box.hidden = false;
+      paint(id);
+      box.querySelectorAll<HTMLButtonElement>("[data-mark]").forEach(b =>
+        b.addEventListener("click", () => {
+          const m = b.dataset.mark as "want" | "seen";
+          if (marks[id] === m) delete marks[id];
+          else marks[id] = m;
+          saveMarks(marks);
+          paint(id);
+          document.dispatchEvent(new CustomEvent("films-marks-change"));
+        })
+      );
+    });
+  }
+  setup();
+  document.addEventListener("astro:page-load", setup);
+</script>
