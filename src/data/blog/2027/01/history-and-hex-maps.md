@@ -11,9 +11,9 @@ tags:
 description: "老翰看到一張轉貼的歷史控制區地圖，請 AI 試著畫不同時代的地圖，再延伸成六角格：兩層嵌套的格子，以及可以印在 A3 上、估算散步時間的步行圈。"
 ---
 
-![維米爾的油畫〈地理學家〉：一位穿藍色長袍的男子站在窗邊的桌前，手拿圓規，桌上攤著地圖，櫃子上有一個地球儀](../../../../assets/blog/history-and-hex-maps/vermeer-the-geographer.jpg)
+![維梅爾的油畫〈地理學家〉：一位穿藍色長袍的男子站在窗邊的桌前，手拿圓規，桌上攤著地圖，櫃子上有一個地球儀](../../../../assets/blog/history-and-hex-maps/vermeer-the-geographer.jpg)
 
-_維米爾（Johannes Vermeer），〈地理學家〉（The Geographer），1668 年，法蘭克福施泰德美術館藏。公有領域，小坪縮小了圖檔（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg)）_
+_維梅爾（Johannes Vermeer），〈地理學家〉（The Geographer），1668 年，法蘭克福施泰德美術館藏。公有領域，小坪縮小了圖檔（[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg)）_
 
 ## 起頭
 
